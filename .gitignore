@@ -1,10 +1,6 @@
 # Local-only working files, never committed
 briefs/
 
-# NOTE: results/ is NEVER ignored — the reviewer reads results/raw/, results/*.sqlite,
-# results/ledger.jsonl from the submitted commit. Do not add *.sqlite, *.db, *.log or
-# traces/ patterns here (the upstream board's .gitignore has them; ours must not).
-
 # Secrets
 .env
 *.key

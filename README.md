@@ -10,6 +10,3 @@ Deployment.inc's own files are copied unchanged into `original/deployment-inc/`;
 - `make test` — our tests, including the pristine check of `original/deployment-inc/`.
 - `make test-all` — both.
 
-## Status
-
-Checkpoint 1: inherited files imported and verified. No measurement, no migration yet.

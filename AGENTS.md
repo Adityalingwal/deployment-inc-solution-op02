@@ -1,0 +1,31 @@
+# AGENTS.md
+
+Guidance for coding agents working in this repository. It describes the repository and its rules. It makes no claims about results.
+
+## What this repository is
+
+A solution to Open Problem 02 (The Deprecation Notice) from the Deployment.inc Season 1 hiring challenge: migrating the Harbour loan-servicing agent from a retiring model snapshot to a budget-class successor, with the evidence that behaviour did not change.
+
+## Layout
+
+- `original/deployment-inc/` — Deployment.inc's original files, copied unchanged from their public repository, at the same paths. Provenance and licence in `original/deployment-inc/UPSTREAM.md`. Never edited.
+- `solution-op02/harbour/` — our working copy of Harbour. Created only when modification begins; all changes are tracked here. `diff -r original/deployment-inc/references/OP-01/harbour solution-op02/harbour` shows exactly what we changed.
+- `eval/` — our evaluation suite. Black-box: it takes a service URL and artifact paths, and never imports `harbour`.
+- `results/` — every run, including failed ones. Raw outputs in `results/raw/`.
+- `OWNERSHIP.md` — per-file table: untouched, modified, or new.
+
+## Commands
+
+- `make test-original` — Deployment.inc's own offline Harbour tests, run from inside `original/deployment-inc/`.
+- `make test` — our tests, including the pristine check of `original/deployment-inc/`.
+- `make test-all` — both.
+(More commands are added when the runner exists.)
+
+## Rules
+
+1. Never edit anything under `original/`. The pristine test (`tests/test_pristine.py`) must stay green.
+2. Never modify benchmark material anywhere in the repository: cases, `goal_state`, scorers, `backend.py`, `policy.py`, `policy.md`, seed data, tool schemas. This applies to `solution-op02/harbour/` as well as `original/`.
+3. Never invent a number. Every reported metric comes from a file under `results/`. An unavailable metric is `null`.
+4. Runtime models are budget class only, pinned by exact snapshot ID as listed in `original/deployment-inc/MODELS.md`.
+5. Measurement before modification. Do not change the agent or its prompt until the baseline run of the unmodified retiring configuration exists in `results/`.
+6. Nothing about this work is published anywhere during the season: no public repositories, gists, issues, demos, or notebooks.

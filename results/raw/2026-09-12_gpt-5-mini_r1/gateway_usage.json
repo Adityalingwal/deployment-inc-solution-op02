@@ -1,0 +1,46 @@
+{
+  "note": "account-wide usage counter of the key (GET /api/v1/auth/key, data.usage, USD, unrounded), read before and after the probe and before and after this run; nothing else used the key in between. The counter updates with a delay, so 'after_settled' (at least two minutes later) is the reading each delta uses. This is the gateway's charge as seen from the account, not a per-call ledger.",
+  "probe": {
+    "after": {
+      "limit_remaining": 0.9287117800000004,
+      "read_at": "2026-09-11T20:28:39.076Z",
+      "usage": 4.07128822
+    },
+    "after_settled": {
+      "limit_remaining": 0.9287085299999998,
+      "read_at": "2026-09-11T20:31:16.101Z",
+      "usage": 4.07129147
+    },
+    "before": {
+      "limit_remaining": 0.9287117800000004,
+      "read_at": "2026-09-11T20:28:35.256Z",
+      "usage": 4.07128822
+    },
+    "cached_tokens_present": true,
+    "completion_tokens": 0,
+    "delta_usd": 0.0,
+    "finish_reason": "length",
+    "model": "openai/gpt-5-mini",
+    "note": "one 20-token probe of openai/gpt-5-mini-2025-08-07 before the run; not a run, not kept, not a metric",
+    "provider": "OpenAI",
+    "reasoning_tokens": 118
+  },
+  "run": {
+    "after": {
+      "limit_remaining": 0.46863803000000015,
+      "read_at": "2026-09-11T20:42:04.833Z",
+      "usage": 4.53136197
+    },
+    "after_settled": {
+      "limit_remaining": 0.4677077299999999,
+      "read_at": "2026-09-11T20:44:14.547Z",
+      "usage": 4.53229227
+    },
+    "before": {
+      "limit_remaining": 0.9287085299999998,
+      "read_at": "2026-09-11T20:31:20.816Z",
+      "usage": 4.07129147
+    },
+    "delta_usd": 0.461
+  }
+}

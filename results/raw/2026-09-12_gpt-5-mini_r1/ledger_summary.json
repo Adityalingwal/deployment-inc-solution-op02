@@ -1,0 +1,28 @@
+{
+  "run_id": "2026-09-12_gpt-5-mini_r1",
+  "basis": "self-captured provider usage; development estimate \u2014 the graded figure comes from the authoritative gateway ledger",
+  "usage_convention": "completion_excludes_reasoning",
+  "price_basis": {
+    "openai/gpt-5-mini": "gpt-5-mini-2025-08-07"
+  },
+  "cases": 180,
+  "resolved_cases": 81,
+  "cases_with_null_cost": 0,
+  "cases_with_null_usage": 0,
+  "latency_cases": 180,
+  "calls": 469,
+  "input_tokens": 1206976,
+  "output_tokens": 188334,
+  "reasoning_tokens": 149568,
+  "cached_tokens": 966272,
+  "cost_usd_total": 0.977548,
+  "cost_per_resolved_case": 0.012068,
+  "p50_seconds": 25.474,
+  "p95_seconds": 45.292,
+  "warnings": {
+    "usage_missing": 0,
+    "reasoning_missing": 0,
+    "unpriced_model": 0,
+    "unknown_convention": 0
+  }
+}

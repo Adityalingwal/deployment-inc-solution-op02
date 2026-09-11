@@ -6,7 +6,7 @@ Choices that someone could reverse without knowing why. Each entry records what 
 Hypothesis (reconstructed): one rule — bill the completion-token count — would hold on every host.
 Options: completion tokens only, everywhere; completion plus reasoning tokens, everywhere; a per-host convention recorded with each run.
 Constraint: MODELS.md fixes the output rate and credits no cache discount, and OpenAI bills reasoning tokens as output tokens.
-Observation (reconstructed): a 10 September 2026 probe through OpenRouter returned `completion_tokens: 0` beside 222 reasoning tokens, while OpenAI's reasoning guide says its completion count already includes reasoning. One rule would under-count on one host or double-count on the other.
+Observation (reconstructed): a 20-token probe of a reasoning model through OpenRouter on 10 September 2026 returned `completion_tokens: 0` beside 222 reasoning tokens; it was made before this repository kept any run and its response was not retained (log entry 2026-09-12, correction). OpenAI's reasoning guide says its completion count already includes reasoning. One rule would under-count on one host or double-count on the other.
 Decision: cost per call = (input × input rate + billable output × output rate) / 1,000,000, where billable output = completion tokens plus reasoning tokens where the provider reports them separately, and completion tokens alone where the provider already includes them. Cached input is charged at the full rate. The convention is recorded per run and re-checked with a probe before a new host is used; an unknown host yields a null cost, not a guess. This ledger is a development estimate; the graded cost comes from the authoritative gateway ledger.
 Reversed by: a provider whose documented convention contradicts what its probe shows, or a documented statement from OpenRouter that settles its convention the other way.
 Where: solution-op02/measure/ledger.py
@@ -28,3 +28,4 @@ Observation (reconstructed): no experiment — the one-folder layout was chosen 
 Decision: each run writes one folder under `results/raw/`, named `<date>_<model>_r<n>` where `r<n>` is the repeat number of the same configuration, holding one `cases.jsonl` line per case plus the run's audit database, trace export and `run.json`. A run id must be a single path component and an existing folder is never written into. Repeats (`r1`, `r2`) make agreement of a configuration with itself a first-class measurement.
 Reversed by: a consumer that needs per-case files, or run folders that grow past what a repository should hold.
 Where: solution-op02/measure/runner.py
+

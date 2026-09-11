@@ -1,0 +1,31 @@
+{
+  "run_id": "2026-09-12_gpt-4.1-mini_r2",
+  "model_requested": "openai/gpt-4.1-mini-2025-04-14",
+  "model_returned": [
+    "openai/gpt-4.1-mini"
+  ],
+  "base_url": "https://openrouter.ai",
+  "usage_convention": "completion_excludes_reasoning",
+  "usage_convention_source": "host-default",
+  "seed": null,
+  "git_commit": "d3a8fbd12c248dda284fa226ee4cba0b25a39a3e",
+  "harbour_root": "/Users/mac/Desktop/deployment-inc-solution-op02/original/deployment-inc/references/OP-01",
+  "cases_path": "/Users/mac/Desktop/deployment-inc-solution-op02/original/deployment-inc/references/OP-01/cases/cases.jsonl",
+  "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+  "started_at": "2026-09-11T18:48:50Z",
+  "finished_at": "2026-09-11T18:52:12Z",
+  "concurrency": 8,
+  "cases_total": 180,
+  "cases_completed": 180,
+  "cases_failed": 0,
+  "status": "completed",
+  "cost_usd": 0.79274,
+  "warnings": {
+    "model_mismatch": 696,
+    "usage_missing": 0,
+    "reasoning_missing": 0,
+    "scorer_error": 0,
+    "ended_without_action": 0
+  },
+  "notes": "retiring configuration, unchanged; OpenRouter; concurrency 8; repeat of r1"
+}

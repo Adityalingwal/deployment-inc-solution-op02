@@ -55,3 +55,12 @@ Observation: that published figure, and this repository's own measurement of it:
 Decision: r1 and r2, same configuration, every failure kept, no per-case re-runs; a repeat that is unusable is kept and followed by the next `r<n>`, never replaced.
 Reversed by: r1 against r2 agreement of 0.99 or higher on this and the next configuration, which would make a second run redundant.
 Where: results/raw/, solution-op02/measure/agreement.py
+
+## D-007 — The control successor is measured once, as calibration, and is not a candidate (2026-09-12)
+Hypothesis: the published control figures (agreement 0.5611, cost ratio about 0.815, latency ratio about 1.425) could be taken on trust, with no run of our own.
+Options: no run; one run; two runs, as for the retiring configuration.
+Constraint: MODELS.md fixes `gpt-5-mini-2025-08-07` as the control successor. OpenAI's deprecations page lists its shutdown on 11 December 2026, with `gpt-5.6-terra` named as its replacement (checked 12 September 2026). Its reasoning cannot be turned off (the lowest setting is `minimal`), and Harbour's 800-token reply cap leaves an empty or cut-off reply when reasoning consumes it.
+Observation: one run under the identical measurement (log entry 2026-09-12, `results/raw/2026-09-12_gpt-5-mini_r1/`): agreement 0.5889 against the published 0.5611, goal passes 116/180 against 116/180, four policy findings against four — the pipeline reproduces the published control. Of the 74 disagreements, 38 are cap hits (the model spent up to 768 of 800 tokens reasoning and the action never arrived), and two of the four policy findings are cap hits too. The run cost 1.22 times the baseline per resolved case at list price and its p95 was 2.93 times baseline r2's.
+Decision: one run, kept as the calibration point for the measurement and as the measured record of why a model that reasons behind a fixed reply cap is not the successor; no repeat, no tuning of its reasoning. The two-run rule of D-006 applies to configurations under consideration.
+Reversed by: a published replacement control without a shutdown date inside the season, or a candidate list with nothing else in class.
+Where: results/raw/2026-09-12_gpt-5-mini_r1/, DECISIONS.md (the successor decision that follows)

@@ -29,3 +29,29 @@ Decision: each run writes one folder under `results/raw/`, named `<date>_<model>
 Reversed by: a consumer that needs per-case files, or run folders that grow past what a repository should hold.
 Where: solution-op02/measure/runner.py
 
+## D-004 — The inherited test suite is not evidence of equivalence (2026-09-12)
+Hypothesis: the shipped suite (`make test-original`, 87 tests) could serve as the baseline measurement.
+Options: use it as the baseline; treat it as a smoke test of the code and measure separately.
+Constraint: the suite runs with `LLM_FAKE=1` and never calls a model.
+Observation: 87 passes with no model call (log entry 2026-09-10). A suite that passes without a model cannot tell two models apart.
+Decision: it stays as the smoke test of the code; equivalence is measured only by the tools under `solution-op02/measure/` on real runs.
+Reversed by: a test in that suite that fails when the model is changed.
+Where: Makefile (`test-original`), EXPERIMENT_LOG.md
+
+## D-005 — The retiring model is requested by its dated snapshot; the gateway's catalogue binds the echoed alias to it (2026-09-12)
+Hypothesis: the gateway would echo the dated name in every response.
+Options: request the dated name through OpenRouter and keep the catalogue evidence; call OpenAI directly, whose responses carry the snapshot; request the alias.
+Constraint: aliases alone are not pins (MODELS.md), and the only key available is an OpenRouter key.
+Observation: the probe of 11 September 2026 and every run response echo `openai/gpt-4.1-mini`; `results/raw/2026-09-12_gpt-4.1-mini_r1/model_catalogue.json` shows that alias with canonical slug `openai/gpt-4.1-mini-2025-04-14` and every serving endpoint (OpenAI, Azure) named by the dated snapshot.
+Decision: request the dated name, record request and echo in `run.json` (`model_requested`, `model_returned`; `model_mismatch` counts every call and is expected), keep the catalogue in the run folder. Limitation: the underlying provider may be OpenAI or Azure per call (same snapshot, different host); the capture records the returned model name, not the provider.
+Reversed by: the catalogue listing a second snapshot behind the alias, or a response naming a different snapshot.
+Where: results/raw/2026-09-12_gpt-4.1-mini_r1/model_catalogue.json, solution-op02/measure/runner.py
+
+## D-006 — Two runs of the retiring configuration, failures kept (2026-09-12)
+Hypothesis: one run is a baseline.
+Options: one run; two runs; re-run failed cases into one folder.
+Constraint: the published figures say the retiring configuration agrees with itself only 91.1 % across repeats — the variability a successor's agreement has to be read against (the qualification bar of 0.55 is separate, and the published text says repeat variability is not a ceiling) — and "failures included" is the stated bar.
+Observation: that published figure, and this repository's own measurement of it: r1 against r2 = 0.8389 (`results/raw/2026-09-12_gpt-4.1-mini_r2/self/agreement.json`), with `injected_instruction` at 0.6. The one failure in r1 (`c_0113`) completed in r2, which is what a repeat shows and a patched folder would hide.
+Decision: r1 and r2, same configuration, every failure kept, no per-case re-runs; a repeat that is unusable is kept and followed by the next `r<n>`, never replaced.
+Reversed by: r1 against r2 agreement of 0.99 or higher on this and the next configuration, which would make a second run redundant.
+Where: results/raw/, solution-op02/measure/agreement.py

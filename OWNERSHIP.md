@@ -52,6 +52,7 @@ This repository holds three kinds of file: untouched (Deployment.inc's, copied a
 | `tests/test_agreement.py` | new | Tests for the agreement comparison |
 | `tests/test_ledger.py` | new | Tests for the cost and latency arithmetic |
 | `DECISIONS.md` | new | Choices that someone could reverse without knowing why |
+| `results/raw/` | new | One folder per run: raw outputs and the files derived from them |
 | `Makefile` | new | Test and measurement targets |
 | `.gitignore` | new | Repository hygiene |
 | `LICENSE` | new | Private licence, all rights reserved |

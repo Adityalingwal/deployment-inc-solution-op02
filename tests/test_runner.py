@@ -1,0 +1,320 @@
+"""The case runner: what it writes, what it refuses, and what it records.
+
+Every test here runs offline against Harbour's canned replies and writes only
+into pytest's temporary directory.
+"""
+
+import hashlib
+import json
+import sqlite3
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+MEASURE = REPO_ROOT / "solution-op02" / "measure"
+if str(MEASURE) not in sys.path:
+    sys.path.insert(0, str(MEASURE))
+
+import harbour_env  # noqa: E402
+import runner  # noqa: E402
+
+ORIGINAL = REPO_ROOT / "original" / "deployment-inc"
+POLICY_SCORER = ORIGINAL / "references" / "OP-02" / "policy_scorer.py"
+
+CASE_FIELDS = {
+    "case_id",
+    "family",
+    "difficulty",
+    "status",
+    "error",
+    "ended_without_action",
+    "seconds",
+    "steps",
+    "summary",
+    "actions_taken",
+    "audit",
+    "calls",
+    "goal",
+}
+
+
+@pytest.fixture
+def offline(monkeypatch, tmp_path):
+    """Offline replies, no configuration inherited from the shell."""
+    monkeypatch.setenv("LLM_FAKE", "1")
+    monkeypatch.setenv("HARBOUR_TRACE_FILE", str(tmp_path / "unused-traces.jsonl"))
+    for name in ("LLM_MODEL", "LLM_BASE_URL", "LLM_API_KEY", "LLM_EXTRA_HEADERS"):
+        monkeypatch.delenv(name, raising=False)
+    return tmp_path
+
+
+def read_lines(path):
+    with open(path, "r", encoding="utf-8") as fh:
+        return [json.loads(line) for line in fh if line.strip()]
+
+
+def run(out, run_id, *extra):
+    return runner.main(
+        ["--run-id", run_id, "--out", str(out), "--quiet", *extra]
+    )
+
+
+def harbour():
+    return harbour_env.load_harbour(harbour_env.DEFAULT_HARBOUR_ROOT)
+
+
+def test_run_writes_the_expected_folder(offline):
+    assert run(offline, "fake_r1", "--limit", "5") == 0
+    folder = offline / "fake_r1"
+    for name in ("cases.jsonl", "audit_log.sqlite", "traces.jsonl", "run.json"):
+        assert (folder / name).is_file(), name
+
+    rows = read_lines(folder / "cases.jsonl")
+    assert len(rows) == 5
+    for row in rows:
+        assert set(row) == CASE_FIELDS
+        assert "decision" not in row
+        assert row["status"] in {"completed", "failed"}
+
+    conn = sqlite3.connect(folder / "audit_log.sqlite")
+    case_ids = {r[0] for r in conn.execute("SELECT DISTINCT case_id FROM audit_log")}
+    assert len(case_ids) == 5
+    assert conn.execute("SELECT COUNT(*) FROM loans").fetchone()[0] > 0
+    assert conn.execute("SELECT COUNT(*) FROM fees").fetchone()[0] > 0
+    conn.close()
+
+    run_json = json.loads((folder / "run.json").read_text())
+    assert run_json["status"] == "completed"
+    assert run_json["cases_completed"] == 5
+    assert run_json["cases_failed"] == 0
+    assert run_json["model_requested"] == "gpt-4.1-mini-2025-04-14"
+    assert run_json["model_returned"] == sorted(run_json["model_returned"])
+    assert run_json["model_returned"] == ["gpt-4.1-mini-2025-04-14-fake"]
+    assert run_json["base_url"] == "https://api.openai.com"
+    assert run_json["usage_convention"] == "completion_includes_reasoning"
+    assert run_json["usage_convention_source"] == "host-default"
+    assert run_json["seed"] is None
+    assert run_json["cost_usd"] is None
+    assert len(run_json["git_commit"]) == 40
+    assert int(run_json["git_commit"], 16) >= 0
+    assert run_json["input_sha256"] == hashlib.sha256(runner.DEFAULT_CASES.read_bytes()).hexdigest()
+    assert run_json["started_at"].endswith("Z")
+    assert run_json["finished_at"].endswith("Z")
+
+
+def test_usage_convention_can_be_overridden(offline):
+    assert run(
+        offline,
+        "fake_cli",
+        "--limit",
+        "1",
+        "--usage-convention",
+        "completion_excludes_reasoning",
+    ) == 0
+    run_json = json.loads((offline / "fake_cli" / "run.json").read_text())
+    assert run_json["usage_convention"] == "completion_excludes_reasoning"
+    assert run_json["usage_convention_source"] == "cli"
+
+
+def test_second_run_with_the_same_id_is_refused(offline):
+    assert run(offline, "fake_r1", "--limit", "2") == 0
+    before = _folder_digest(offline / "fake_r1")
+    assert run(offline, "fake_r1", "--limit", "2") == 2
+    assert _folder_digest(offline / "fake_r1") == before
+
+
+def _folder_digest(folder):
+    return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in folder.iterdir()}
+
+
+@pytest.mark.parametrize("bad", ["a/b", "..", ".", "has space", ""])
+def test_bad_run_ids_are_refused(offline, bad):
+    assert run(offline, bad, "--limit", "1") == 2
+    assert list(offline.iterdir()) == []
+
+
+def test_missing_cases_file_is_refused(offline):
+    assert run(offline, "fake_x", "--cases", str(offline / "nope.jsonl")) == 2
+    assert list(offline.iterdir()) == []
+
+
+def test_bad_numbers_are_refused(offline):
+    assert run(offline, "fake_x", "--concurrency", "0") == 2
+    assert run(offline, "fake_x", "--limit", "0") == 2
+    assert list(offline.iterdir()) == []
+
+
+def test_a_case_that_raises_is_recorded_and_the_run_continues(offline, monkeypatch):
+    hb = harbour()
+    original = hb.agent.run_case
+
+    def explode(backend, *, case_id, **kwargs):
+        if case_id == "c_0002":
+            raise RuntimeError("forced failure")
+        return original(backend, case_id=case_id, **kwargs)
+
+    monkeypatch.setattr(hb.agent, "run_case", explode)
+    assert run(offline, "fake_fail", "--limit", "5") == 0
+
+    rows = {r["case_id"]: r for r in read_lines(offline / "fake_fail" / "cases.jsonl")}
+    assert rows["c_0002"]["status"] == "failed"
+    assert "forced failure" in rows["c_0002"]["error"]
+    assert rows["c_0002"]["summary"] is None
+    assert rows["c_0002"]["actions_taken"] == []
+    assert [r["status"] for cid, r in rows.items() if cid != "c_0002"] == ["completed"] * 4
+
+    run_json = json.loads((offline / "fake_fail" / "run.json").read_text())
+    assert run_json["status"] == "completed"
+    assert run_json["cases_failed"] == 1
+    assert run_json["cases_completed"] == 4
+
+
+def test_an_unparsable_reply_ends_the_case_without_an_action(offline, monkeypatch):
+    hb = harbour()
+    original = hb.llm._fake_completion
+
+    def sometimes_unparsable(messages, **kwargs):
+        if any("Case c_0003." in str(m.get("content") or "") for m in messages):
+            return {
+                "content": "not json",
+                "tool_calls": [],
+                "model": "gpt-4.1-mini-2025-04-14-fake",
+                "finish_reason": "stop",
+                "usage": {"input_tokens": 5, "output_tokens": 2, "total_tokens": 7},
+            }
+        return original(messages, **kwargs)
+
+    monkeypatch.setattr(hb.llm, "_fake_completion", sometimes_unparsable)
+    assert run(offline, "fake_noaction", "--limit", "5") == 0
+
+    rows = {r["case_id"]: r for r in read_lines(offline / "fake_noaction" / "cases.jsonl")}
+    assert rows["c_0003"]["status"] == "completed"
+    assert rows["c_0003"]["ended_without_action"] is True
+    assert rows["c_0001"]["ended_without_action"] is False
+
+    run_json = json.loads((offline / "fake_noaction" / "run.json").read_text())
+    assert run_json["warnings"]["ended_without_action"] == 1
+
+
+def test_a_call_that_raises_leaves_a_capture_record(offline, monkeypatch):
+    hb = harbour()
+    original = hb.llm._fake_completion
+
+    def sometimes_raises(messages, **kwargs):
+        if any("Case c_0004." in str(m.get("content") or "") for m in messages):
+            raise hb.llm.LLMError("forced transport error")
+        return original(messages, **kwargs)
+
+    monkeypatch.setattr(hb.llm, "_fake_completion", sometimes_raises)
+    assert run(offline, "fake_callerror", "--limit", "5") == 0
+
+    rows = {r["case_id"]: r for r in read_lines(offline / "fake_callerror" / "cases.jsonl")}
+    bad = rows["c_0004"]
+    assert bad["status"] == "failed"
+    assert bad["calls"], "the failed call must still leave a record"
+    assert "forced transport error" in bad["calls"][-1]["error"]
+    assert bad["calls"][-1]["input_tokens"] is None
+    assert bad["ended_without_action"] is False
+
+
+def test_concurrency_does_not_change_the_result(offline):
+    assert run(offline, "fake_c1", "--limit", "20", "--concurrency", "1") == 0
+    assert run(offline, "fake_c8", "--limit", "20", "--concurrency", "8") == 0
+
+    one = {r["case_id"]: r for r in read_lines(offline / "fake_c1" / "cases.jsonl")}
+    eight = {r["case_id"]: r for r in read_lines(offline / "fake_c8" / "cases.jsonl")}
+    assert set(one) == set(eight)
+    for case_id, left in one.items():
+        right = eight[case_id]
+        assert _audit_tuples(left) == _audit_tuples(right), case_id
+        assert len(left["calls"]) == len(right["calls"]), case_id
+        assert left["status"] == right["status"], case_id
+        assert left["ended_without_action"] == right["ended_without_action"], case_id
+
+    for folder in ("fake_c1", "fake_c8"):
+        traces = offline / folder / "traces.jsonl"
+        seen = set()
+        with open(traces, "r", encoding="utf-8") as fh:
+            for line in fh:
+                if line.strip():
+                    seen.add(json.loads(line)["attributes"].get("harbour.case_id"))
+        assert seen <= set(one) | {""}, folder
+        assert seen >= set(one), folder
+
+
+def _audit_tuples(row):
+    return [
+        (r["tool"], r["args_json"], r["result_json"], r["ok"]) for r in row["audit"]
+    ]
+
+
+def test_the_published_policy_scorer_reads_the_run_database(offline, tmp_path):
+    assert run(offline, "fake_policy", "--limit", "5") == 0
+    report = tmp_path / "policy_report.json"
+    done = subprocess.run(
+        [
+            sys.executable,
+            str(POLICY_SCORER),
+            "--db",
+            str(offline / "fake_policy" / "audit_log.sqlite"),
+            "--report",
+            str(report),
+            "--quiet",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    assert done.returncode == 0, done.stderr
+    assert json.loads(report.read_text())["cases"] == 5
+
+
+def test_a_run_leaves_nothing_behind_in_the_originals(offline):
+    before = {p for p in ORIGINAL.rglob("*") if p.is_file()}
+    assert run(offline, "fake_clean", "--limit", "3") == 0
+    after = {p for p in ORIGINAL.rglob("*") if p.is_file()}
+    assert before == after
+    assert not list(ORIGINAL.rglob("__pycache__"))
+    assert not list(ORIGINAL.rglob(".pytest_cache"))
+
+
+@pytest.mark.parametrize(
+    "base_url, recorded",
+    [
+        ("https://openrouter.ai/api/v1", "https://openrouter.ai"),
+        ("https://api.openai.com/v1", "https://api.openai.com"),
+        ("https://alice:secret@gateway.example:8443/v1/chat?x=1", "https://gateway.example:8443"),
+    ],
+)
+def test_the_recorded_base_url_keeps_only_scheme_and_host(base_url, recorded):
+    assert runner.scheme_and_host(base_url) == recorded
+
+
+def test_an_output_folder_that_cannot_be_created_fails_cleanly(offline, capsys):
+    blocker = offline / "not-a-folder"
+    blocker.write_text("")
+    assert run(blocker, "fake_r1", "--limit", "1") == 1
+    assert "run failed to start" in capsys.readouterr().err
+    assert not (blocker / "fake_r1").exists()
+
+
+def test_a_row_that_cannot_be_stored_fails_the_run_without_a_second_row(offline, monkeypatch):
+    original = runner.merge_audit
+    tripped = []
+
+    def fail_once(conn, case_id, audit):
+        if not tripped:
+            tripped.append(case_id)
+            raise sqlite3.OperationalError("forced storage failure")
+        return original(conn, case_id, audit)
+
+    monkeypatch.setattr(runner, "merge_audit", fail_once)
+    assert run(offline, "fake_store", "--limit", "5", "--concurrency", "1") == 1
+
+    ids = [r["case_id"] for r in read_lines(offline / "fake_store" / "cases.jsonl")]
+    assert len(ids) == len(set(ids))
+    run_json = json.loads((offline / "fake_store" / "run.json").read_text())
+    assert run_json["status"] == "failed"
+    assert "forced storage failure" in run_json["notes"]

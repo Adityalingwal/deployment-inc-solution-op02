@@ -176,7 +176,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--run", required=True, type=Path)
     parser.add_argument("--reference", required=True, type=Path)
     parser.add_argument("--cases", type=Path, default=None)
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=None,
+        help="folder for the two output files (default: the run folder)",
+    )
     args = parser.parse_args(argv)
+    out = args.out or args.run
+    out.mkdir(parents=True, exist_ok=True)
 
     run_json = json.loads((args.run / "run.json").read_text(encoding="utf-8"))
     cases_path = args.cases or Path(run_json["cases_path"])
@@ -191,10 +199,10 @@ def main(argv: list[str] | None = None) -> int:
         "run_id": run_json["run_id"],
         **report,
     }
-    (args.run / "agreement.json").write_text(
+    (out / "agreement.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8"
     )
-    with open(args.run / "equivalence.jsonl", "w", encoding="utf-8") as fh:
+    with open(out / "equivalence.jsonl", "w", encoding="utf-8") as fh:
         for row in report["cases"]:
             fh.write(
                 json.dumps({"id": row["id"], "old": row["old"], "new": row["new"]}) + "\n"

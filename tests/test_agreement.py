@@ -265,3 +265,26 @@ def test_the_command_writes_both_files(tmp_path):
     ]
     assert [set(r) for r in rows] == [{"id", "old", "new"}, {"id", "old", "new"}]
     assert rows[1]["new"] is None
+
+
+def test_the_command_can_write_elsewhere(tmp_path):
+    run_dir = tmp_path / "run"
+    run_dir.mkdir()
+    cases_path = write_lines(
+        tmp_path / "all_cases.jsonl",
+        [{"case_id": "c_1", "family": "fee_waiver"}, {"case_id": "c_2", "family": "out_of_scope"}],
+    )
+    (run_dir / "run.json").write_text(
+        json.dumps({"run_id": "r2", "cases_path": str(cases_path)}), encoding="utf-8"
+    )
+    write_lines(run_dir / "cases.jsonl", [case_row("c_1", waiver())])
+    reference = published(tmp_path / "ref.jsonl", [("c_1", decision([]))])
+    elsewhere = tmp_path / "elsewhere"
+
+    assert agreement.main(
+        ["--run", str(run_dir), "--reference", str(reference), "--out", str(elsewhere)]
+    ) == 0
+    report = json.loads((elsewhere / "agreement.json").read_text())
+    assert report["run_id"] == "r2"
+    assert (elsewhere / "equivalence.jsonl").exists()
+    assert sorted(p.name for p in run_dir.iterdir()) == ["cases.jsonl", "run.json"]

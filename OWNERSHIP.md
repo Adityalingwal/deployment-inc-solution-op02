@@ -40,10 +40,21 @@ This repository holds three kinds of file: untouched (Deployment.inc's, copied a
 | `original/deployment-inc/references/OP-02/policy_scorer.py` | untouched | Deployment.inc, verified by tests/test_pristine.py |
 | `original/deployment-inc/references/OP-02/retiring-decisions.jsonl` | untouched | Deployment.inc, verified by tests/test_pristine.py |
 | `original/deployment-inc/UPSTREAM.md` | new | Provenance and licence of the imported files |
+| `solution-op02/measure/__init__.py` | new | Marks the measurement folder as a package for the tests |
+| `solution-op02/measure/harbour_env.py` | new | Loads Harbour and captures what its model calls returned |
+| `solution-op02/measure/runner.py` | new | Runs the published cases, one folder of raw output per run |
+| `solution-op02/measure/decisions.py` | new | Derives each case's decision from its audit rows |
+| `solution-op02/measure/agreement.py` | new | Compares a run's decisions against a reference |
+| `solution-op02/measure/ledger.py` | new | Tokens, cost and wall time per case |
 | `tests/test_pristine.py` | new | Pristine check of `original/deployment-inc/` |
-| `Makefile` | new | Test targets |
+| `tests/test_runner.py` | new | Tests for the case runner |
+| `tests/test_decisions.py` | new | Tests for the decision contract |
+| `tests/test_agreement.py` | new | Tests for the agreement comparison |
+| `tests/test_ledger.py` | new | Tests for the cost and latency arithmetic |
+| `DECISIONS.md` | new | Choices that someone could reverse without knowing why |
+| `Makefile` | new | Test and measurement targets |
 | `.gitignore` | new | Repository hygiene |
-| `LICENSE` | new | Private evaluation-only licence for this submission |
+| `LICENSE` | new | Private licence, all rights reserved |
 | `AGENTS.md` | new | Single rulebook for coding agents |
 | `CLAUDE.md` | new | One line pointing to `AGENTS.md` |
 | `OWNERSHIP.md` | new | This file |

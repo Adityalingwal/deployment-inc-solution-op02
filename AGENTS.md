@@ -10,7 +10,8 @@ A solution to Open Problem 02 (The Deprecation Notice) from the Deployment.inc S
 
 - `original/deployment-inc/` — Deployment.inc's original files, copied unchanged from their public repository, at the same paths. Provenance and licence in `original/deployment-inc/UPSTREAM.md`. Never edited.
 - `solution-op02/harbour/` — our working copy of Harbour. Created only when modification begins; all changes are tracked here. `diff -r original/deployment-inc/references/OP-01/harbour solution-op02/harbour` shows exactly what we changed.
-- `eval/` — our evaluation suite. Black-box: it takes a service URL and artifact paths, and never imports `harbour`.
+- `solution-op02/measure/` — the measurement tools: case runner, decision extractor, agreement scorer, cost/latency ledger. All offline-testable.
+- `solution-op02/eval/` — our evaluation suite. Black-box: it takes a service URL and artifact paths, and never imports `harbour`.
 - `results/` — every run, including failed ones. Raw outputs in `results/raw/`.
 - `OWNERSHIP.md` — per-file table: untouched, modified, or new.
 
@@ -19,7 +20,8 @@ A solution to Open Problem 02 (The Deprecation Notice) from the Deployment.inc S
 - `make test-original` — Deployment.inc's own offline Harbour tests, run from inside `original/deployment-inc/`.
 - `make test` — our tests, including the pristine check of `original/deployment-inc/`.
 - `make test-all` — both.
-(More commands are added when the runner exists.)
+- `make run RUN_ID=…` — run the published cases against the configuration in the environment, writing `results/raw/<RUN_ID>/`.
+- `make score RUN_ID=…` — decisions, agreement against the reference, ledger, policy report for that run.
 
 ## Rules
 

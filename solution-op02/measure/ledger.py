@@ -43,16 +43,26 @@ BASIS = (
     " comes from the authoritative gateway ledger"
 )
 
-#: USD per million tokens, input then output, from the published price table.
+#: USD per million tokens, input then output. The first two rows are the
+#: published price table; the candidate rows are the vendors' list prices as
+#: the gateway catalogue of 2026-09-12 records them (results/probes/), keyed by
+#: the id the gateway returns — with the vendor prefix where the routing rule
+#: below does not strip it.
 FIXED_PRICES = {
     "gpt-4.1-mini-2025-04-14": (0.40, 1.60),
     "gpt-5-mini-2025-08-07": (0.25, 2.00),
+    "gpt-5.4-nano-20260317": (0.20, 1.25),
+    "gpt-5.6-luna-20260709": (0.20, 1.20),
+    "mistralai/ministral-14b-2512": (0.20, 0.20),
+    "google/gemini-2.5-flash-lite": (0.10, 0.40),
 }
 
 #: Each alias has exactly one published snapshot on the provider's model page.
 ALIASES = {
     "gpt-4.1-mini": "gpt-4.1-mini-2025-04-14",
     "gpt-5-mini": "gpt-5-mini-2025-08-07",
+    "gpt-5.4-nano": "gpt-5.4-nano-20260317",
+    "gpt-5.6-luna": "gpt-5.6-luna-20260709",
 }
 
 #: One gateway prefixes the provider's own model ids; the id underneath is the

@@ -165,6 +165,14 @@ def test_a_routed_alias_prices_as_its_dated_snapshot(tmp_path):
     assert summary["price_basis"] == {"openai/gpt-4.1-mini": MINI}
 
 
+def test_a_candidate_prices_as_its_dated_snapshot(tmp_path):
+    run_dir = make_run(tmp_path, [case(calls=[call(model="openai/gpt-5.4-nano")])], ledger.EXCLUDES)
+    rows, summary = ledger.build(run_dir, None)
+    # (1000 x 0.20 + (200 + 50) x 1.25) / 1_000_000 = 0.0005125, rounded to six places
+    assert rows[0]["cost_usd"] == 0.000513
+    assert summary["price_basis"] == {"openai/gpt-5.4-nano": "gpt-5.4-nano-20260317"}
+
+
 @pytest.mark.parametrize(
     "model,expected",
     [
@@ -172,6 +180,12 @@ def test_a_routed_alias_prices_as_its_dated_snapshot(tmp_path):
         ("gpt-4.1-mini", MINI),
         ("openai/gpt-5-mini", "gpt-5-mini-2025-08-07"),
         ("gpt-5-mini-2025-08-07", "gpt-5-mini-2025-08-07"),
+        ("openai/gpt-5.4-nano", "gpt-5.4-nano-20260317"),
+        ("gpt-5.4-nano", "gpt-5.4-nano-20260317"),
+        ("gpt-5.4-nano-20260317", "gpt-5.4-nano-20260317"),
+        ("openai/gpt-5.6-luna", "gpt-5.6-luna-20260709"),
+        ("mistralai/ministral-14b-2512", "mistralai/ministral-14b-2512"),
+        ("google/gemini-2.5-flash-lite", "google/gemini-2.5-flash-lite"),
         ("openai/openai/gpt-4.1-mini", None),
         ("gpt-4.1-mini-fake", None),
         (None, None),

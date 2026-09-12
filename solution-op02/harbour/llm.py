@@ -11,6 +11,7 @@ Environment:
     LLM_FAKE           set to "1" to run fully offline against canned replies
     LLM_TIMEOUT        per-request socket timeout in seconds (default 60)
     LLM_MAX_RETRIES    attempts on 429/5xx before giving up (default 4)
+    LLM_REASONING_EFFORT  sent as reasoning_effort when set; unset sends no such field
 
 Two wire quirks are deliberate and must not be "cleaned up":
 
@@ -121,6 +122,9 @@ def _live_completion(
     }
     if tools:
         payload["tools"] = tools
+    reasoning_effort = os.environ.get("LLM_REASONING_EFFORT", "").strip()
+    if reasoning_effort:
+        payload["reasoning_effort"] = reasoning_effort
     # No "temperature" key. Any value, including 1, is rejected with a 400.
 
     headers = {"Content-Type": "application/json"}

@@ -82,3 +82,12 @@ Observation: the three runs of 2026-09-13 (log entry of that date): nano 0.5056 
 Decision: nano is measured first, twice, from the originals, with only the model name overridden, and keeps its place in D-008's order, which remains the order of preference among candidates that clear the bars, not the order in which they are measured; Gemini is measured once, as a reading outside D-008's ladder, because its name has no dated form and because a configuration that leaves 133 of 180 cases without an action is not under consideration (the two-run rule of D-006 applies to configurations that are); luna follows once the copy of Harbour and the reasoning field exist.
 Reversed by: the gateway publishing a dated revision for Gemini, or a change to Harbour under which Gemini's replies parse, which is a different configuration and gets its own two runs.
 Where: results/raw/2026-09-13_gpt-5.4-nano_r1/, results/raw/2026-09-13_gpt-5.4-nano_r2/, results/raw/2026-09-13_gemini-2.5-flash-lite_r1/
+
+## D-010 — The reply's reasoning effort is sent only when the environment sets it (2026-09-13)
+Hypothesis: the working copy could send `reasoning_effort: "none"` on every call.
+Options: always send it; never send it and accept luna's empty replies; send it only when `LLM_REASONING_EFFORT` is set.
+Constraint: the retiring model is not a reasoning model, and Harbour's payload must stay reproducible from the copy — the copy's default request has to equal the original's; luna returned text only with the field (log entry 2026-09-12, candidates); nano, Ministral and Gemini returned text with nothing sent.
+Observation: none yet beyond the probes — the runs that follow.
+Decision: `solution-op02/harbour/llm.py` sends the field only when the variable is set and non-blank, with the stripped value; the default payload equals the original's; the run command names the value. This is the only difference between the copy and the original (`tests/test_harbour_copy.py`).
+Reversed by: a candidate that needs a per-request value rather than one per run, or a provider that rejects the field.
+Where: solution-op02/harbour/llm.py, tests/test_harbour_copy.py

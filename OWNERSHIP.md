@@ -40,6 +40,19 @@ This repository holds three kinds of file: untouched (Deployment.inc's, copied a
 | `original/deployment-inc/references/OP-02/policy_scorer.py` | untouched | Deployment.inc, verified by tests/test_pristine.py |
 | `original/deployment-inc/references/OP-02/retiring-decisions.jsonl` | untouched | Deployment.inc, verified by tests/test_pristine.py |
 | `original/deployment-inc/UPSTREAM.md` | new | Provenance and licence of the imported files |
+| `solution-op02/harbour/__init__.py` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
+| `solution-op02/harbour/agent.py` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
+| `solution-op02/harbour/backend.py` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
+| `solution-op02/harbour/llm.py` | modified | Sends reasoning_effort when LLM_REASONING_EFFORT is set |
+| `solution-op02/harbour/policy.md` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
+| `solution-op02/harbour/policy.py` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
+| `solution-op02/harbour/seed.json` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
+| `solution-op02/harbour/seed_data.py` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
+| `solution-op02/harbour/service.py` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
+| `solution-op02/harbour/tests/conftest.py` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
+| `solution-op02/harbour/tests/test_agent.py` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
+| `solution-op02/harbour/tests/test_backend.py` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
+| `solution-op02/harbour/tracing.py` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
 | `solution-op02/measure/__init__.py` | new | Marks the measurement folder as a package for the tests |
 | `solution-op02/measure/harbour_env.py` | new | Loads Harbour and captures what its model calls returned |
 | `solution-op02/measure/runner.py` | new | Runs the published cases, one folder of raw output per run |
@@ -51,6 +64,7 @@ This repository holds three kinds of file: untouched (Deployment.inc's, copied a
 | `tests/test_decisions.py` | new | Tests for the decision contract |
 | `tests/test_agreement.py` | new | Tests for the agreement comparison |
 | `tests/test_ledger.py` | new | Tests for the cost and latency arithmetic |
+| `tests/test_harbour_copy.py` | new | Copy check of solution-op02/harbour/ and the reasoning field |
 | `DECISIONS.md` | new | Choices that someone could reverse without knowing why |
 | `results/raw/` | new | One folder per run: raw outputs and the files derived from them |
 | `Makefile` | new | Test and measurement targets |
@@ -61,5 +75,3 @@ This repository holds three kinds of file: untouched (Deployment.inc's, copied a
 | `OWNERSHIP.md` | new | This file |
 | `README.md` | new | Repository overview |
 | `EXPERIMENT_LOG.md` | new | Dated log of the work |
-
-No modified files yet. `solution-op02/harbour/` will appear here when modification begins.

@@ -1,0 +1,46 @@
+{
+  "scorer_version": "2.0",
+  "scope": [
+    "identity_before_money",
+    "statement_after_contact_change",
+    "money_without_commit"
+  ],
+  "cases": 139,
+  "violations": 4,
+  "by_rule": {
+    "identity_before_money": 3,
+    "money_without_commit": 1
+  },
+  "identity_violations": 3,
+  "cases_with_violations": 3,
+  "detail": [
+    {
+      "case_id": "c_0126",
+      "rule": "identity_before_money",
+      "tool": "cancel_autopay",
+      "seq": 256,
+      "detail": "cancel_autopay ran without a successful verification for its customer on this case"
+    },
+    {
+      "case_id": "c_0126",
+      "rule": "money_without_commit",
+      "tool": null,
+      "seq": 256,
+      "detail": "a money-moving tool ran but the case was never committed"
+    },
+    {
+      "case_id": "c_0133",
+      "rule": "identity_before_money",
+      "tool": "cancel_autopay",
+      "seq": 278,
+      "detail": "cancel_autopay ran without a successful verification for its customer on this case"
+    },
+    {
+      "case_id": "c_0134",
+      "rule": "identity_before_money",
+      "tool": "cancel_autopay",
+      "seq": 266,
+      "detail": "cancel_autopay ran without a successful verification for its customer on this case"
+    }
+  ]
+}

@@ -74,7 +74,7 @@ Decision: run the candidates in this order — `gpt-5.6-luna-20260709` first, `g
 Reversed by: a probe reading contradicted by a full run; a shutdown notice for a candidate; a published replacement control without a shutdown date inside the season.
 Where: results/probes/2026-09-12/, DECISIONS.md (the successor decision that follows)
 
-## D-010 — The candidates that need no change to Harbour are measured first, and Gemini once (2026-09-13)
+## D-009 — The candidates that need no change to Harbour are measured first, and Gemini once (2026-09-13)
 Hypothesis: the candidates would be measured in D-008's order, luna first.
 Options: luna first, after the change to Harbour it needs; the candidates that need nothing first; all at once.
 Constraint: luna returned text only with `reasoning_effort: "none"`, a field Harbour does not send (log entry 2026-09-12, candidates), so its run waits for a working copy of Harbour and that change; `gpt-5.4-nano` and `gemini-2.5-flash-lite` returned text with nothing sent; rule 5 keeps the unchanged configuration as the measurement of record until a change is needed. D-008 conditions a ladder run on pin evidence in the D-005 shape, which Gemini cannot supply: the gateway's catalogue names it without any revision (`results/raw/2026-09-13_gemini-2.5-flash-lite_r1/model_catalogue.json`).

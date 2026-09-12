@@ -1,0 +1,52 @@
+{
+  "http_status": 200,
+  "request_extra": {},
+  "requested": "openai/gpt-5.4-nano-20260317",
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Rivers shape the Earth and the lives of the people who live along their banks.",
+          "reasoning": null,
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "max_output_tokens"
+      }
+    ],
+    "created": 1789210228,
+    "id": "gen-1789210228-7HYOypFWEPkzPnjAGatR",
+    "model": "openai/gpt-5.4-nano",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 20,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "cost": 2.76e-05,
+      "cost_details": {
+        "upstream_inference_completions_cost": 2.5e-05,
+        "upstream_inference_cost": 2.76e-05,
+        "upstream_inference_prompt_cost": 2.6e-06
+      },
+      "is_byok": false,
+      "prompt_tokens": 13,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "video_tokens": 0
+      },
+      "total_tokens": 33
+    }
+  },
+  "wall_seconds": 2.04
+}

@@ -1,0 +1,15 @@
+{
+  "after_settled": {
+    "limit_remaining": 0.4502815800000004,
+    "read_at": "2026-09-12T10:53:03.147Z",
+    "usage": 4.54971842
+  },
+  "before": {
+    "limit_remaining": 0.4503776799999999,
+    "read_at": "2026-09-12T10:50:25.933Z",
+    "usage": 4.54962232
+  },
+  "calls": 5,
+  "delta_usd": 0.0001,
+  "note": "account-wide usage counter of the key (GET /api/v1/auth/key, data.usage, USD, unrounded), read before the first probe call and at least two minutes after the last; nothing else used the key in between. Five 20-token calls: one per candidate plus one on gpt-5.6-luna with reasoning_effort none. This is the gateway's charge as seen from the account, not a per-call ledger."
+}

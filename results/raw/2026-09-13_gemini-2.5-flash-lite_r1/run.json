@@ -1,0 +1,31 @@
+{
+  "run_id": "2026-09-13_gemini-2.5-flash-lite_r1",
+  "model_requested": "google/gemini-2.5-flash-lite",
+  "model_returned": [
+    "google/gemini-2.5-flash-lite"
+  ],
+  "base_url": "https://openrouter.ai",
+  "usage_convention": "completion_excludes_reasoning",
+  "usage_convention_source": "host-default",
+  "seed": null,
+  "git_commit": "1d8dc172b56f5132e05676b6ca5d7303e6d74b23",
+  "harbour_root": "/Users/mac/Desktop/deployment-inc-solution-op02/original/deployment-inc/references/OP-01",
+  "cases_path": "/Users/mac/Desktop/deployment-inc-solution-op02/original/deployment-inc/references/OP-01/cases/cases.jsonl",
+  "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+  "started_at": "2026-09-12T19:53:37Z",
+  "finished_at": "2026-09-12T19:54:50Z",
+  "concurrency": 8,
+  "cases_total": 180,
+  "cases_completed": 180,
+  "cases_failed": 0,
+  "status": "completed",
+  "cost_usd": null,
+  "warnings": {
+    "model_mismatch": 0,
+    "usage_missing": 15,
+    "reasoning_missing": 0,
+    "scorer_error": 0,
+    "ended_without_action": 133
+  },
+  "notes": "candidate gemini-2.5-flash-lite, swapped into the unchanged configuration; OpenRouter; concurrency 8"
+}

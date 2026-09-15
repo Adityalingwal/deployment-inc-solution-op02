@@ -87,7 +87,7 @@ Where: results/raw/2026-09-13_gpt-5.4-nano_r1/, results/raw/2026-09-13_gpt-5.4-n
 Hypothesis: the working copy could send `reasoning_effort: "none"` on every call.
 Options: always send it; never send it and accept luna's empty replies; send it only when `LLM_REASONING_EFFORT` is set.
 Constraint: the retiring model is not a reasoning model, and Harbour's payload must stay reproducible from the copy — the copy's default request has to equal the original's; luna returned text only with the field (log entry 2026-09-12, candidates); nano, Ministral and Gemini returned text with nothing sent.
-Observation: none yet beyond the probes — the runs that follow.
+Observation: the two runs of 2026-09-15 (log entry of that date; `results/raw/2026-09-15_gpt-5.6-luna_r1/` and `_r2/`): every call carried the field and reported 0 reasoning tokens; agreement with the published decisions 0.7333 and 0.75, with itself 0.8778.
 Decision: `solution-op02/harbour/llm.py` sends the field only when the variable is set and non-blank, with the stripped value; the default payload equals the original's; the run command names the value. This is the only difference between the copy and the original (`tests/test_harbour_copy.py`).
 Reversed by: a candidate that needs a per-request value rather than one per run, or a provider that rejects the field.
 Where: solution-op02/harbour/llm.py, tests/test_harbour_copy.py

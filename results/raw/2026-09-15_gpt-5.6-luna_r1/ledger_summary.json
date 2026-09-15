@@ -1,0 +1,28 @@
+{
+  "run_id": "2026-09-15_gpt-5.6-luna_r1",
+  "basis": "self-captured provider usage; development estimate \u2014 the graded figure comes from the authoritative gateway ledger",
+  "usage_convention": "completion_excludes_reasoning",
+  "price_basis": {
+    "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+  },
+  "cases": 180,
+  "resolved_cases": 91,
+  "cases_with_null_cost": 0,
+  "cases_with_null_usage": 0,
+  "latency_cases": 180,
+  "calls": 589,
+  "input_tokens": 1559922,
+  "output_tokens": 25593,
+  "reasoning_tokens": 0,
+  "cached_tokens": 1500873,
+  "cost_usd_total": 0.342696,
+  "cost_per_resolved_case": 0.003766,
+  "p50_seconds": 7.184,
+  "p95_seconds": 11.352,
+  "warnings": {
+    "usage_missing": 0,
+    "reasoning_missing": 0,
+    "unpriced_model": 0,
+    "unknown_convention": 0
+  }
+}

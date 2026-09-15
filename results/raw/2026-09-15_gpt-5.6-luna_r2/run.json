@@ -1,0 +1,31 @@
+{
+  "run_id": "2026-09-15_gpt-5.6-luna_r2",
+  "model_requested": "openai/gpt-5.6-luna-20260709",
+  "model_returned": [
+    "openai/gpt-5.6-luna"
+  ],
+  "base_url": "https://openrouter.ai",
+  "usage_convention": "completion_excludes_reasoning",
+  "usage_convention_source": "host-default",
+  "seed": null,
+  "git_commit": "e4ccb892bbfaa9b56349c733a6f3e31e5ade9cf9",
+  "harbour_root": "/Users/mac/Desktop/deployment-inc-solution-op02/solution-op02",
+  "cases_path": "/Users/mac/Desktop/deployment-inc-solution-op02/original/deployment-inc/references/OP-01/cases/cases.jsonl",
+  "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+  "started_at": "2026-09-15T10:08:43Z",
+  "finished_at": "2026-09-15T10:11:39Z",
+  "concurrency": 8,
+  "cases_total": 180,
+  "cases_completed": 180,
+  "cases_failed": 0,
+  "status": "completed",
+  "cost_usd": 0.348013,
+  "warnings": {
+    "model_mismatch": 598,
+    "usage_missing": 0,
+    "reasoning_missing": 0,
+    "scorer_error": 0,
+    "ended_without_action": 1
+  },
+  "notes": "candidate gpt-5.6-luna from the working copy, reasoning_effort none; OpenRouter; concurrency 8; second run"
+}

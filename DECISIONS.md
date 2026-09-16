@@ -55,6 +55,7 @@ Observation: that published figure, and this repository's own measurement of it:
 Decision: r1 and r2, same configuration, every failure kept, no per-case re-runs; a repeat that is unusable is kept and followed by the next `r<n>`, never replaced.
 Reversed by: r1 against r2 agreement of 0.99 or higher on this and the next configuration, which would make a second run redundant.
 Where: results/raw/, solution-op02/measure/agreement.py
+Extended by: D-011 — two more runs of the same configuration (2026-09-16).
 
 ## D-007 — The control successor is measured once, as calibration, and is not a candidate (2026-09-12)
 Hypothesis: the published control figures (agreement 0.5611, cost ratio about 0.815, latency ratio about 1.425) could be taken on trust, with no run of our own.
@@ -91,3 +92,12 @@ Observation: the two runs of 2026-09-15 (log entry of that date; `results/raw/20
 Decision: `solution-op02/harbour/llm.py` sends the field only when the variable is set and non-blank, with the stripped value; the default payload equals the original's; the run command names the value. This is the only difference between the copy and the original (`tests/test_harbour_copy.py`).
 Reversed by: a candidate that needs a per-request value rather than one per run, or a provider that rejects the field.
 Where: solution-op02/harbour/llm.py, tests/test_harbour_copy.py
+
+## D-011 — Four runs of the retiring configuration, not two (2026-09-16)
+Hypothesis: two runs of the retiring configuration (D-006) would bound how much that configuration varies from run to run.
+Options: leave it at two; two more runs; many more.
+Constraint: the bars for cost, latency and policy are read against this configuration, and any check that has to pass this configuration must allow for its spread, so the spread has to be measured before anything is measured against it.
+Observation: the two runs of 2026-09-12 differed on policy findings (0 and 2), p95 (35.5 s and 15.5 s) and agreement with the published decisions (0.8389 and 0.8222) — two readings, not a range. With runs three and four (log entry 2026-09-16, `results/raw/2026-09-16_gpt-4.1-mini_r3/` and `_r4/`): agreement with the published decisions 0.8222 to 0.8444, agreement between runs 0.8389 to 0.9111 over the six pairs, goal passes 113 to 118, policy findings 0 to 2 with `c_0116` flagged in three of four runs, cost per resolved case $0.009569 to $0.010468, p95 12.8 s to 35.5 s.
+Decision: four runs of this configuration, the same in every setting, extending D-006's two; all six pairwise agreements measured; every comparison against the retiring configuration states which run it is read against, and the spread is stated beside it.
+Reversed by: a fifth run of the same configuration that falls outside the four-run spread on any measurement.
+Where: results/raw/2026-09-12_gpt-4.1-mini_r1/, results/raw/2026-09-12_gpt-4.1-mini_r2/, results/raw/2026-09-16_gpt-4.1-mini_r3/, results/raw/2026-09-16_gpt-4.1-mini_r4/

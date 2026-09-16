@@ -1,0 +1,22 @@
+{
+  "note": "account-wide usage counter of the key (GET /api/v1/auth/key, data.usage, USD, unrounded), read before and after this run; nothing else used the key in between. The counter updates with a delay, so 'after_settled' (at least two minutes later) is the reading the delta uses. This is the gateway's charge as seen from the account, not a per-call ledger. No probe was made before this run: this configuration ran 360 live cases on 2026-09-12 under results/raw/.",
+  "probe": null,
+  "run": {
+    "after": {
+      "limit_remaining": 29.49149263,
+      "read_at": "2026-09-16T11:08:40.860Z",
+      "usage": 0.50850737
+    },
+    "after_settled": {
+      "limit_remaining": 29.47299743,
+      "read_at": "2026-09-16T11:10:54.010Z",
+      "usage": 0.52700257
+    },
+    "before": {
+      "limit_remaining": 29.83476783,
+      "read_at": "2026-09-16T11:05:21.479Z",
+      "usage": 0.16523217
+    },
+    "delta_usd": 0.3618
+  }
+}

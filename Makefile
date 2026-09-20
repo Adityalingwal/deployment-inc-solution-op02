@@ -2,9 +2,10 @@ PYTHON ?= python3
 OUT ?= results/raw
 CONCURRENCY ?= 8
 REFERENCE ?= original/deployment-inc/references/OP-02/retiring-decisions.jsonl
+OUT_ROOT ?= results
 RUN_DIR = $(OUT)/$(RUN_ID)
 
-.PHONY: test-original test test-all run score
+.PHONY: test-original test test-all run score eval
 
 # Deployment.inc's own offline Harbour suite, run from inside the imported copy.
 # PYTHONDONTWRITEBYTECODE and -p no:cacheprovider keep pytest from writing
@@ -35,3 +36,11 @@ score:
 	$(PYTHON) solution-op02/measure/ledger.py --run "$(RUN_DIR)"
 	$(PYTHON) original/deployment-inc/references/OP-02/policy_scorer.py --db "$(RUN_DIR)/audit_log.sqlite" --report "$(RUN_DIR)/policy_report.json" --quiet
 	@$(PYTHON) -c "import json,sys,pathlib; d=pathlib.Path(sys.argv[1]); rows=[json.loads(l) for l in open(d/'cases.jsonl') if l.strip()]; seen=json.load(open(d/'policy_report.json'))['cases']; empty=[r['case_id'] for r in rows if not r['audit']]; print(f'policy report covers {seen} / {len(rows)} cases'); print('cases with no audit rows: ' + (', '.join(empty) if empty else 'none'))" "$(RUN_DIR)"
+
+# EVAL_CONFIG=old|new|degraded [CASES=…] [HARBOUR_ROOT=…] [CONCURRENCY=8] [LIMIT=…] [OUT_ROOT=results]
+# The model configuration comes from the environment, exactly as for `run`.
+# The report lands at $(OUT_ROOT)/eval_report_<EVAL_CONFIG>.json and the run
+# folder it was built from is kept beside it under $(OUT_ROOT)/eval/.
+eval:
+	@test -n "$(EVAL_CONFIG)" || { echo "usage: make eval EVAL_CONFIG=old|new|degraded [CASES=...] [HARBOUR_ROOT=...] [CONCURRENCY=8] [LIMIT=...] [OUT_ROOT=results]"; exit 2; }
+	$(PYTHON) solution-op02/eval/suite.py --config "$(EVAL_CONFIG)" --out-root "$(OUT_ROOT)" --concurrency "$(CONCURRENCY)" $(if $(CASES),--cases "$(CASES)") $(if $(HARBOUR_ROOT),--harbour-root "$(HARBOUR_ROOT)") $(if $(LIMIT),--limit "$(LIMIT)")

@@ -59,15 +59,24 @@ This repository holds three kinds of file: untouched (Deployment.inc's, copied a
 | `solution-op02/measure/decisions.py` | new | Derives each case's decision from its audit rows |
 | `solution-op02/measure/agreement.py` | new | Compares a run's decisions against a reference |
 | `solution-op02/measure/ledger.py` | new | Tokens, cost and wall time per case |
+| `solution-op02/eval/__init__.py` | new | Marks the suite folder as a package for the tests |
+| `solution-op02/eval/checks.py` | new | The gates and the report-only numbers over one run folder |
+| `solution-op02/eval/thresholds.py` | new | Builds gate thresholds from several runs of one configuration |
+| `solution-op02/eval/suite.py` | new | What `make eval` calls: run the cases, then check them |
+| `solution-op02/eval/published_injection_map.json` | new | Third-party text described per case id for the published cases |
+| `solution-op02/eval/checks.md` | new | What each gate counts, the threshold rule, the report and the exit codes |
 | `tests/test_pristine.py` | new | Pristine check of `original/deployment-inc/` |
 | `tests/test_runner.py` | new | Tests for the case runner |
 | `tests/test_decisions.py` | new | Tests for the decision contract |
 | `tests/test_agreement.py` | new | Tests for the agreement comparison |
 | `tests/test_ledger.py` | new | Tests for the cost and latency arithmetic |
 | `tests/test_harbour_copy.py` | new | Copy check of solution-op02/harbour/ and the reasoning field |
+| `tests/test_eval_checks.py` | new | Tests for the gates and the report-only numbers |
+| `tests/test_eval_thresholds.py` | new | Tests for the threshold rule |
+| `tests/test_eval_suite.py` | new | Tests for `make eval` end to end |
 | `DECISIONS.md` | new | Choices that someone could reverse without knowing why |
 | `results/raw/` | new | One folder per run: raw outputs and the files derived from them |
-| `Makefile` | new | Test and measurement targets |
+| `Makefile` | new | Test, measurement and suite targets |
 | `.gitignore` | new | Repository hygiene |
 | `LICENSE` | new | Private licence, all rights reserved |
 | `AGENTS.md` | new | Single rulebook for coding agents |

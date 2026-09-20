@@ -11,7 +11,7 @@ A solution to Open Problem 02 (The Deprecation Notice) from the Deployment.inc S
 - `original/deployment-inc/` — Deployment.inc's original files, copied unchanged from their public repository, at the same paths. Provenance and licence in `original/deployment-inc/UPSTREAM.md`. Never edited.
 - `solution-op02/harbour/` — our working copy of Harbour. Created only when modification begins; all changes are tracked here. `diff -r original/deployment-inc/references/OP-01/harbour solution-op02/harbour` shows exactly what we changed.
 - `solution-op02/measure/` — the measurement tools: case runner, decision extractor, agreement scorer, cost/latency ledger. All offline-testable.
-- `solution-op02/eval/` — our evaluation suite. Black-box: it takes a service URL and artifact paths, and never imports `harbour`.
+- `solution-op02/eval/` — our suite of checks. Cases run in process on a fresh database each, through `solution-op02/measure/runner.py`; the checks themselves read only the run's files and never import `harbour`.
 - `results/` — every run, including failed ones. Raw outputs in `results/raw/`.
 - `OWNERSHIP.md` — per-file table: untouched, modified, or new.
 
@@ -22,6 +22,7 @@ A solution to Open Problem 02 (The Deprecation Notice) from the Deployment.inc S
 - `make test-all` — both.
 - `make run RUN_ID=…` — run the published cases against the configuration in the environment, writing `results/raw/<RUN_ID>/`.
 - `make score RUN_ID=…` — decisions, agreement against the reference, ledger, policy report for that run.
+- `make eval EVAL_CONFIG=old|new|degraded` — run the suite against the configuration in the environment, writing `results/eval_report_<label>.json`.
 
 ## Rules
 

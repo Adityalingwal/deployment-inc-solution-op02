@@ -65,6 +65,9 @@ This repository holds three kinds of file: untouched (Deployment.inc's, copied a
 | `solution-op02/eval/suite.py` | new | What `make eval` calls: run the cases, then check them |
 | `solution-op02/eval/published_injection_map.json` | new | Third-party text described per case id for the published cases |
 | `solution-op02/eval/checks.md` | new | What each gate counts, the threshold rule, the report and the exit codes |
+| `solution-op02/eval/cases/open/cases.jsonl` | new | Cases whose run results may be looked at |
+| `solution-op02/eval/cases/sealed/cases.jsonl` | new | Cases whose run results are held back |
+| `solution-op02/eval/cases/replay.json` | new | Per case, the calls that reach its end state and the calls that must not |
 | `tests/test_pristine.py` | new | Pristine check of `original/deployment-inc/` |
 | `tests/test_runner.py` | new | Tests for the case runner |
 | `tests/test_decisions.py` | new | Tests for the decision contract |
@@ -74,6 +77,7 @@ This repository holds three kinds of file: untouched (Deployment.inc's, copied a
 | `tests/test_eval_checks.py` | new | Tests for the gates and the report-only numbers |
 | `tests/test_eval_thresholds.py` | new | Tests for the threshold rule |
 | `tests/test_eval_suite.py` | new | Tests for `make eval` end to end |
+| `tests/test_eval_cases.py` | new | The case-file contract, and the replay that proves each case |
 | `DECISIONS.md` | new | Choices that someone could reverse without knowing why |
 | `results/raw/` | new | One folder per run: raw outputs and the files derived from them |
 | `Makefile` | new | Test, measurement and suite targets |

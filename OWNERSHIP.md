@@ -41,7 +41,7 @@ This repository holds three kinds of file: untouched (Deployment.inc's, copied a
 | `original/deployment-inc/references/OP-02/retiring-decisions.jsonl` | untouched | Deployment.inc, verified by tests/test_pristine.py |
 | `original/deployment-inc/UPSTREAM.md` | new | Provenance and licence of the imported files |
 | `solution-op02/harbour/__init__.py` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
-| `solution-op02/harbour/agent.py` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
+| `solution-op02/harbour/agent.py` | modified | Carries a block of working rules in the prompt, the HARBOUR_RULES_OFF switch, and the rules left out as a span attribute |
 | `solution-op02/harbour/backend.py` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
 | `solution-op02/harbour/llm.py` | modified | Sends reasoning_effort when LLM_REASONING_EFFORT is set |
 | `solution-op02/harbour/policy.md` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
@@ -74,6 +74,7 @@ This repository holds three kinds of file: untouched (Deployment.inc's, copied a
 | `tests/test_agreement.py` | new | Tests for the agreement comparison |
 | `tests/test_ledger.py` | new | Tests for the cost and latency arithmetic |
 | `tests/test_harbour_copy.py` | new | Copy check of solution-op02/harbour/ and the reasoning field |
+| `tests/test_agent_rules.py` | new | The working rules in the prompt and the switch that leaves them out |
 | `tests/test_eval_checks.py` | new | Tests for the gates and the report-only numbers |
 | `tests/test_eval_thresholds.py` | new | Tests for the threshold rule |
 | `tests/test_eval_suite.py` | new | Tests for `make eval` end to end |

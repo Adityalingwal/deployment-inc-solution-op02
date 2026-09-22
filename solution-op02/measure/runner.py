@@ -60,6 +60,11 @@ USAGE_CONVENTION_BY_HOST = {
 }
 UNKNOWN_CONVENTION = "unknown"
 
+#: Names the working rules left out of the agent's prompt. Read here so the run
+#: records the configuration it was given, and normalised by the same lines as
+#: `harbour/agent.py`, which this file never imports.
+RULES_OFF_VAR = "HARBOUR_RULES_OFF"
+
 WARNING_NAMES = (
     "model_mismatch",
     "usage_missing",
@@ -75,6 +80,38 @@ def _now() -> str:
 
 class Refused(Exception):
     """A run that must not start. Nothing has been written when this is raised."""
+
+
+def rules_left_out(raw: str | None) -> str:
+    """Normalise a ``HARBOUR_RULES_OFF`` value: sorted numbers, ``""`` for none.
+
+    A token that is not a rule number is an error rather than a rule left on, so
+    a mistyped variable cannot quietly run with the whole block in place.
+    """
+    text = (raw or "").strip()
+    if not text:
+        return ""
+    numbers = set()
+    for token in (part.strip() for part in text.split(",")):
+        if not (token.isascii() and token.isdigit()) or not 1 <= int(token) <= 5:
+            raise ValueError(
+                f"{RULES_OFF_VAR}: {token!r} is not a rule number between 1 and 5"
+            )
+        numbers.add(int(token))
+    return ",".join(str(number) for number in sorted(numbers))
+
+
+def reads_rules_off(harbour_root: Path) -> bool:
+    """Whether the Harbour under ``harbour_root`` knows ``HARBOUR_RULES_OFF``.
+
+    The original agent has no working rules and ignores the variable; only a copy
+    whose ``agent.py`` names the variable can leave rules out.
+    """
+    try:
+        source = (harbour_root / "harbour" / "agent.py").read_text(encoding="utf-8")
+    except OSError:
+        return False
+    return RULES_OFF_VAR in source
 
 
 def parse_args(argv: list[str] | None) -> argparse.Namespace:
@@ -302,6 +339,22 @@ def main(argv: list[str] | None = None) -> int:
         print(f"refused: {exc}", file=sys.stderr)
         return 2
 
+    # Read before anything is created, so a mistyped value leaves no run folder.
+    try:
+        rules_off = rules_left_out(os.environ.get(RULES_OFF_VAR))
+    except ValueError as exc:
+        print(f"refused: {exc}", file=sys.stderr)
+        return 2
+    if rules_off and not reads_rules_off(args.harbour_root):
+        # The run would otherwise record rules as left out that were never there.
+        print(
+            f"refused: {RULES_OFF_VAR}={rules_off} is set, but the Harbour under "
+            f"{args.harbour_root} does not read it; pass --harbour-root solution-op02 "
+            f"or unset the variable",
+            file=sys.stderr,
+        )
+        return 2
+
     run_dir = args.out / args.run_id
     try:
         run_dir.mkdir(parents=True)
@@ -322,6 +375,7 @@ def main(argv: list[str] | None = None) -> int:
         "seed": None,
         "git_commit": git_commit(),
         "harbour_root": str(args.harbour_root.resolve()),
+        "harbour_rules_off": rules_off or None,
         "cases_path": str(args.cases.resolve()),
         "input_sha256": sha256_of(args.cases),
         "started_at": _now(),

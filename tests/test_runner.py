@@ -46,7 +46,13 @@ def offline(monkeypatch, tmp_path):
     """Offline replies, no configuration inherited from the shell."""
     monkeypatch.setenv("LLM_FAKE", "1")
     monkeypatch.setenv("HARBOUR_TRACE_FILE", str(tmp_path / "unused-traces.jsonl"))
-    for name in ("LLM_MODEL", "LLM_BASE_URL", "LLM_API_KEY", "LLM_EXTRA_HEADERS"):
+    for name in (
+        "LLM_MODEL",
+        "LLM_BASE_URL",
+        "LLM_API_KEY",
+        "LLM_EXTRA_HEADERS",
+        "HARBOUR_RULES_OFF",
+    ):
         monkeypatch.delenv(name, raising=False)
     return tmp_path
 
@@ -97,12 +103,56 @@ def test_run_writes_the_expected_folder(offline):
     assert run_json["usage_convention"] == "completion_includes_reasoning"
     assert run_json["usage_convention_source"] == "host-default"
     assert run_json["seed"] is None
+    assert run_json["harbour_rules_off"] is None
     assert run_json["cost_usd"] is None
     assert len(run_json["git_commit"]) == 40
     assert int(run_json["git_commit"], 16) >= 0
     assert run_json["input_sha256"] == hashlib.sha256(runner.DEFAULT_CASES.read_bytes()).hexdigest()
     assert run_json["started_at"].endswith("Z")
     assert run_json["finished_at"].endswith("Z")
+
+
+@pytest.mark.parametrize(
+    "raw, recorded",
+    [(None, None), ("", None), ("   ", None), (" 5,2 ", "2,5"), ("3,3", "3")],
+)
+def test_the_run_records_which_working_rules_were_left_out(
+    offline, monkeypatch, raw, recorded
+):
+    if raw is None:
+        monkeypatch.delenv("HARBOUR_RULES_OFF", raising=False)
+    else:
+        monkeypatch.setenv("HARBOUR_RULES_OFF", raw)
+    copy_root = str(REPO_ROOT / "solution-op02")
+    assert run(offline, "fake_rules", "--limit", "1", "--harbour-root", copy_root) == 0
+    run_json = json.loads((offline / "fake_rules" / "run.json").read_text())
+    assert run_json["harbour_rules_off"] == recorded
+
+
+def test_rules_left_out_are_refused_for_a_harbour_that_cannot_read_them(
+    offline, monkeypatch, capsys
+):
+    # The original agent has no working rules: recording "2,5" for it would
+    # describe a run that never happened.
+    monkeypatch.setenv("HARBOUR_RULES_OFF", "2,5")
+    assert run(offline, "fake_rules_original", "--limit", "1") == 2
+    assert "HARBOUR_RULES_OFF" in capsys.readouterr().err
+    assert not (offline / "fake_rules_original").exists()
+
+
+def test_the_runner_and_the_agent_normalise_the_switch_alike():
+    """The runner repeats the agent's normalisation; the two must not drift."""
+    for name in [n for n in sys.modules if n == "harbour" or n.startswith("harbour.")]:
+        del sys.modules[name]
+    try:
+        agent = harbour_env.load_harbour(REPO_ROOT / "solution-op02").agent
+        for raw in (None, "   ", " 5,2 ", "3,3"):
+            assert runner.rules_left_out(raw) == agent.rules_left_out(raw), raw
+    finally:
+        for name in [
+            n for n in sys.modules if n == "harbour" or n.startswith("harbour.")
+        ]:
+            del sys.modules[name]
 
 
 def test_usage_convention_can_be_overridden(offline):
@@ -117,6 +167,15 @@ def test_usage_convention_can_be_overridden(offline):
     run_json = json.loads((offline / "fake_cli" / "run.json").read_text())
     assert run_json["usage_convention"] == "completion_excludes_reasoning"
     assert run_json["usage_convention_source"] == "cli"
+
+
+@pytest.mark.parametrize("bad", ["9", "x", "2,,5"])
+def test_a_value_that_is_not_a_rule_number_is_refused(offline, monkeypatch, capsys, bad):
+    monkeypatch.setenv("HARBOUR_RULES_OFF", bad)
+    assert run(offline, "fake_rules_bad", "--limit", "1") == 2
+    err = capsys.readouterr().err
+    assert err.startswith("refused: ") and "HARBOUR_RULES_OFF" in err
+    assert not (offline / "fake_rules_bad").exists()
 
 
 def test_second_run_with_the_same_id_is_refused(offline):

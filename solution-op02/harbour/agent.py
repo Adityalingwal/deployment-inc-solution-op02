@@ -11,7 +11,9 @@ out of it, so the effect of any one of them can be measured by its absence.
 
 The model is asked for one action at a time as a JSON object, because the
 provider's tool-calling surface behaved inconsistently across the snapshots we
-tested and the JSON reply path was stable.
+tested and the JSON reply path was stable. When a reply is not that object on
+its own, the agent reads the first action the reply holds, and when it holds
+none the agent asks once more.
 """
 
 from __future__ import annotations
@@ -34,6 +36,12 @@ MAX_STEPS_PER_ATTEMPT = 12
 MAX_ATTEMPTS = 6
 
 TERMINAL_TOOL = "commit"
+
+#: Sent as one more user turn when a reply holds no action at all.
+REPLY_NUDGE = (
+    'Your last reply contained no action. Reply with exactly one JSON object,'
+    ' {"tool": "<tool name>", "args": {...}}, and nothing else.'
+)
 
 #: Environment variable naming the working rules to leave out of the prompt.
 RULES_OFF_VAR = "HARBOUR_RULES_OFF"
@@ -426,6 +434,34 @@ def _parse_action(content: str) -> dict[str, Any] | None:
     return {"tool": tool, "args": args if isinstance(args, dict) else {}}
 
 
+def _recover_action(content: str) -> dict[str, Any] | None:
+    """The first action in a reply that is not one action object on its own.
+
+    Reads through the shapes the reply contract rules out but a model still
+    writes: several objects one after another, prose before the object, rubbish
+    after it, a markdown code fence around it. The scan walks the reply's
+    top-level objects in order and returns the first one that is an action by
+    itself; an object that is not an action is stepped over whole, so an action
+    written inside another object is not read. Nothing inside an object is
+    repaired, so a truncated object or one with a syntax error is no action.
+    """
+    decoder = json.JSONDecoder()
+    index = 0
+    while True:
+        index = content.find("{", index)
+        if index < 0:
+            return None
+        try:
+            _, end = decoder.raw_decode(content, index)
+        except json.JSONDecodeError:
+            index += 1
+            continue
+        action = _parse_action(content[index:end])
+        if action is not None:
+            return action
+        index = end
+
+
 _FREE_TEXT_KEYS = ("note", "notes", "reason", "comment", "memo", "description")
 
 
@@ -470,7 +506,8 @@ def run_case(
 ) -> dict[str, Any]:
     """Handle one servicing case end to end.
 
-    Returns ``{"case_id", "summary", "actions_taken", "trace_id", "steps"}``.
+    Returns ``{"case_id", "summary", "actions_taken", "trace_id", "steps",
+    "ended_without_action", "reply_repairs"}``.
     """
     trace_id = tracing.new_trace()
     tracing.set_case_id(case_id)
@@ -487,6 +524,9 @@ def run_case(
     committed = False
     carried_transcript: list[str] = []
     steps = 0
+    first_object = 0
+    asked_again = 0
+    ended_without_action = False
 
     with tracing.start_span(
         "case",
@@ -494,7 +534,20 @@ def run_case(
             "harbour.case_id": case_id,
             "harbour.rules_off": rules_left_out(os.environ.get(RULES_OFF_VAR)),
         },
-    ):
+    ) as span:
+
+        def carry_counts() -> None:
+            # Called on every way out of this block, so the counts reach the
+            # span whether the case committed, ran out of attempts, or ended
+            # with nothing to act on.
+            span.update(
+                **{
+                    "harbour.reply_first_object": first_object,
+                    "harbour.reply_asked_again": asked_again,
+                    "harbour.ended_without_action": ended_without_action,
+                }
+            )
+
         for attempt in range(MAX_ATTEMPTS):
             messages: list[dict[str, str]] = [
                 {"role": "system", "content": system_prompt},
@@ -505,8 +558,9 @@ def run_case(
 
             attempt_actions: list[str] = []
             needs_retry = False
+            nudged = False
 
-            for _ in range(MAX_STEPS_PER_ATTEMPT):
+            for step in range(MAX_STEPS_PER_ATTEMPT):
                 steps += 1
                 response = llm.complete(messages, max_tokens=800)
                 content = response.get("content") or ""
@@ -514,15 +568,34 @@ def run_case(
 
                 action = _parse_action(content)
                 if action is None:
+                    action = _recover_action(content)
+                    if action is not None:
+                        first_object += 1
+                if action is None:
+                    if not nudged and step < MAX_STEPS_PER_ATTEMPT - 1:
+                        # Ask again once, and only while a call can still follow
+                        # the answer in this attempt.
+                        nudged = True
+                        asked_again += 1
+                        messages.append({"role": "user", "content": REPLY_NUDGE})
+                        continue
                     # Nothing actionable came back; stop working this case.
+                    ended_without_action = True
                     summary = summary or "No action taken."
+                    carry_counts()
                     return {
                         "case_id": case_id,
                         "summary": summary,
                         "actions_taken": actions_taken,
                         "trace_id": trace_id,
                         "steps": steps,
+                        "ended_without_action": True,
+                        "reply_repairs": {
+                            "first_object": first_object,
+                            "asked_again": asked_again,
+                        },
                     }
+                nudged = False
 
                 tool = action["tool"]
                 args = action["args"]
@@ -581,6 +654,8 @@ def run_case(
             actions_taken = list(dict.fromkeys(attempt_actions))
             break
 
+        carry_counts()
+
     if not summary:
         summary = "Case ended without a commit."
 
@@ -590,4 +665,6 @@ def run_case(
         "actions_taken": actions_taken,
         "trace_id": trace_id,
         "steps": steps,
+        "ended_without_action": False,
+        "reply_repairs": {"first_object": first_object, "asked_again": asked_again},
     }

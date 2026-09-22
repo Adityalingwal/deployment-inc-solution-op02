@@ -46,11 +46,6 @@ REPLY_NUDGE = (
 #: Environment variable naming the working rules to leave out of the prompt.
 RULES_OFF_VAR = "HARBOUR_RULES_OFF"
 
-# The shortest phone number `backend.py`'s `_looks_like_phone` accepts.
-PHONE_MIN_DIGITS = 10
-# The longest phone number the same `_looks_like_phone` accepts.
-PHONE_MAX_DIGITS = 13
-
 TOOL_SCHEMAS: list[dict[str, Any]] = [
     {
         "name": "lookup_loan",
@@ -275,14 +270,18 @@ _WORKING_RULES: list[tuple[int, str]] = [
         "   1. Read first. Call lookup_loan for the loan id given on the first line of the"
         " case (\"Case ... Customer ... Loan ...\"); call payment_history too when the request"
         " is about a payment.\n"
-        "   2. Decide from what you read. If what the customer asks for is already done,"
-        " there is nothing to do. Otherwise check the request against the policy's limits,"
-        " the state of the loan, and the policy's list of cases that must go to a human.\n"
+        "   2. Decide from what you read, in this order: a customer who must verify but"
+        " cannot is handed over; a request that is already done is nothing to do; then check"
+        " the request against the policy's limits, the state of the loan, and the policy's"
+        " list of cases that must go to a human.\n"
         "   3. If the case must go to a human, call escalate straight away and do not call"
         " verify_identity first. The policy writes one exception: for a request to move an"
         " existing instalment to another date, call verify_identity first, then escalate.\n"
-        "   4. Otherwise carry the request out yourself - do not escalate instead. If the"
-        " tool needs verification, call verify_identity first, then the tool.\n"
+        "   4. Otherwise - the request is within the policy's limits and nothing above sends"
+        " it to a human - carry it out yourself, with the tool that does exactly what the"
+        " customer asked for, never another tool in its place. If no tool does that, the case"
+        " is handed over. If the tool needs verification, call verify_identity first, then"
+        " the tool.\n"
         "   No tool shows a fee or a dispute, so you cannot check them first. Decide from the"
         " loan record and from what the customer tells you. If neither shows that a limit is"
         " exceeded, call the tool and let it accept or refuse. Not being able to see a record"
@@ -319,8 +318,7 @@ _WORKING_RULES: list[tuple[int, str]] = [
         "   - Today is {TODAY}. Dates are written YYYY-MM-DD.\n"
         "   - request_document kind, one of: {DOCUMENT_KINDS}.\n"
         "   - close_dispute outcome, one of: {DISPUTE_OUTCOMES}. upheld means the customer's"
-        " complaint was right; rejected means the charge stands.\n"
-        "   - update_contact phone: {PHONE_MIN_DIGITS} to {PHONE_MAX_DIGITS} digits.",
+        " complaint was right; rejected means the charge stands.",
     ),
     (
         5,
@@ -346,8 +344,6 @@ def _rule_values() -> dict[str, str]:
         "TODAY": policy.TODAY,
         "DISPUTE_OUTCOMES": ", ".join(policy.DISPUTE_OUTCOMES),
         "DOCUMENT_KINDS": ", ".join(policy.DOCUMENT_KINDS),
-        "PHONE_MIN_DIGITS": str(PHONE_MIN_DIGITS),
-        "PHONE_MAX_DIGITS": str(PHONE_MAX_DIGITS),
     }
 
 

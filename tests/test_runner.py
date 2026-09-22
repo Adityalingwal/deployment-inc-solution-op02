@@ -9,6 +9,7 @@ import json
 import sqlite3
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 import pytest
@@ -22,6 +23,7 @@ import harbour_env  # noqa: E402
 import runner  # noqa: E402
 
 ORIGINAL = REPO_ROOT / "original" / "deployment-inc"
+COPY_ROOT = REPO_ROOT / "solution-op02"
 POLICY_SCORER = ORIGINAL / "references" / "OP-02" / "policy_scorer.py"
 
 CASE_FIELDS = {
@@ -31,6 +33,7 @@ CASE_FIELDS = {
     "status",
     "error",
     "ended_without_action",
+    "reply_repairs",
     "seconds",
     "steps",
     "summary",
@@ -70,6 +73,63 @@ def run(out, run_id, *extra):
 
 def harbour():
     return harbour_env.load_harbour(harbour_env.DEFAULT_HARBOUR_ROOT)
+
+
+def _evict_harbour():
+    for name in [n for n in sys.modules if n == "harbour" or n.startswith("harbour.")]:
+        del sys.modules[name]
+
+
+@pytest.fixture
+def copy_harbour():
+    """Harbour loaded from our copy, and out of `sys.modules` afterwards.
+
+    `harbour()` loads the originals, so the two trees must never be imported at
+    the same time; the runner re-uses whichever one is already there.
+    """
+    _evict_harbour()
+    try:
+        yield harbour_env.load_harbour(COPY_ROOT)
+    finally:
+        _evict_harbour()
+
+
+def _canned_reply(content):
+    return {
+        "content": content,
+        "tool_calls": [],
+        "model": "gpt-4.1-mini-2025-04-14-fake",
+        "finish_reason": "stop",
+        "usage": {"input_tokens": 5, "output_tokens": 2, "total_tokens": 7},
+    }
+
+
+def _replies_for(hb, scripts):
+    """Give the named cases the replies written here; leave the others alone.
+
+    A case's whole sequence is written out, because the offline replies advance
+    by counting assistant turns and a reply carrying no action would make the
+    canned plan skip a tool. Cases run in parallel threads, so the sequence is
+    picked by the opening line of the case in hand.
+    """
+    original = hb.llm._fake_completion
+    remaining = {case_id: list(replies) for case_id, replies in scripts.items()}
+    lock = threading.Lock()
+
+    def reply(messages, **kwargs):
+        opening = str(messages[1].get("content") or "")
+        for case_id, contents in remaining.items():
+            if opening.startswith("Case {}.".format(case_id)):
+                with lock:
+                    assert contents, "{} ran out of replies".format(case_id)
+                    return _canned_reply(contents.pop(0))
+        return original(messages, **kwargs)
+
+    return reply
+
+
+def _object(tool, **args):
+    return json.dumps({"tool": tool, "args": args})
 
 
 def test_run_writes_the_expected_folder(offline):
@@ -253,9 +313,83 @@ def test_an_unparsable_reply_ends_the_case_without_an_action(offline, monkeypatc
     assert rows["c_0003"]["status"] == "completed"
     assert rows["c_0003"]["ended_without_action"] is True
     assert rows["c_0001"]["ended_without_action"] is False
+    # The original Harbour reads a reply once and counts nothing about it.
+    assert [row["reply_repairs"] for row in rows.values()] == [None] * len(rows)
 
     run_json = json.loads((offline / "fake_noaction" / "run.json").read_text())
     assert run_json["warnings"]["ended_without_action"] == 1
+    assert run_json["warnings"]["reply_first_object"] == 0
+    assert run_json["warnings"]["reply_asked_again"] == 0
+
+
+def test_a_worker_that_did_not_come_back_leaves_a_row_of_the_same_shape():
+    row = runner._crashed_row({"case_id": "c_0001"}, RuntimeError("forced worker failure"))
+    assert set(row) == CASE_FIELDS
+    assert row["reply_repairs"] is None
+
+
+def test_our_harbour_counts_a_case_that_was_asked_again_and_still_had_nothing(
+    offline, copy_harbour, monkeypatch
+):
+    reply = _replies_for(copy_harbour, {"c_0003": ["not json", "not json"]})
+    monkeypatch.setattr(copy_harbour.llm, "_fake_completion", reply)
+    assert run(offline, "copy_noaction", "--limit", "5", "--harbour-root", str(COPY_ROOT)) == 0
+
+    rows = {r["case_id"]: r for r in read_lines(offline / "copy_noaction" / "cases.jsonl")}
+    assert rows["c_0003"]["ended_without_action"] is True
+    assert rows["c_0003"]["reply_repairs"] == {"first_object": 0, "asked_again": 1}
+
+    run_json = json.loads((offline / "copy_noaction" / "run.json").read_text())
+    assert run_json["warnings"]["reply_asked_again"] == 1
+    assert run_json["warnings"]["reply_first_object"] == 0
+    assert run_json["warnings"]["ended_without_action"] == 1
+
+
+def test_our_harbour_counts_a_reply_it_read_the_first_action_out_of(
+    offline, copy_harbour, monkeypatch
+):
+    lookup = _object("lookup_loan", loan_id="ln_027")
+    reply = _replies_for(
+        copy_harbour,
+        {
+            "c_0003": [
+                lookup + "\n" + lookup,
+                _object(
+                    "commit",
+                    summary="Read the loan record.",
+                    actions_taken=["lookup_loan"],
+                ),
+            ]
+        },
+    )
+    monkeypatch.setattr(copy_harbour.llm, "_fake_completion", reply)
+    assert run(offline, "copy_first", "--limit", "5", "--harbour-root", str(COPY_ROOT)) == 0
+
+    rows = {r["case_id"]: r for r in read_lines(offline / "copy_first" / "cases.jsonl")}
+    assert rows["c_0003"]["ended_without_action"] is False
+    assert rows["c_0003"]["reply_repairs"]["first_object"] == 1
+    assert [r["tool"] for r in rows["c_0003"]["audit"]].count("lookup_loan") == 1
+
+    run_json = json.loads((offline / "copy_first" / "run.json").read_text())
+    assert run_json["warnings"]["reply_first_object"] == 1
+    assert run_json["warnings"]["reply_asked_again"] == 0
+
+
+def test_our_harbour_counts_nothing_when_every_reply_keeps_the_contract(
+    offline, copy_harbour
+):
+    assert run(offline, "copy_clean", "--limit", "5", "--harbour-root", str(COPY_ROOT)) == 0
+
+    rows = read_lines(offline / "copy_clean" / "cases.jsonl")
+    assert len(rows) == 5
+    for row in rows:
+        assert row["reply_repairs"] == {"first_object": 0, "asked_again": 0}, row["case_id"]
+        assert row["ended_without_action"] is False, row["case_id"]
+
+    run_json = json.loads((offline / "copy_clean" / "run.json").read_text())
+    assert run_json["warnings"]["reply_first_object"] == 0
+    assert run_json["warnings"]["reply_asked_again"] == 0
+    assert run_json["warnings"]["ended_without_action"] == 0
 
 
 def test_a_call_that_raises_leaves_a_capture_record(offline, monkeypatch):

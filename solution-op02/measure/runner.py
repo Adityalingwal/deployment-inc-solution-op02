@@ -71,6 +71,8 @@ WARNING_NAMES = (
     "reasoning_missing",
     "scorer_error",
     "ended_without_action",
+    "reply_first_object",
+    "reply_asked_again",
 )
 
 
@@ -265,8 +267,13 @@ def run_one(hb, case: dict, seed_path: Path) -> dict:
     finally:
         backend.close()
 
+    # Our Harbour says itself whether a case ended with nothing to act on, and
+    # how many replies it read through or asked again for. A Harbour that does
+    # not say so is read the way it always was, from the last reply it gave.
     ended_without_action = False
-    if error is None and calls:
+    if "ended_without_action" in result:
+        ended_without_action = bool(result["ended_without_action"])
+    elif error is None and calls:
         last = calls[-1]
         if last["error"] is None and isinstance(last["content"], str):
             ended_without_action = hb.agent._parse_action(last["content"]) is None
@@ -278,6 +285,7 @@ def run_one(hb, case: dict, seed_path: Path) -> dict:
         "status": "failed" if error else "completed",
         "error": error,
         "ended_without_action": ended_without_action,
+        "reply_repairs": result.get("reply_repairs"),
         "seconds": seconds,
         "steps": len(calls) if error else result.get("steps"),
         "summary": None if error else result.get("summary"),
@@ -322,6 +330,10 @@ def count_warnings(row: dict, model_requested: str | None, warnings: dict) -> No
         warnings["scorer_error"] += 1
     if row["ended_without_action"]:
         warnings["ended_without_action"] += 1
+    repairs = row["reply_repairs"]
+    if repairs:
+        warnings["reply_first_object"] += repairs["first_object"]
+        warnings["reply_asked_again"] += repairs["asked_again"]
 
 
 def write_json(path: Path, payload: dict) -> None:
@@ -499,6 +511,7 @@ def _crashed_row(case: dict, exc: BaseException) -> dict:
         "status": "failed",
         "error": f"{type(exc).__name__}: {exc}",
         "ended_without_action": False,
+        "reply_repairs": None,
         "seconds": None,
         "steps": 0,
         "summary": None,

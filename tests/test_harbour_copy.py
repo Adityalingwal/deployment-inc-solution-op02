@@ -5,7 +5,8 @@ Every file in it is byte-equal to its original except the ones listed in
 MODIFIED; the second test keeps that list honest by requiring each listed file
 to actually differ. The third test loads the copy's `llm.py` and checks the one
 change it carries: `reasoning_effort` is sent only when LLM_REASONING_EFFORT is
-set to a non-blank value.
+set to a non-blank value. What `agent.py` carries is checked in
+`tests/test_agent_rules.py`.
 """
 
 from __future__ import annotations
@@ -27,7 +28,7 @@ COPY_ROOT = REPO_ROOT / "solution-op02"
 COPY = COPY_ROOT / "harbour"
 
 #: Paths relative to each harbour/ directory that are allowed to differ.
-MODIFIED = frozenset({"llm.py"})
+MODIFIED = frozenset({"llm.py", "agent.py"})
 
 
 def _files(root: Path) -> set[str]:

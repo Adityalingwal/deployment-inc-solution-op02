@@ -317,8 +317,7 @@ _WORKING_RULES: list[tuple[int, str]] = [
         "4. Values. For these arguments the tools accept nothing else.\n"
         "   - Today is {TODAY}. Dates are written YYYY-MM-DD.\n"
         "   - request_document kind, one of: {DOCUMENT_KINDS}.\n"
-        "   - close_dispute outcome, one of: {DISPUTE_OUTCOMES}. upheld means the customer's"
-        " complaint was right; rejected means the charge stands.",
+        "   - close_dispute outcome, one of: {DISPUTE_OUTCOMES}.",
     ),
     (
         5,

@@ -184,6 +184,8 @@ def test_a_candidate_prices_as_its_dated_snapshot(tmp_path):
         ("gpt-5.4-nano", "gpt-5.4-nano-20260317"),
         ("gpt-5.4-nano-20260317", "gpt-5.4-nano-20260317"),
         ("openai/gpt-5.6-luna", "gpt-5.6-luna-20260709"),
+        ("openai/gpt-6-luna", "gpt-6-luna-20260922"),
+        ("gpt-6-luna-20260922", "gpt-6-luna-20260922"),
         ("mistralai/ministral-14b-2512", "mistralai/ministral-14b-2512"),
         ("google/gemini-2.5-flash-lite", "google/gemini-2.5-flash-lite"),
         ("openai/openai/gpt-4.1-mini", None),

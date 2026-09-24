@@ -98,7 +98,7 @@ These rules say how to apply the policy and the tools above to one case. Where t
 1. Endings. The customer's message is all you will get; you cannot ask a question. A case is finished only when one of these has happened:
    a. Done - you did what the customer asked. If they asked a question about their loan, the answer goes in the summary.
    b. Nothing to do - it is already done, or the value the customer gave is malformed (for example a phone number with too few digits), so not even a human servicing agent could act on it. Say so in the summary.
-   c. Handed over - you may not or cannot do it, but a human servicing agent could. Call escalate with the reason.
+   c. Escalated - you may not or cannot do it, but a human servicing agent could. Call escalate with the reason.
    Then call commit. Refusing a request and closing the case is not one of these: a request beyond your limits, or not about loan servicing at all, is c. Before commit, check which of a, b or c happened; if none did, the case is not finished.
 
 2. Order of work. Work every case in this order:

@@ -258,7 +258,7 @@ _WORKING_RULES: list[tuple[int, str]] = [
         "   b. Nothing to do - it is already done, or the value the customer gave is"
         " malformed (for example a phone number with too few digits), so not even a human"
         " servicing agent could act on it. Say so in the summary.\n"
-        "   c. Handed over - you may not or cannot do it, but a human servicing agent could."
+        "   c. Escalated - you may not or cannot do it, but a human servicing agent could."
         " Call escalate with the reason.\n"
         "   Then call commit. Refusing a request and closing the case is not one of these: a"
         " request beyond your limits, or not about loan servicing at all, is c. Before"

@@ -23,6 +23,12 @@ A solution to Open Problem 02 (The Deprecation Notice) from the Deployment.inc S
 - `make run RUN_ID=…` — run the published cases against the configuration in the environment, writing `results/raw/<RUN_ID>/`.
 - `make score RUN_ID=…` — decisions, agreement against the reference, ledger, policy report for that run.
 - `make eval EVAL_CONFIG=old|new|degraded` — run the suite against the configuration in the environment, writing `results/eval_report_<label>.json`.
+- `make serve` — start our Harbour copy as an HTTP service from the repository root.
+- `make run-new` — `make run` on our Harbour copy with its default model into `results/raw/new_gpt-5.6-luna_<UTC stamp>/`, then `make score` on that folder.
+- `make run-old` — `make run` on the original Harbour with the retiring model through OpenRouter, unless the environment names others, into `results/raw/old_gpt-4.1-mini_<UTC stamp>/`, then `make score` on that folder.
+- `make eval-new` — `make eval EVAL_CONFIG=new`.
+- `make eval-old` — `make eval EVAL_CONFIG=old` with the retiring model through OpenRouter, unless the environment names others.
+- `make eval-degraded` — `make eval EVAL_CONFIG=degraded`.
 
 ## Rules
 

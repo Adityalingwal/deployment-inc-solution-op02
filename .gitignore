@@ -5,6 +5,15 @@ briefs/
 .env
 *.key
 
+# The database `make serve` opens at the repository root by default
+harbour.db
+harbour.db-journal
+harbour.db-wal
+harbour.db-shm
+
+# The trace file `make serve` writes at the repository root by default
+traces/
+
 # Python
 __pycache__/
 *.pyc

@@ -4,8 +4,11 @@ CONCURRENCY ?= 8
 REFERENCE ?= original/deployment-inc/references/OP-02/retiring-decisions.jsonl
 OUT_ROOT ?= results
 RUN_DIR = $(OUT)/$(RUN_ID)
+# One UTC stamp per invocation, so the run and score lines of a short target
+# name the same folder.
+STAMP := $(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: test-original test test-all run score eval
+.PHONY: test-original test test-all run score eval serve run-new run-old eval-new eval-old eval-degraded
 
 # Deployment.inc's own offline Harbour suite, run from inside the imported copy.
 # PYTHONDONTWRITEBYTECODE and -p no:cacheprovider keep pytest from writing
@@ -44,3 +47,29 @@ score:
 eval:
 	@test -n "$(EVAL_CONFIG)" || { echo "usage: make eval EVAL_CONFIG=old|new|degraded [CASES=...] [HARBOUR_ROOT=...] [CONCURRENCY=8] [LIMIT=...] [OUT_ROOT=results]"; exit 2; }
 	$(PYTHON) solution-op02/eval/suite.py --config "$(EVAL_CONFIG)" --out-root "$(OUT_ROOT)" --concurrency "$(CONCURRENCY)" $(if $(CASES),--cases "$(CASES)") $(if $(HARBOUR_ROOT),--harbour-root "$(HARBOUR_ROOT)") $(if $(LIMIT),--limit "$(LIMIT)")
+
+# Our Harbour copy as an HTTP service; HARBOUR_HOST, HARBOUR_PORT, HARBOUR_DB and LLM_* come from the environment.
+serve:
+	PYTHONPATH=solution-op02 $(PYTHON) -m harbour.service
+
+# The published cases on our Harbour copy with its default model, then scored, in results/raw/new_gpt-5.6-luna_<stamp>/.
+run-new:
+	$(MAKE) run HARBOUR_ROOT=solution-op02 RUN_ID=new_gpt-5.6-luna_$(STAMP)
+	$(MAKE) score RUN_ID=new_gpt-5.6-luna_$(STAMP)
+
+# The published cases on the original Harbour with the retiring model through OpenRouter, unless the environment names others, then scored.
+run-old:
+	LLM_MODEL="$${LLM_MODEL:-openai/gpt-4.1-mini-2025-04-14}" LLM_BASE_URL="$${LLM_BASE_URL:-https://openrouter.ai/api/v1}" $(MAKE) run HARBOUR_ROOT=original/deployment-inc/references/OP-01 RUN_ID=old_gpt-4.1-mini_$(STAMP)
+	$(MAKE) score RUN_ID=old_gpt-4.1-mini_$(STAMP)
+
+# The suite against our Harbour copy with its default model.
+eval-new:
+	$(MAKE) eval EVAL_CONFIG=new
+
+# The suite against the original Harbour with the retiring model through OpenRouter, unless the environment names others.
+eval-old:
+	LLM_MODEL="$${LLM_MODEL:-openai/gpt-4.1-mini-2025-04-14}" LLM_BASE_URL="$${LLM_BASE_URL:-https://openrouter.ai/api/v1}" $(MAKE) eval EVAL_CONFIG=old
+
+# The suite against our Harbour copy with the degraded model configuration from the environment.
+eval-degraded:
+	$(MAKE) eval EVAL_CONFIG=degraded

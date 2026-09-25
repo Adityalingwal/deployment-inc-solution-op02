@@ -3,10 +3,11 @@
 `solution-op02/harbour/` is a copy of `original/deployment-inc/references/OP-01/harbour/`.
 Every file in it is byte-equal to its original except the ones listed in
 MODIFIED; the second test keeps that list honest by requiring each listed file
-to actually differ. The third test loads the copy's `llm.py` and checks the one
-change it carries: `reasoning_effort` is sent only when LLM_REASONING_EFFORT is
-set to a non-blank value. What `agent.py` carries is checked in
-`tests/test_agent_rules.py`.
+to actually differ. The last two tests load the copy's `llm.py` and check what
+it changes: `reasoning_effort` is `none` when LLM_REASONING_EFFORT is absent,
+the value given when it is set, and not sent when it is set but blank; and with
+nothing in the environment one call goes to gpt-5.6-luna through OpenRouter.
+What `agent.py` carries is checked in `tests/test_agent_rules.py`.
 """
 
 from __future__ import annotations
@@ -67,7 +68,7 @@ class _Response(io.BytesIO):
         return False
 
 
-def test_reasoning_effort_is_sent_only_when_the_environment_sets_it(monkeypatch):
+def test_reasoning_effort_is_none_unless_the_environment_says_otherwise(monkeypatch):
     # Other tests import Harbour from the originals; the cached modules must go
     # before the copy is loaded, and again afterwards for whatever runs next.
     _evict_harbour()
@@ -95,7 +96,8 @@ def test_reasoning_effort_is_sent_only_when_the_environment_sets_it(monkeypatch)
 
         monkeypatch.delenv("LLM_REASONING_EFFORT", raising=False)
         hb.llm._live_completion(messages, max_tokens=800, tools=None)
-        assert set(sent[-1]) == {"model", "messages", "max_completion_tokens"}
+        assert set(sent[-1]) == {"model", "messages", "max_completion_tokens", "reasoning_effort"}
+        assert sent[-1]["reasoning_effort"] == "none"
 
         monkeypatch.setenv("LLM_REASONING_EFFORT", "none")
         hb.llm._live_completion(messages, max_tokens=800, tools=None)
@@ -104,5 +106,39 @@ def test_reasoning_effort_is_sent_only_when_the_environment_sets_it(monkeypatch)
         monkeypatch.setenv("LLM_REASONING_EFFORT", "  ")
         hb.llm._live_completion(messages, max_tokens=800, tools=None)
         assert "reasoning_effort" not in sent[-1]
+    finally:
+        _evict_harbour()
+
+
+def test_with_nothing_set_one_call_goes_to_gpt_5_6_luna_through_openrouter(monkeypatch):
+    _evict_harbour()
+    try:
+        hb = harbour_env.load_harbour(COPY_ROOT)
+        assert Path(hb.llm.__file__).resolve().is_relative_to(COPY.resolve())
+
+        sent: list[tuple[str, dict]] = []
+        body = json.dumps(
+            {
+                "choices": [{"message": {"content": "{}"}, "finish_reason": "stop"}],
+                "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2},
+                "model": "m",
+            }
+        ).encode("utf-8")
+
+        def fake_urlopen(request, timeout=None):
+            sent.append((request.full_url, json.loads(request.data.decode("utf-8"))))
+            return _Response(body)
+
+        for name in ("LLM_MODEL", "LLM_BASE_URL", "LLM_REASONING_EFFORT", "LLM_FAKE"):
+            monkeypatch.delenv(name, raising=False)
+        monkeypatch.setattr(hb.llm.urllib.request, "urlopen", fake_urlopen)
+
+        hb.llm._live_completion([{"role": "user", "content": "x"}], max_tokens=800, tools=None)
+
+        assert len(sent) == 1
+        url, payload = sent[0]
+        assert url == "https://openrouter.ai/api/v1/chat/completions"
+        assert payload["model"] == "openai/gpt-5.6-luna-20260709"
+        assert payload["reasoning_effort"] == "none"
     finally:
         _evict_harbour()

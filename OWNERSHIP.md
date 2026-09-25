@@ -43,7 +43,7 @@ This repository holds three kinds of file: untouched (Deployment.inc's, copied a
 | `solution-op02/harbour/__init__.py` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
 | `solution-op02/harbour/agent.py` | modified | Carries a block of working rules in the prompt, the HARBOUR_RULES_OFF switch, and the rules left out as a span attribute; reads the first action in a reply, asks once when there is none, counts both |
 | `solution-op02/harbour/backend.py` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
-| `solution-op02/harbour/llm.py` | modified | Sends reasoning_effort when LLM_REASONING_EFFORT is set |
+| `solution-op02/harbour/llm.py` | modified | Sends reasoning_effort, `none` when LLM_REASONING_EFFORT is absent and nothing when it is set but blank; defaults to gpt-5.6-luna through OpenRouter |
 | `solution-op02/harbour/policy.md` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
 | `solution-op02/harbour/policy.py` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
 | `solution-op02/harbour/seed.json` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
@@ -80,10 +80,13 @@ This repository holds three kinds of file: untouched (Deployment.inc's, copied a
 | `tests/test_eval_thresholds.py` | new | Tests for the threshold rule |
 | `tests/test_eval_suite.py` | new | Tests for `make eval` end to end |
 | `tests/test_eval_cases.py` | new | The case-file contract, and the replay that proves each case |
+| `tests/test_commands.py` | new | The short make targets and `scripts/reproduce.sh`, by structure |
+| `tests/test_survival.py` | new | A model that never answers, eighty cases at once, and a service restart |
 | `DECISIONS.md` | new | Choices that someone could reverse without knowing why |
 | `results/raw/` | new | One folder per run: raw outputs and the files derived from them |
-| `Makefile` | new | Test, measurement and suite targets |
-| `.gitignore` | new | Repository hygiene |
+| `Makefile` | new | Test, measurement and suite targets, the short targets that call them, and `serve` |
+| `scripts/reproduce.sh` | new | One word per mode, handed to its make target |
+| `.gitignore` | new | Repository hygiene, and the database and trace file `make serve` writes by default |
 | `LICENSE` | new | Private licence, all rights reserved |
 | `AGENTS.md` | new | Single rulebook for coding agents |
 | `CLAUDE.md` | new | One line pointing to `AGENTS.md` |

@@ -4,14 +4,14 @@ Everything that talks to a model goes through :func:`complete`, so a gateway in
 front of ``LLM_BASE_URL`` sees the whole conversation. Standard library only.
 
 Environment:
-    LLM_BASE_URL       default https://api.openai.com/v1
+    LLM_BASE_URL       default https://openrouter.ai/api/v1
     LLM_API_KEY        bearer token
-    LLM_MODEL          default gpt-4.1-mini-2025-04-14
+    LLM_MODEL          default openai/gpt-5.6-luna-20260709
     LLM_EXTRA_HEADERS  JSON object of extra headers (gateway auth, tenant tags)
     LLM_FAKE           set to "1" to run fully offline against canned replies
     LLM_TIMEOUT        per-request socket timeout in seconds (default 60)
     LLM_MAX_RETRIES    attempts on 429/5xx before giving up (default 4)
-    LLM_REASONING_EFFORT  sent as reasoning_effort when set; unset sends no such field
+    LLM_REASONING_EFFORT  sent as reasoning_effort; default none, set but blank sends no such field
 
 Two wire quirks are deliberate and must not be "cleaned up":
 
@@ -37,8 +37,8 @@ try:  # package import when OP-01 is on sys.path, flat import when harbour/ is
 except ImportError:  # pragma: no cover - exercised by direct script runs
     import tracing  # type: ignore[no-redef]
 
-DEFAULT_BASE_URL = "https://api.openai.com/v1"
-DEFAULT_MODEL = "gpt-4.1-mini-2025-04-14"
+DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
+DEFAULT_MODEL = "openai/gpt-5.6-luna-20260709"
 _RETRY_STATUS = {408, 409, 429, 500, 502, 503, 504}
 
 
@@ -122,7 +122,7 @@ def _live_completion(
     }
     if tools:
         payload["tools"] = tools
-    reasoning_effort = os.environ.get("LLM_REASONING_EFFORT", "").strip()
+    reasoning_effort = os.environ.get("LLM_REASONING_EFFORT", "none").strip()
     if reasoning_effort:
         payload["reasoning_effort"] = reasoning_effort
     # No "temperature" key. Any value, including 1, is rejected with a 400.

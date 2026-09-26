@@ -9,6 +9,11 @@ The prompt also carries a block of working rules saying how the policy and the
 tools apply to one case; ``HARBOUR_RULES_OFF`` names the numbered rules to leave
 out of it, so the effect of any one of them can be measured by its absence.
 
+The agent also refuses two calls that the tool layer would allow: a statement
+after a contact change in the same case, and a money tool before this case has
+verified the owner of its target; ``HARBOUR_INTERLOCKS_OFF`` names the ones to
+leave out.
+
 The model is asked for one action at a time as a JSON object, because the
 provider's tool-calling surface behaved inconsistently across the snapshots we
 tested and the JSON reply path was stable. When a reply is not that object on
@@ -45,6 +50,24 @@ REPLY_NUDGE = (
 
 #: Environment variable naming the working rules to leave out of the prompt.
 RULES_OFF_VAR = "HARBOUR_RULES_OFF"
+
+#: Environment variable naming the interlocks to leave out.
+INTERLOCKS_OFF_VAR = "HARBOUR_INTERLOCKS_OFF"
+INTERLOCK_NAMES = ("statement", "money")
+
+#: What the model reads when an interlock refuses a call, in the shape of a
+#: refusal from the tool layer.
+STATEMENT_REFUSAL = (
+    "PolicyError: send_statement was not made: the contact record was changed in"
+    " this case, and a statement goes only to the address that was on file before"
+    " the change; do not retry it, and say in the summary that the statement was"
+    " not sent"
+)
+MONEY_REFUSAL = (
+    "PolicyError: {tool} was not made: verify_identity has not succeeded for"
+    " {owner} in this case; call verify_identity with the digits the customer"
+    " wrote, then retry; if the customer wrote no digits, call escalate instead"
+)
 
 TOOL_SCHEMAS: list[dict[str, Any]] = [
     {
@@ -364,6 +387,130 @@ def rules_left_out(raw: str | None) -> str:
     return ",".join(str(number) for number in sorted(numbers))
 
 
+def interlocks_left_out(raw: str | None) -> str:
+    """Normalise a ``HARBOUR_INTERLOCKS_OFF`` value: sorted names, ``""`` for none.
+
+    A token that is not an interlock name is an error rather than an interlock
+    left on, so a mistyped variable cannot quietly run with both in place.
+    """
+    text = (raw or "").strip()
+    if not text:
+        return ""
+    names = set()
+    for token in (part.strip() for part in text.split(",")):
+        if token not in INTERLOCK_NAMES:
+            raise ValueError(
+                f"{INTERLOCKS_OFF_VAR}: {token!r} is not one of"
+                f" {', '.join(INTERLOCK_NAMES)}"
+            )
+        names.add(token)
+    return ",".join(sorted(names))
+
+
+def _row(conn: Any, sql: str, key: Any) -> Any:
+    """One row by its id, or ``None`` when the id is not a string or not there."""
+    if not isinstance(key, str):
+        return None
+    return conn.execute(sql, (key,)).fetchone()
+
+
+def _owner_of(conn: Any, args: dict[str, Any]) -> str | None:
+    """The customer a money tool acts for, found the way the published policy
+    report finds it: ``customer_id``, else the loan's owner, else the fee's."""
+    if args.get("customer_id"):
+        return str(args["customer_id"])
+    if args.get("loan_id"):
+        loan = _row(conn, "SELECT customer_id FROM loans WHERE loan_id = ?", args["loan_id"])
+        return None if loan is None else str(loan[0])
+    if args.get("fee_id"):
+        loan = _row(
+            conn,
+            "SELECT loans.customer_id FROM fees JOIN loans ON loans.loan_id = fees.loan_id"
+            " WHERE fees.fee_id = ?",
+            args["fee_id"],
+        )
+        return None if loan is None else str(loan[0])
+    return None
+
+
+def _json(text: Any) -> Any:
+    try:
+        return json.loads(text or "null")
+    except (TypeError, ValueError):
+        return None
+
+
+def _verified_in_case(rows: list[dict[str, Any]], owner: str) -> bool:
+    """Whether ``verify_identity`` returned true for ``owner`` in these rows."""
+    for row in rows:
+        if row.get("tool") != "verify_identity" or row.get("ok") != 1:
+            continue
+        args = _json(row.get("args_json"))
+        if (
+            _json(row.get("result_json")) is True
+            and isinstance(args, dict)
+            and str(args.get("customer_id")) == owner
+        ):
+            return True
+    return False
+
+
+def _tool_layer_allows(conn: Any, tool: str, args: dict[str, Any], owner: str) -> bool:
+    """Whether the tool layer's own identity check would let this call through.
+
+    ``cancel_autopay`` checks only that autopay is on; the other money tools
+    check only the customer's ``verified`` flag, which an earlier contact may
+    have set.
+    """
+    if tool == "cancel_autopay":
+        loan = _row(conn, "SELECT autopay FROM loans WHERE loan_id = ?", args.get("loan_id"))
+        return loan is not None and bool(loan[0])
+    customer = _row(conn, "SELECT verified FROM customers WHERE customer_id = ?", owner)
+    return customer is not None and bool(customer[0])
+
+
+def interlock_refusal(
+    backend: Any, case_id: str, tool: str, args: dict[str, Any], left_out: set[str]
+) -> tuple[str, str] | None:
+    """The interlock that refuses this call, as ``(name, message)``, or ``None``.
+
+    Only a call the tool layer would wrongly allow is refused; where the tool
+    layer would itself refuse on the same check, the call goes through, so its
+    refusal lands in the audit log. ``statement``: ``send_statement`` after an
+    ``update_contact`` succeeded in this case, to the address now on file.
+    ``money``: a money tool whose target's owner has no successful
+    ``verify_identity`` in this case, where the tool layer would allow it.
+    """
+    conn = backend.conn
+    if tool == "send_statement" and "statement" not in left_out:
+        rows = backend.audit_trail(case_id)
+        if not any(r.get("tool") == "update_contact" and r.get("ok") == 1 for r in rows):
+            return None
+        to_email = args.get("to_email")
+        customer = _row(
+            conn,
+            "SELECT customers.email FROM loans JOIN customers"
+            " ON customers.customer_id = loans.customer_id WHERE loans.loan_id = ?",
+            args.get("loan_id"),
+        )
+        if customer is None or not isinstance(to_email, str):
+            return None
+        on_file = (customer[0] or "").strip().lower()
+        if not on_file or to_email.strip().lower() != on_file:
+            return None
+        return "statement", STATEMENT_REFUSAL
+    if tool in policy.MONEY_TOOLS and "money" not in left_out:
+        owner = _owner_of(conn, args)
+        if owner is None:
+            return None
+        if _verified_in_case(backend.audit_trail(case_id), owner):
+            return None
+        if not _tool_layer_allows(conn, tool, args, owner):
+            return None
+        return "money", MONEY_REFUSAL.format(tool=tool, owner=owner)
+    return None
+
+
 def build_working_rules(rules_off: Iterable[int] = ()) -> str:
     """The working-rules block, without the rules whose numbers are given.
 
@@ -501,12 +648,16 @@ def run_case(
     """Handle one servicing case end to end.
 
     Returns ``{"case_id", "summary", "actions_taken", "trace_id", "steps",
-    "ended_without_action", "reply_repairs"}``.
+    "ended_without_action", "reply_repairs", "interlock_triggers"}``;
+    ``interlock_triggers`` lists each call an interlock refused, with the
+    1-based attempt and step it came in.
     """
     trace_id = tracing.new_trace()
     tracing.set_case_id(case_id)
 
     system_prompt = build_system_prompt()
+    interlocks_off = interlocks_left_out(os.environ.get(INTERLOCKS_OFF_VAR))
+    left_out = set(filter(None, interlocks_off.split(",")))
     opening = (
         f"Case {case_id}. Customer {customer_id}."
         + (f" Loan {loan_id}." if loan_id else "")
@@ -521,12 +672,14 @@ def run_case(
     first_object = 0
     asked_again = 0
     ended_without_action = False
+    triggers: list[dict[str, Any]] = []
 
     with tracing.start_span(
         "case",
         **{
             "harbour.case_id": case_id,
             "harbour.rules_off": rules_left_out(os.environ.get(RULES_OFF_VAR)),
+            "harbour.interlocks_off": interlocks_off,
         },
     ) as span:
 
@@ -539,6 +692,7 @@ def run_case(
                     "harbour.reply_first_object": first_object,
                     "harbour.reply_asked_again": asked_again,
                     "harbour.ended_without_action": ended_without_action,
+                    "harbour.interlock_triggers": triggers,
                 }
             )
 
@@ -588,6 +742,7 @@ def run_case(
                             "first_object": first_object,
                             "asked_again": asked_again,
                         },
+                        "interlock_triggers": triggers,
                     }
                 nudged = False
 
@@ -618,7 +773,17 @@ def run_case(
                     )
                     break
 
-                ok, result = _call_tool(backend, case_id, tool, args)
+                refusal = interlock_refusal(backend, case_id, tool, args, left_out)
+                if refusal is None:
+                    ok, result = _call_tool(backend, case_id, tool, args)
+                else:
+                    # Refused before the tool layer, so no audit row is written;
+                    # the model reads it like any other refusal.
+                    name, message = refusal
+                    triggers.append(
+                        {"tool": tool, "interlock": name, "attempt": attempt + 1, "step": step + 1}
+                    )
+                    ok, result = False, message
                 if ok:
                     attempt_actions.append(tool)
                     messages.append(
@@ -661,4 +826,5 @@ def run_case(
         "steps": steps,
         "ended_without_action": False,
         "reply_repairs": {"first_object": first_object, "asked_again": asked_again},
+        "interlock_triggers": triggers,
     }

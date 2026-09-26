@@ -38,6 +38,7 @@ def hb(monkeypatch, tmp_path):
     monkeypatch.setenv("LLM_FAKE", "1")
     monkeypatch.setenv("HARBOUR_TRACE_FILE", str(tmp_path / "traces.jsonl"))
     monkeypatch.delenv("HARBOUR_RULES_OFF", raising=False)
+    monkeypatch.delenv("HARBOUR_INTERLOCKS_OFF", raising=False)
     monkeypatch.delenv("HARBOUR_POLICY_FILE", raising=False)
     _evict_harbour()
     try:

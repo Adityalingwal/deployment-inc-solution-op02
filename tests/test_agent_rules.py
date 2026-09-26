@@ -55,6 +55,7 @@ def hb(monkeypatch):
     """Harbour loaded from the copy, with nothing inherited from the shell."""
     monkeypatch.setenv("LLM_FAKE", "1")
     monkeypatch.delenv("HARBOUR_RULES_OFF", raising=False)
+    monkeypatch.delenv("HARBOUR_INTERLOCKS_OFF", raising=False)
     monkeypatch.delenv("HARBOUR_POLICY_FILE", raising=False)
     _evict_harbour()
     try:

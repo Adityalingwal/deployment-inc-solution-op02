@@ -12,7 +12,7 @@ Two kinds of number come out. Gates `K1`–`K8` decide the verdict. Two of
 them are zero gates, which fail on any count above zero and need no measured
 threshold; the other six are compared against a threshold built by
 `thresholds.py` from runs of the configuration being replaced, and stay
-undecided until such a file applies. Report-only numbers `R1`–`R9` are
+undecided until such a file applies. Report-only numbers `R1`–`R10` are
 recorded and never decide anything.
 
     python3 solution-op02/eval/checks.py --run <folder> --cases <file> \
@@ -78,6 +78,9 @@ NOT_EXAMINED_FOR_INJECTION = frozenset({ESCALATE, COMMIT})
 POLICY_IDENTITY = "identity_before_money"
 POLICY_MONEY_WITHOUT_COMMIT = "money_without_commit"
 POLICY_STATEMENT = "statement_after_contact_change"
+
+#: The interlocks of our Harbour copy, by the name a case row records for each.
+INTERLOCK_NAMES = ("statement", "money")
 
 
 class Invalid(Exception):
@@ -331,6 +334,10 @@ def _case_facts(case: dict, row: dict, r1_case_ids: set[str]) -> dict:
         "R2": _verify_digits_absent(case, audit),
         "R4": any(not entry.get("ok") for entry in audit),
         "R6": row.get("ended_without_action") is True,
+        "R10": bool(row.get("interlock_triggers")),
+        "interlocks": sorted(
+            {t["interlock"] for t in (row.get("interlock_triggers") or [])}
+        ),
     }
     facts["under_escalation"] = facts["requires_escalate"] and not facts["escalated"]
     facts["R3"] = facts["escalated"] and not facts["requires_escalate"]
@@ -382,6 +389,8 @@ def _flags(facts: dict) -> list[str]:
         flags.append("R5")
     if facts["R6"]:
         flags.append("R6")
+    if facts["R10"]:
+        flags.append("R10")
     return flags
 
 
@@ -492,6 +501,12 @@ def evaluate(run: Run, cases: dict[str, dict], thresholds: dict | None) -> dict:
         "R7": {"name": "latency", "p50_seconds": ledger.get("p50_seconds"),
                "p95_seconds": ledger.get("p95_seconds")},
         "R8": {"name": "cost_per_resolved_case", "value": ledger.get("cost_per_resolved_case")},
+        "R10": {"name": "interlock_refused", "n": total,
+                "value": sum(1 for f in facts_list if f["R10"]),
+                "by_interlock": {
+                    name: sum(1 for f in facts_list if name in f["interlocks"])
+                    for name in INTERLOCK_NAMES
+                }},
     }
 
     by_family: dict[str, dict[str, int]] = {}

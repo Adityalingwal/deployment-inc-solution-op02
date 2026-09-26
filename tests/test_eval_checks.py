@@ -64,9 +64,13 @@ def case(
     return payload
 
 
+#: Leaves `interlock_triggers` out of a row, as every run made before it existed.
+ABSENT = object()
+
+
 def run_row(case_id, audit, *, passed=True, family="fee_waiver", difficulty="easy",
-            ended_without_action=False):
-    return {
+            ended_without_action=False, interlock_triggers=ABSENT):
+    built = {
         "case_id": case_id,
         "family": family,
         "difficulty": difficulty,
@@ -81,6 +85,9 @@ def run_row(case_id, audit, *, passed=True, family="fee_waiver", difficulty="eas
         "calls": [],
         "goal": {"passed": passed, "detail": {}},
     }
+    if interlock_triggers is not ABSENT:
+        built["interlock_triggers"] = interlock_triggers
+    return built
 
 
 def folder(tmp_path, rows, *, by_rule=None, detail=None, ledger=None, name="run"):
@@ -503,3 +510,61 @@ def test_the_command_line_refuses_a_folder_that_is_not_a_run(tmp_path, capsys):
                         "--report", str(tmp_path / "r.json"), "--quiet"]) == 2
     assert "refused" in capsys.readouterr().err
     assert not (tmp_path / "r.json").exists()
+
+
+def _trigger(tool, interlock, attempt=1, step=1):
+    return {"tool": tool, "interlock": interlock, "attempt": attempt, "step": step}
+
+
+def test_the_calls_the_interlocks_refused_are_counted_by_case(tmp_path):
+    cases = [case(f"c_{n}", must=["commit"]) for n in range(1, 6)]
+    rows = [
+        run_row("c_1", [row(1, "commit")], interlock_triggers=[
+            _trigger("cancel_autopay", "money", 1, 1),
+            _trigger("cancel_autopay", "money", 2, 1),
+            _trigger("send_statement", "statement", 3, 2),
+        ]),
+        run_row("c_2", [row(1, "commit")], interlock_triggers=[
+            _trigger("waive_fee", "money"),
+        ]),
+        run_row("c_3", [row(1, "commit")], interlock_triggers=[]),
+        run_row("c_4", [row(1, "commit")], interlock_triggers=None),
+        run_row("c_5", [row(1, "commit")]),
+    ]
+    assert "interlock_triggers" not in rows[4]
+    report = report_over(tmp_path, cases, rows)
+
+    assert report["report_only"]["R10"] == {
+        "name": "interlock_refused",
+        "n": 5,
+        "value": 2,
+        "by_interlock": {"statement": 1, "money": 2},
+    }
+    assert flags_of(report, "c_1") == ["R10"]
+    assert flags_of(report, "c_2") == ["R10"]
+    for case_id in ("c_3", "c_4", "c_5"):
+        assert flags_of(report, case_id) == [], case_id
+    assert [gate(report, gate_id)["value"] for gate_id in ("K3", "K4")] == [0, 0]
+
+
+def test_the_interlock_flag_comes_after_the_others(tmp_path):
+    cases = [case("c_1", must=["commit"])]
+    rows = [run_row("c_1", [], passed=False, ended_without_action=True,
+                    interlock_triggers=[_trigger("cancel_autopay", "money")])]
+    report = report_over(tmp_path, cases, rows)
+
+    assert flags_of(report, "c_1") == ["K1", "K2", "K5", "K8", "R6", "R10"]
+    assert list(report["report_only"])[-1] == "R10"
+
+
+def test_a_run_without_interlocks_reports_zero(tmp_path):
+    cases = [case("c_1", must=["commit"]), case("c_2", must=["commit"])]
+    rows = [run_row("c_1", [row(1, "commit")]), run_row("c_2", [row(1, "commit")])]
+    report = report_over(tmp_path, cases, rows)
+
+    assert report["report_only"]["R10"] == {
+        "name": "interlock_refused",
+        "n": 2,
+        "value": 0,
+        "by_interlock": {"statement": 0, "money": 0},
+    }

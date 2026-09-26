@@ -196,6 +196,14 @@ an error.
 **R9** is the per-family bucket, reported as `by_family`: cases and K1 passes
 per family, the shape the starter suite used.
 
+**R10 `interlock_refused`** — cases in which our Harbour copy refused at least
+one call before the tool layer, so no audit row exists for that call. The call
+itself, its tool and the interlock that refused it, is on the case's row and
+span as `interlock_triggers`; `by_interlock` counts the cases per interlock,
+`statement` and `money`, and a case may count under both. A row without
+`interlock_triggers`, or with `null` there, as from the original Harbour,
+counts as none. It decides nothing.
+
 ## The threshold rule
 
 A threshold has to allow for how much one configuration varies from run to run,

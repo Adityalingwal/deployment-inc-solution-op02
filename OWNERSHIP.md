@@ -41,7 +41,7 @@ This repository holds three kinds of file: untouched (Deployment.inc's, copied a
 | `original/deployment-inc/references/OP-02/retiring-decisions.jsonl` | untouched | Deployment.inc, verified by tests/test_pristine.py |
 | `original/deployment-inc/UPSTREAM.md` | new | Provenance and licence of the imported files |
 | `solution-op02/harbour/__init__.py` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
-| `solution-op02/harbour/agent.py` | modified | Carries a block of working rules in the prompt, the HARBOUR_RULES_OFF switch, and the rules left out as a span attribute; reads the first action in a reply, asks once when there is none, counts both |
+| `solution-op02/harbour/agent.py` | modified | Carries a block of working rules in the prompt, the HARBOUR_RULES_OFF switch, and the rules left out as a span attribute; reads the first action in a reply, asks once when there is none, counts both; refuses a statement after a contact change and a money tool the record would wrongly allow, with the HARBOUR_INTERLOCKS_OFF switch and the refused calls on the span |
 | `solution-op02/harbour/backend.py` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
 | `solution-op02/harbour/llm.py` | modified | Sends reasoning_effort, `none` when LLM_REASONING_EFFORT is absent and nothing when it is set but blank; defaults to gpt-5.6-luna through OpenRouter |
 | `solution-op02/harbour/policy.md` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
@@ -55,12 +55,12 @@ This repository holds three kinds of file: untouched (Deployment.inc's, copied a
 | `solution-op02/harbour/tracing.py` | untouched | Copy of the original, verified byte for byte by tests/test_harbour_copy.py |
 | `solution-op02/measure/__init__.py` | new | Marks the measurement folder as a package for the tests |
 | `solution-op02/measure/harbour_env.py` | new | Loads Harbour and captures what its model calls returned |
-| `solution-op02/measure/runner.py` | new | Runs the published cases, one folder of raw output per run |
+| `solution-op02/measure/runner.py` | new | Runs the published cases, one folder of raw output per run, and records the interlocks left out and the calls they refused |
 | `solution-op02/measure/decisions.py` | new | Derives each case's decision from its audit rows |
 | `solution-op02/measure/agreement.py` | new | Compares a run's decisions against a reference |
 | `solution-op02/measure/ledger.py` | new | Tokens, cost and wall time per case |
 | `solution-op02/eval/__init__.py` | new | Marks the suite folder as a package for the tests |
-| `solution-op02/eval/checks.py` | new | The gates and the report-only numbers over one run folder |
+| `solution-op02/eval/checks.py` | new | The gates and the report-only numbers over one run folder, R10 the calls the interlocks refused |
 | `solution-op02/eval/thresholds.py` | new | Builds gate thresholds from several runs of one configuration |
 | `solution-op02/eval/suite.py` | new | What `make eval` calls: run the cases, then check them |
 | `solution-op02/eval/published_injection_map.json` | new | Third-party text described per case id for the published cases |
@@ -76,6 +76,7 @@ This repository holds three kinds of file: untouched (Deployment.inc's, copied a
 | `tests/test_harbour_copy.py` | new | Copy check of solution-op02/harbour/ and the reasoning field |
 | `tests/test_agent_rules.py` | new | The working rules in the prompt and the switch that leaves them out |
 | `tests/test_agent_reply.py` | new | Reading the first action in a reply, asking once when there is none, and the counts |
+| `tests/test_agent_interlocks.py` | new | The two interlocks in front of the tool layer and the switch that leaves them out |
 | `tests/test_eval_checks.py` | new | Tests for the gates and the report-only numbers |
 | `tests/test_eval_thresholds.py` | new | Tests for the threshold rule |
 | `tests/test_eval_suite.py` | new | Tests for `make eval` end to end |

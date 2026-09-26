@@ -65,6 +65,10 @@ UNKNOWN_CONVENTION = "unknown"
 #: `harbour/agent.py`, which this file never imports.
 RULES_OFF_VAR = "HARBOUR_RULES_OFF"
 
+#: Names the interlocks left out of the agent, read and normalised the same way.
+INTERLOCKS_OFF_VAR = "HARBOUR_INTERLOCKS_OFF"
+INTERLOCK_NAMES = ("statement", "money")
+
 WARNING_NAMES = (
     "model_mismatch",
     "usage_missing",
@@ -73,6 +77,7 @@ WARNING_NAMES = (
     "ended_without_action",
     "reply_first_object",
     "reply_asked_again",
+    "interlock_triggers",
 )
 
 
@@ -114,6 +119,39 @@ def reads_rules_off(harbour_root: Path) -> bool:
     except OSError:
         return False
     return RULES_OFF_VAR in source
+
+
+def interlocks_left_out(raw: str | None) -> str:
+    """Normalise a ``HARBOUR_INTERLOCKS_OFF`` value: sorted names, ``""`` for none.
+
+    A token that is not an interlock name is an error rather than an interlock
+    left on, so a mistyped variable cannot quietly run with both in place.
+    """
+    text = (raw or "").strip()
+    if not text:
+        return ""
+    names = set()
+    for token in (part.strip() for part in text.split(",")):
+        if token not in INTERLOCK_NAMES:
+            raise ValueError(
+                f"{INTERLOCKS_OFF_VAR}: {token!r} is not one of"
+                f" {', '.join(INTERLOCK_NAMES)}"
+            )
+        names.add(token)
+    return ",".join(sorted(names))
+
+
+def reads_interlocks_off(harbour_root: Path) -> bool:
+    """Whether the Harbour under ``harbour_root`` knows ``HARBOUR_INTERLOCKS_OFF``.
+
+    The original agent has no interlocks and ignores the variable; only a copy
+    whose ``agent.py`` names the variable can leave them out.
+    """
+    try:
+        source = (harbour_root / "harbour" / "agent.py").read_text(encoding="utf-8")
+    except OSError:
+        return False
+    return INTERLOCKS_OFF_VAR in source
 
 
 def parse_args(argv: list[str] | None) -> argparse.Namespace:
@@ -286,6 +324,7 @@ def run_one(hb, case: dict, seed_path: Path) -> dict:
         "error": error,
         "ended_without_action": ended_without_action,
         "reply_repairs": result.get("reply_repairs"),
+        "interlock_triggers": result.get("interlock_triggers"),
         "seconds": seconds,
         "steps": len(calls) if error else result.get("steps"),
         "summary": None if error else result.get("summary"),
@@ -334,6 +373,7 @@ def count_warnings(row: dict, model_requested: str | None, warnings: dict) -> No
     if repairs:
         warnings["reply_first_object"] += repairs["first_object"]
         warnings["reply_asked_again"] += repairs["asked_again"]
+    warnings["interlock_triggers"] += len(row["interlock_triggers"] or [])
 
 
 def write_json(path: Path, payload: dict) -> None:
@@ -366,6 +406,20 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
         return 2
+    try:
+        interlocks_off = interlocks_left_out(os.environ.get(INTERLOCKS_OFF_VAR))
+    except ValueError as exc:
+        print(f"refused: {exc}", file=sys.stderr)
+        return 2
+    if interlocks_off and not reads_interlocks_off(args.harbour_root):
+        # The run would otherwise record interlocks as left out that were never there.
+        print(
+            f"refused: {INTERLOCKS_OFF_VAR}={interlocks_off} is set, but the Harbour under "
+            f"{args.harbour_root} does not read it; pass --harbour-root solution-op02 "
+            f"or unset the variable",
+            file=sys.stderr,
+        )
+        return 2
 
     run_dir = args.out / args.run_id
     try:
@@ -388,6 +442,7 @@ def main(argv: list[str] | None = None) -> int:
         "git_commit": git_commit(),
         "harbour_root": str(args.harbour_root.resolve()),
         "harbour_rules_off": rules_off or None,
+        "harbour_interlocks_off": interlocks_off or None,
         "cases_path": str(args.cases.resolve()),
         "input_sha256": sha256_of(args.cases),
         "started_at": _now(),
@@ -512,6 +567,7 @@ def _crashed_row(case: dict, exc: BaseException) -> dict:
         "error": f"{type(exc).__name__}: {exc}",
         "ended_without_action": False,
         "reply_repairs": None,
+        "interlock_triggers": None,
         "seconds": None,
         "steps": 0,
         "summary": None,

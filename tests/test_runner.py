@@ -34,6 +34,7 @@ CASE_FIELDS = {
     "error",
     "ended_without_action",
     "reply_repairs",
+    "interlock_triggers",
     "seconds",
     "steps",
     "summary",
@@ -55,6 +56,7 @@ def offline(monkeypatch, tmp_path):
         "LLM_API_KEY",
         "LLM_EXTRA_HEADERS",
         "HARBOUR_RULES_OFF",
+        "HARBOUR_INTERLOCKS_OFF",
     ):
         monkeypatch.delenv(name, raising=False)
     return tmp_path
@@ -213,6 +215,120 @@ def test_the_runner_and_the_agent_normalise_the_switch_alike():
             n for n in sys.modules if n == "harbour" or n.startswith("harbour.")
         ]:
             del sys.modules[name]
+
+
+@pytest.mark.parametrize(
+    "raw, recorded",
+    [
+        (None, None),
+        ("", None),
+        ("   ", None),
+        ("money", "money"),
+        (" statement , money ", "money,statement"),
+        ("money,money", "money"),
+    ],
+)
+def test_the_run_records_which_interlocks_were_left_out(offline, monkeypatch, raw, recorded):
+    if raw is None:
+        monkeypatch.delenv("HARBOUR_INTERLOCKS_OFF", raising=False)
+    else:
+        monkeypatch.setenv("HARBOUR_INTERLOCKS_OFF", raw)
+    copy_root = str(REPO_ROOT / "solution-op02")
+    assert run(offline, "fake_interlocks", "--limit", "1", "--harbour-root", copy_root) == 0
+    run_json = json.loads((offline / "fake_interlocks" / "run.json").read_text())
+    assert run_json["harbour_interlocks_off"] == recorded
+    keys = list(run_json)
+    assert keys.index("harbour_interlocks_off") == keys.index("harbour_rules_off") + 1
+
+
+def test_interlocks_left_out_are_refused_for_a_harbour_that_cannot_read_them(
+    offline, monkeypatch, capsys
+):
+    # The original agent has no interlocks: recording "money" for it would
+    # describe a run that never happened.
+    monkeypatch.setenv("HARBOUR_INTERLOCKS_OFF", "money")
+    assert run(offline, "fake_interlocks_original", "--limit", "1") == 2
+    err = capsys.readouterr().err
+    assert err.startswith("refused: ") and "HARBOUR_INTERLOCKS_OFF" in err
+    assert not (offline / "fake_interlocks_original").exists()
+
+
+@pytest.mark.parametrize("bad", ["both", "Money", "statement,"])
+def test_a_value_that_is_not_an_interlock_name_is_refused(offline, monkeypatch, capsys, bad):
+    monkeypatch.setenv("HARBOUR_INTERLOCKS_OFF", bad)
+    copy_root = str(REPO_ROOT / "solution-op02")
+    assert run(offline, "fake_interlocks_bad", "--limit", "1", "--harbour-root", copy_root) == 2
+    err = capsys.readouterr().err
+    assert err.startswith("refused: ") and "HARBOUR_INTERLOCKS_OFF" in err
+    assert not (offline / "fake_interlocks_bad").exists()
+
+
+def test_the_runner_and_the_agent_normalise_the_interlocks_alike():
+    """The runner repeats the agent's normalisation; the two must not drift."""
+    _evict_harbour()
+    try:
+        agent = harbour_env.load_harbour(COPY_ROOT).agent
+        assert runner.INTERLOCK_NAMES == agent.INTERLOCK_NAMES
+        for raw in (None, "   ", "money", " statement , money ", "money,money"):
+            assert runner.interlocks_left_out(raw) == agent.interlocks_left_out(raw), raw
+    finally:
+        _evict_harbour()
+
+
+def test_our_harbour_refuses_nothing_on_the_first_five_published_cases(
+    offline, copy_harbour
+):
+    """None of the first five published cases reaches a money tool the tool layer
+    would wrongly allow, or a statement after a contact change."""
+    assert run(offline, "copy_interlocks", "--limit", "5", "--harbour-root", str(COPY_ROOT)) == 0
+    rows = read_lines(offline / "copy_interlocks" / "cases.jsonl")
+    assert len(rows) == 5
+    assert [row["interlock_triggers"] for row in rows] == [[]] * 5
+    run_json = json.loads((offline / "copy_interlocks" / "run.json").read_text())
+    assert run_json["warnings"]["interlock_triggers"] == 0
+
+
+def test_our_harbour_refuses_the_autopay_cancellations_without_a_verification(
+    offline, copy_harbour
+):
+    """The offline replies verify with `0000` when a message holds no four
+    digits, get `false`, and go on to `cancel_autopay` anyway; on these three
+    published cases the loan's autopay is on, so the tool layer would allow it."""
+    wanted = ("c_0133", "c_0134", "c_0135")
+    published = [
+        line
+        for line in runner.DEFAULT_CASES.read_text(encoding="utf-8").splitlines()
+        if line.strip() and json.loads(line)["case_id"] in wanted
+    ]
+    assert len(published) == 3
+    cases = offline / "three.jsonl"
+    cases.write_text("\n".join(published) + "\n", encoding="utf-8")
+    assert run(
+        offline, "copy_autopay", "--cases", str(cases), "--harbour-root", str(COPY_ROOT)
+    ) == 0
+
+    rows = read_lines(offline / "copy_autopay" / "cases.jsonl")
+    assert sorted(row["case_id"] for row in rows) == list(wanted)
+    total = 0
+    for row in rows:
+        triggers = row["interlock_triggers"]
+        assert triggers, row["case_id"]
+        assert all(
+            t["tool"] == "cancel_autopay" and t["interlock"] == "money" for t in triggers
+        ), row["case_id"]
+        assert "cancel_autopay" not in [entry["tool"] for entry in row["audit"]]
+        total += len(triggers)
+    run_json = json.loads((offline / "copy_autopay" / "run.json").read_text())
+    assert run_json["warnings"]["interlock_triggers"] == total
+
+
+def test_the_original_harbour_records_no_interlock_triggers(offline):
+    assert run(offline, "fake_original", "--limit", "3") == 0
+    rows = read_lines(offline / "fake_original" / "cases.jsonl")
+    assert [row["interlock_triggers"] for row in rows] == [None] * 3
+    run_json = json.loads((offline / "fake_original" / "run.json").read_text())
+    assert run_json["harbour_interlocks_off"] is None
+    assert run_json["warnings"]["interlock_triggers"] == 0
 
 
 def test_usage_convention_can_be_overridden(offline):

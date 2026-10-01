@@ -87,6 +87,7 @@ This repository holds three kinds of file: untouched (Deployment.inc's, copied a
 | `DECISIONS.md` | new | Choices that someone could reverse without knowing why |
 | `results/raw/` | new | One folder per run: raw outputs and the files derived from them |
 | `results/eval/` | new | One folder per run of the suite, with the case file it ran beside it |
+| `results/probes/` | new | One dated folder per set of 20-token calls made to check a model name or a setting; not runs |
 | `Makefile` | new | Test, measurement and suite targets, the short targets that call them, and `serve` |
 | `scripts/reproduce.sh` | new | One word per mode, handed to its make target |
 | `.gitignore` | new | Repository hygiene, and the database and trace file `make serve` writes by default |

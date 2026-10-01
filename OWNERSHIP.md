@@ -85,6 +85,7 @@ This repository holds three kinds of file: untouched (Deployment.inc's, copied a
 | `tests/test_survival.py` | new | A model that never answers, eighty cases at once, and a service restart |
 | `DECISIONS.md` | new | Choices that someone could reverse without knowing why |
 | `results/raw/` | new | One folder per run: raw outputs and the files derived from them |
+| `results/eval/` | new | One folder per run of the suite, with the case file it ran beside it |
 | `Makefile` | new | Test, measurement and suite targets, the short targets that call them, and `serve` |
 | `scripts/reproduce.sh` | new | One word per mode, handed to its make target |
 | `.gitignore` | new | Repository hygiene, and the database and trace file `make serve` writes by default |

@@ -1,0 +1,28 @@
+{
+  "run_id": "old_20261001T182639Z",
+  "basis": "self-captured provider usage; development estimate \u2014 the graded figure comes from the authoritative gateway ledger",
+  "usage_convention": "completion_excludes_reasoning",
+  "price_basis": {
+    "openai/gpt-4.1-mini": "gpt-4.1-mini-2025-04-14"
+  },
+  "cases": 120,
+  "resolved_cases": 54,
+  "cases_with_null_cost": 0,
+  "cases_with_null_usage": 0,
+  "latency_cases": 120,
+  "calls": 508,
+  "input_tokens": 1377044,
+  "output_tokens": 19479,
+  "reasoning_tokens": 0,
+  "cached_tokens": 1114624,
+  "cost_usd_total": 0.581984,
+  "cost_per_resolved_case": 0.010777,
+  "p50_seconds": 7.594,
+  "p95_seconds": 12.242,
+  "warnings": {
+    "usage_missing": 0,
+    "reasoning_missing": 0,
+    "unpriced_model": 0,
+    "unknown_convention": 0
+  }
+}

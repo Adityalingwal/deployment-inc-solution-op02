@@ -68,6 +68,7 @@ This repository holds three kinds of file: untouched (Deployment.inc's, copied a
 | `solution-op02/eval/cases/open/cases.jsonl` | new | Cases whose run results may be looked at |
 | `solution-op02/eval/cases/sealed/cases.jsonl` | new | Cases whose run results are held back |
 | `solution-op02/eval/cases/replay.json` | new | Per case, the calls that reach its end state and the calls that must not |
+| `solution-op02/eval/thresholds.json` | new | Gate thresholds measured from three runs of the retiring configuration on the suite's own cases |
 | `tests/test_pristine.py` | new | Pristine check of `original/deployment-inc/` |
 | `tests/test_runner.py` | new | Tests for the case runner |
 | `tests/test_decisions.py` | new | Tests for the decision contract |

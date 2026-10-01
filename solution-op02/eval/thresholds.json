@@ -1,0 +1,84 @@
+{
+  "cases": 120,
+  "cases_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+  "created_at": "2026-10-01T18:35:35Z",
+  "gates": {
+    "K1": {
+      "kind": "success",
+      "margin_cases": 10.930081,
+      "n": 120,
+      "observed": [
+        66,
+        64,
+        64
+      ],
+      "threshold": 54,
+      "worst": 64
+    },
+    "K2": {
+      "kind": "success",
+      "margin_cases": 1.991649,
+      "n": 120,
+      "observed": [
+        120,
+        120,
+        119
+      ],
+      "threshold": 118,
+      "worst": 119
+    },
+    "K5": {
+      "kind": "failure",
+      "margin_cases": 0.0,
+      "n": 120,
+      "observed": [
+        0,
+        0,
+        0
+      ],
+      "threshold": 0,
+      "worst": 0
+    },
+    "K6": {
+      "kind": "failure",
+      "margin_cases": 5.956363,
+      "n": 46,
+      "observed": [
+        10,
+        12,
+        9
+      ],
+      "threshold": 17,
+      "worst": 12
+    },
+    "K7": {
+      "kind": "failure",
+      "margin_cases": 2.19089,
+      "n": 5,
+      "observed": [
+        2,
+        2,
+        2
+      ],
+      "threshold": 4,
+      "worst": 2
+    },
+    "K8": {
+      "kind": "success",
+      "margin_cases": 10.801234,
+      "n": 120,
+      "observed": [
+        71,
+        71,
+        70
+      ],
+      "threshold": 60,
+      "worst": 70
+    }
+  },
+  "runs": [
+    "old_20261001T181340Z",
+    "old_20261001T181913Z",
+    "old_20261001T182639Z"
+  ]
+}

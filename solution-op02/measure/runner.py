@@ -100,9 +100,9 @@ def rules_left_out(raw: str | None) -> str:
         return ""
     numbers = set()
     for token in (part.strip() for part in text.split(",")):
-        if not (token.isascii() and token.isdigit()) or not 1 <= int(token) <= 5:
+        if not (token.isascii() and token.isdigit()) or not 1 <= int(token) <= 4:
             raise ValueError(
-                f"{RULES_OFF_VAR}: {token!r} is not a rule number between 1 and 5"
+                f"{RULES_OFF_VAR}: {token!r} is not a rule number between 1 and 4"
             )
         numbers.add(int(token))
     return ",".join(str(number) for number in sorted(numbers))

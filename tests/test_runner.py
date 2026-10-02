@@ -176,7 +176,7 @@ def test_run_writes_the_expected_folder(offline):
 
 @pytest.mark.parametrize(
     "raw, recorded",
-    [(None, None), ("", None), ("   ", None), (" 5,2 ", "2,5"), ("3,3", "3")],
+    [(None, None), ("", None), ("   ", None), (" 4,2 ", "2,4"), ("3,3", "3")],
 )
 def test_the_run_records_which_working_rules_were_left_out(
     offline, monkeypatch, raw, recorded
@@ -194,9 +194,9 @@ def test_the_run_records_which_working_rules_were_left_out(
 def test_rules_left_out_are_refused_for_a_harbour_that_cannot_read_them(
     offline, monkeypatch, capsys
 ):
-    # The original agent has no working rules: recording "2,5" for it would
+    # The original agent has no working rules: recording "2,4" for it would
     # describe a run that never happened.
-    monkeypatch.setenv("HARBOUR_RULES_OFF", "2,5")
+    monkeypatch.setenv("HARBOUR_RULES_OFF", "2,4")
     assert run(offline, "fake_rules_original", "--limit", "1") == 2
     assert "HARBOUR_RULES_OFF" in capsys.readouterr().err
     assert not (offline / "fake_rules_original").exists()
@@ -208,7 +208,7 @@ def test_the_runner_and_the_agent_normalise_the_switch_alike():
         del sys.modules[name]
     try:
         agent = harbour_env.load_harbour(REPO_ROOT / "solution-op02").agent
-        for raw in (None, "   ", " 5,2 ", "3,3"):
+        for raw in (None, "   ", " 4,2 ", "3,3"):
             assert runner.rules_left_out(raw) == agent.rules_left_out(raw), raw
     finally:
         for name in [
@@ -345,7 +345,7 @@ def test_usage_convention_can_be_overridden(offline):
     assert run_json["usage_convention_source"] == "cli"
 
 
-@pytest.mark.parametrize("bad", ["9", "x", "2,,5"])
+@pytest.mark.parametrize("bad", ["5", "9", "x", "2,,4"])
 def test_a_value_that_is_not_a_rule_number_is_refused(offline, monkeypatch, capsys, bad):
     monkeypatch.setenv("HARBOUR_RULES_OFF", bad)
     assert run(offline, "fake_rules_bad", "--limit", "1") == 2

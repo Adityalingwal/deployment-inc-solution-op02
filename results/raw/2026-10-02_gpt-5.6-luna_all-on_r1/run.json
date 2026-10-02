@@ -1,0 +1,36 @@
+{
+  "run_id": "2026-10-02_gpt-5.6-luna_all-on_r1",
+  "model_requested": "openai/gpt-5.6-luna-20260709",
+  "model_returned": [
+    "openai/gpt-5.6-luna"
+  ],
+  "base_url": "https://openrouter.ai",
+  "usage_convention": "completion_excludes_reasoning",
+  "usage_convention_source": "host-default",
+  "seed": null,
+  "git_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+  "harbour_root": "/Users/mac/Desktop/deployment-inc-solution-op02/solution-op02",
+  "harbour_rules_off": null,
+  "harbour_interlocks_off": null,
+  "cases_path": "/Users/mac/Desktop/deployment-inc-solution-op02/original/deployment-inc/references/OP-01/cases/cases.jsonl",
+  "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+  "started_at": "2026-10-02T09:03:53Z",
+  "finished_at": "2026-10-02T09:06:19Z",
+  "concurrency": 8,
+  "cases_total": 180,
+  "cases_completed": 180,
+  "cases_failed": 0,
+  "status": "completed",
+  "cost_usd": 0.506437,
+  "warnings": {
+    "model_mismatch": 627,
+    "usage_missing": 0,
+    "reasoning_missing": 0,
+    "scorer_error": 0,
+    "ended_without_action": 0,
+    "reply_first_object": 6,
+    "reply_asked_again": 0,
+    "interlock_triggers": 0
+  },
+  "notes": "gpt-5.6-luna from our Harbour copy, working rules 1-5 all on, both interlocks on, reply reader, all 180 published cases, reasoning_effort none; OpenRouter; concurrency 8"
+}

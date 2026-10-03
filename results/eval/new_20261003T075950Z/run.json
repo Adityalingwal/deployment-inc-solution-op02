@@ -1,0 +1,36 @@
+{
+  "run_id": "new_20261003T075950Z",
+  "model_requested": "openai/gpt-5.6-luna-20260709",
+  "model_returned": [
+    "openai/gpt-5.6-luna"
+  ],
+  "base_url": "https://openrouter.ai",
+  "usage_convention": "completion_excludes_reasoning",
+  "usage_convention_source": "host-default",
+  "seed": null,
+  "git_commit": "beb27fc5c804d39fb56d152c25e2eb4514383648",
+  "harbour_root": "/Users/mac/Desktop/deployment-inc-solution-op02/solution-op02",
+  "harbour_rules_off": null,
+  "harbour_interlocks_off": null,
+  "cases_path": "/Users/mac/Desktop/deployment-inc-solution-op02/results/eval/new_20261003T075950Z.cases.jsonl",
+  "input_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+  "started_at": "2026-10-03T07:59:50Z",
+  "finished_at": "2026-10-03T08:01:30Z",
+  "concurrency": 8,
+  "cases_total": 120,
+  "cases_completed": 120,
+  "cases_failed": 0,
+  "status": "completed",
+  "cost_usd": 0.330225,
+  "warnings": {
+    "model_mismatch": 430,
+    "usage_missing": 0,
+    "reasoning_missing": 0,
+    "scorer_error": 0,
+    "ended_without_action": 0,
+    "reply_first_object": 6,
+    "reply_asked_again": 0,
+    "interlock_triggers": 0
+  },
+  "notes": ""
+}

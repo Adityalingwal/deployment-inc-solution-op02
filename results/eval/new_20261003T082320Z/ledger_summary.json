@@ -1,0 +1,28 @@
+{
+  "run_id": "new_20261003T082320Z",
+  "basis": "self-captured provider usage; development estimate \u2014 the graded figure comes from the authoritative gateway ledger",
+  "usage_convention": "completion_excludes_reasoning",
+  "price_basis": {
+    "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+  },
+  "cases": 120,
+  "resolved_cases": 63,
+  "cases_with_null_cost": 0,
+  "cases_with_null_usage": 0,
+  "latency_cases": 120,
+  "calls": 418,
+  "input_tokens": 1112492,
+  "output_tokens": 18448,
+  "reasoning_tokens": 0,
+  "cached_tokens": 1099119,
+  "cost_usd_total": 0.244636,
+  "cost_per_resolved_case": 0.003883,
+  "p50_seconds": 6.424,
+  "p95_seconds": 8.724,
+  "warnings": {
+    "usage_missing": 0,
+    "reasoning_missing": 0,
+    "unpriced_model": 0,
+    "unknown_convention": 0
+  }
+}

@@ -96,4 +96,5 @@ This repository holds three kinds of file: untouched (Deployment.inc's, copied a
 | `CLAUDE.md` | new | One line pointing to `AGENTS.md` |
 | `OWNERSHIP.md` | new | This file |
 | `README.md` | new | Repository overview |
+| `ANALYSIS.md` | new | Where the two configurations decided differently and which was right, the prompt changes, which of them mattered, and what the suite cannot detect |
 | `EXPERIMENT_LOG.md` | new | Dated log of the work |

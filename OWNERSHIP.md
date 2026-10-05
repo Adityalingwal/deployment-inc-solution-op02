@@ -97,4 +97,5 @@ This repository holds three kinds of file: untouched (Deployment.inc's, copied a
 | `OWNERSHIP.md` | new | This file |
 | `README.md` | new | Repository overview |
 | `ANALYSIS.md` | new | Where the two configurations decided differently and which was right, the prompt changes, which of them mattered, and what the suite cannot detect |
+| `LANDSCAPE.md` | new | What existed for each part of the migration, and what was tried, kept and dropped |
 | `EXPERIMENT_LOG.md` | new | Dated log of the work |

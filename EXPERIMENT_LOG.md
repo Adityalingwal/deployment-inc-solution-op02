@@ -274,3 +274,21 @@ Dated entries, written as the work happens. Failed and inconclusive work is reco
 - Account-usage deltas (`gateway_usage.json`, settled readings): $0.0640, $0.0555, $0.0538, $0.0530 and $0.0555, $0.0474, $0.0476, $0.0457.
 - What this does not show: what each rule adds on these cases — the rules were left out all together, never one at a time, here; what the lines inside a rule add; what the reply reader and the interlocks add, which were on in all eight; why `con_p1b` is carried out with the rules and escalated without them — no run isolates the sentence responsible; and how the suite reads on cases written by someone else. Four runs bound the spread of a setting only roughly.
 - API spend for this entry: $0.0640, $0.0555, $0.0538, $0.0530, $0.0555, $0.0474, $0.0476 and $0.0457 — $0.4225.
+
+## 2026-10-05 — The starter eval suite's pass rule read on the run folders, no model calls
+- Harbour ships a starter eval suite, `original/deployment-inc/references/OP-01/eval/suite.py`: forty cases, the first eight easy published cases of `fee_waiver`, `payment_reschedule`, `document_request`, `contact_update` and `autopay_cancel`; a case passes when the run raised no error, returned a summary and the audit log holds a successful `commit`; the suite passes at 36 of 40 (0.9). The suite itself was not run for this entry. Its rule was applied to rows that already exist: for each of the 32 folders under `results/raw/` that hold all 180 published cases, the forty cases the suite selects were read from `cases.jsonl` (`audit` rows with `tool` `commit` and `ok` 1, and a non-empty `summary`). Each of the six panel folders holds 96 cases and only 11 of the forty; all six are left out. No case in any folder has a commit without a summary.
+- Readings, cases passed of 40 by that rule, and beside it how many of the same forty met their goal (`goal.passed`):
+
+  | configuration | folders | passed by the starter rule | goals met of the same 40 |
+  |---|---|---|---|
+  | `gpt-4.1-mini`, the retiring configuration | 4 | 39, 40, 40, 40 | 34, 31, 31, 30 |
+  | `gpt-5-mini`, the published control | 1 | 37 | 37 |
+  | `gpt-5.4-nano` | 2 | 32, 24 | 26, 22 |
+  | `gemini-2.5-flash-lite` | 1 | 10 | 8 |
+  | `gpt-5.6-luna`, every setting of the working rules | 20 | 40 in each | 37 to 40 |
+  | `gpt-6-luna`, with and without the working rules | 4 | 40 in each | 36 to 40 |
+
+- By that rule the retiring configuration, the control, `gpt-5.6-luna` and `gpt-6-luna` pass and `gpt-5.4-nano` and Gemini fail. The first four rows ran on the original Harbour, which is the code the starter suite imports; the last two ran on our Harbour copy, which it does not. The one case the retiring configuration did not commit is `c_0113` in run 1, the connection drop of the 2026-09-12 entry; the control's three are `c_0018`, `c_0019` and `c_0023`.
+- What the rule does not read is the decision. In its four runs the retiring configuration commits 39 or 40 of the forty and meets the goal in 30 to 34 of them: five to ten cases a run (5, 9, 9, 10) are closed with a commit and the wrong end state, and the rule counts each as passed. The control passes at 37 of 40; the four policy findings of that run (entry of 2026-09-12: `c_0024`, `c_0042`, `c_0093`, `c_0116`) are all on cases outside the forty, so the sample does not reach them.
+- The commit condition is gate `K2 committed` of our suite (`solution-op02/eval/checks.md`), read there over all 120 cases against a measured threshold, beside seven other gates (D-013). Both suites build a fresh database for each case (D-012).
+- API spend: $0.

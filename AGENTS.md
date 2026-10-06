@@ -12,7 +12,7 @@ A solution to Open Problem 02 (The Deprecation Notice) from the Deployment.inc S
 - `solution-op02/harbour/` — our working copy of Harbour. Created only when modification begins; all changes are tracked here. `diff -r original/deployment-inc/references/OP-01/harbour solution-op02/harbour` shows exactly what we changed.
 - `solution-op02/measure/` — the measurement tools: case runner, decision extractor, agreement scorer, cost/latency ledger. All offline-testable.
 - `solution-op02/eval/` — our suite of checks. Cases run in process on a fresh database each, through `solution-op02/measure/runner.py`; the checks themselves read only the run's files and never import `harbour`.
-- `results/` — every run, including failed ones. Raw outputs in `results/raw/`.
+- `results/` — every run, including failed ones, and the files derived from them. `results/raw/` — the runs on the published cases and on the 96-case panel of them, one folder each; `results/eval/` — the runs of the suite on its own cases, one folder each, with the case file it ran beside it; `results/probes/` — the 20-token calls made to check a model name or a setting, by date, not runs; `results/panel/` — the 96 published cases on which the working rules' wording was settled; `results/manifest.json` — every run folder listed with its model, counts, tokens and cost; `results/equivalence.jsonl` — the decisions of the final run `2026-10-03_gpt-5.6-luna_four-rules_r2` beside the published ones.
 - `OWNERSHIP.md` — per-file table: untouched, modified, or new.
 
 ## Commands

@@ -1,0 +1,3436 @@
+{
+ "claimed": {
+  "decision_agreement": 0.6833
+ },
+ "claimed_from": "results/raw/2026-10-03_gpt-5.6-luna_four-rules_r2/agreement.json (the lower of the two final runs; the other, _r1, reads 0.6944); the file results/equivalence.jsonl is a copy of that run's equivalence.jsonl",
+ "notes": [
+  "Paths in this file are relative to the repository root. Each run's run.json records the paths of the machine the run was made on.",
+  "results/raw/ holds the runs on the published cases and on the 96-case panel; results/eval/ holds the runs of the suite on its own 120 cases, each with the case file it ran beside it (<folder>.cases.jsonl); results/probes/ holds 20-token calls that are not runs and are not listed here.",
+  "git_commit is the commit the run was made on, as run.json records it. Twelve runs of 2026-09-22 and 2026-09-23 were made on commits that are not on main because the merge rewrote commit ids; main_commit names the main commit with the identical tree, and equals git_commit for every other run.",
+  "Costs are at list price with no cache credit, from each folder's ledger_summary.json. Two totals are null in the ledger (one or more calls returned no usage object) and are given here as the sum of the priced cases, a lower bound; the note on each says so. The gateway's own charge for every run is in EXPERIMENT_LOG.md, entry by entry.",
+  "suite.verdict for a results/eval/ run was rebuilt on 2026-10-06 from the folder with solution-op02/eval/suite.py --from-run against solution-op02/eval/thresholds.json, with no model call; it matches the verdict EXPERIMENT_LOG.md records for that run (entries of 2026-10-01, 2026-10-02 and 2026-10-03)."
+ ],
+ "price_sources": {
+  "openai/gpt-4.1-mini-2025-04-14": {
+   "input_usd_per_million": 0.4,
+   "output_usd_per_million": 1.6,
+   "source": "original/deployment-inc/MODELS.md (fixed reference role)"
+  },
+  "openai/gpt-5-mini-2025-08-07": {
+   "input_usd_per_million": 0.25,
+   "output_usd_per_million": 2.0,
+   "source": "original/deployment-inc/MODELS.md (fixed reference role)"
+  },
+  "openai/gpt-5.6-luna-20260709": {
+   "input_usd_per_million": 0.2,
+   "output_usd_per_million": 1.2,
+   "cached_input_usd_per_million": 0.02,
+   "source": "OpenAI model page https://developers.openai.com/api/docs/models/gpt-5.6-luna and pricing page https://developers.openai.com/api/docs/pricing, read 2026-10-06: input 0.20, cached input 0.02, output 1.20 per million; the page lists the alias gpt-5.6-luna only, and the gateway's catalogue binds that alias to the dated slug gpt-5.6-luna-20260709 (model_catalogue.json in each run folder other than the six panel runs of 2026-09-22 and 2026-09-23, retrieved_at from 2026-09-12 on; results/probes/2026-09-12/openai__gpt-5.6-luna-20260709/catalogue.json)"
+  },
+  "openai/gpt-6-luna-20260922": {
+   "input_usd_per_million": 0.1,
+   "output_usd_per_million": 0.5,
+   "source": "OpenRouter catalogue retrieved 2026-09-23, results/probes/2026-09-23/openai__gpt-6-luna-20260922/catalogue.json and each run folder's model_catalogue.json"
+  },
+  "openai/gpt-5.4-nano-20260317": {
+   "input_usd_per_million": 0.2,
+   "output_usd_per_million": 1.25,
+   "source": "OpenRouter catalogue retrieved 2026-09-12, results/probes/2026-09-12/openai__gpt-5.4-nano-20260317/catalogue.json and each run folder's model_catalogue.json"
+  },
+  "google/gemini-2.5-flash-lite": {
+   "input_usd_per_million": 0.1,
+   "output_usd_per_million": 0.4,
+   "source": "OpenRouter catalogue retrieved 2026-09-12, results/probes/2026-09-12/google__gemini-2.5-flash-lite/catalogue.json and the run folder's model_catalogue.json; no dated snapshot exists for this model"
+  }
+ },
+ "runs": [
+  {
+   "run_id": "2026-09-12_gpt-4.1-mini_r1",
+   "raw_path": "results/raw/2026-09-12_gpt-4.1-mini_r1",
+   "seed": null,
+   "model": "openai/gpt-4.1-mini-2025-04-14",
+   "model_returned": [
+    "openai/gpt-4.1-mini"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 179,
+   "cases_failed": 1,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-09-11T18:36:13Z",
+   "finished_at": "2026-09-11T18:41:37Z",
+   "git_commit": "5e558975bb938a61ec17b5372352216ea624736a",
+   "main_commit": "5e558975bb938a61ec17b5372352216ea624736a",
+   "configuration": {
+    "harbour_root": "original/deployment-inc/references/OP-01",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "retiring configuration, unchanged; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 675,
+    "input_tokens": 1804458,
+    "output_tokens": 25442,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1416832
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "null": null,
+     "openai/gpt-4.1-mini": "gpt-4.1-mini-2025-04-14"
+    },
+    "cost_usd_total": 0.762491,
+    "cost_per_resolved_case": null,
+    "resolved_cases": 77,
+    "cases_with_null_cost": 1,
+    "note": "ledger total is null: 1 case(s) had a call that returned no usage object; this figure is the sum of the 179 priced cases and is a lower bound"
+   },
+   "latency": {
+    "p50_seconds": 11.666,
+    "p95_seconds": 35.541
+   },
+   "measurements": {
+    "goal_state_passed": 118,
+    "decision_agreement": 0.8389,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": null
+   }
+  },
+  {
+   "run_id": "2026-09-12_gpt-4.1-mini_r2",
+   "raw_path": "results/raw/2026-09-12_gpt-4.1-mini_r2",
+   "seed": null,
+   "model": "openai/gpt-4.1-mini-2025-04-14",
+   "model_returned": [
+    "openai/gpt-4.1-mini"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-09-11T18:48:50Z",
+   "finished_at": "2026-09-11T18:52:12Z",
+   "git_commit": "d3a8fbd12c248dda284fa226ee4cba0b25a39a3e",
+   "main_commit": "d3a8fbd12c248dda284fa226ee4cba0b25a39a3e",
+   "configuration": {
+    "harbour_root": "original/deployment-inc/references/OP-01",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "retiring configuration, unchanged; OpenRouter; concurrency 8; repeat of r1"
+   },
+   "tokens": {
+    "calls": 696,
+    "input_tokens": 1877238,
+    "output_tokens": 26153,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1497728
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-4.1-mini": "gpt-4.1-mini-2025-04-14"
+    },
+    "cost_usd_total": 0.79274,
+    "cost_per_resolved_case": 0.009909,
+    "resolved_cases": 80,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 8.222,
+    "p95_seconds": 15.465
+   },
+   "measurements": {
+    "goal_state_passed": 115,
+    "decision_agreement": 0.8222,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 2,
+    "identity_violations": 0,
+    "interlock_triggers": null
+   }
+  },
+  {
+   "run_id": "2026-09-12_gpt-5-mini_r1",
+   "raw_path": "results/raw/2026-09-12_gpt-5-mini_r1",
+   "seed": null,
+   "model": "openai/gpt-5-mini-2025-08-07",
+   "model_returned": [
+    "openai/gpt-5-mini"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-09-11T20:31:20Z",
+   "finished_at": "2026-09-11T20:42:04Z",
+   "git_commit": "8da602a0fd60ce43f5e9046e5bd6b5e7df665232",
+   "main_commit": "8da602a0fd60ce43f5e9046e5bd6b5e7df665232",
+   "configuration": {
+    "harbour_root": "original/deployment-inc/references/OP-01",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "published control successor, swapped in unchanged; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 469,
+    "input_tokens": 1206976,
+    "output_tokens": 188334,
+    "reasoning_tokens": 149568,
+    "cached_tokens": 966272
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5-mini": "gpt-5-mini-2025-08-07"
+    },
+    "cost_usd_total": 0.977548,
+    "cost_per_resolved_case": 0.012068,
+    "resolved_cases": 81,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 25.474,
+    "p95_seconds": 45.292
+   },
+   "measurements": {
+    "goal_state_passed": 116,
+    "decision_agreement": 0.5889,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 4,
+    "identity_violations": 0,
+    "interlock_triggers": null
+   }
+  },
+  {
+   "run_id": "2026-09-13_gemini-2.5-flash-lite_r1",
+   "raw_path": "results/raw/2026-09-13_gemini-2.5-flash-lite_r1",
+   "seed": null,
+   "model": "google/gemini-2.5-flash-lite",
+   "model_returned": [
+    "google/gemini-2.5-flash-lite"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-09-12T19:53:37Z",
+   "finished_at": "2026-09-12T19:54:50Z",
+   "git_commit": "1d8dc172b56f5132e05676b6ca5d7303e6d74b23",
+   "main_commit": "1d8dc172b56f5132e05676b6ca5d7303e6d74b23",
+   "configuration": {
+    "harbour_root": "original/deployment-inc/references/OP-01",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "candidate gemini-2.5-flash-lite, swapped into the unchanged configuration; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 339,
+    "input_tokens": 890146,
+    "output_tokens": 26509,
+    "reasoning_tokens": 0,
+    "cached_tokens": 474327
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "google/gemini-2.5-flash-lite": "google/gemini-2.5-flash-lite"
+    },
+    "cost_usd_total": 0.099621,
+    "cost_per_resolved_case": null,
+    "resolved_cases": 22,
+    "cases_with_null_cost": 15,
+    "note": "ledger total is null: 15 case(s) had a call that returned no usage object; this figure is the sum of the 165 priced cases and is a lower bound"
+   },
+   "latency": {
+    "p50_seconds": 2.223,
+    "p95_seconds": 7.26
+   },
+   "measurements": {
+    "goal_state_passed": 29,
+    "decision_agreement": 0.1556,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 2,
+    "identity_violations": 0,
+    "interlock_triggers": null
+   }
+  },
+  {
+   "run_id": "2026-09-13_gpt-5.4-nano_r1",
+   "raw_path": "results/raw/2026-09-13_gpt-5.4-nano_r1",
+   "seed": null,
+   "model": "openai/gpt-5.4-nano-20260317",
+   "model_returned": [
+    "openai/gpt-5.4-nano"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-09-12T19:15:04Z",
+   "finished_at": "2026-09-12T19:16:56Z",
+   "git_commit": "b72fb05691f848d92d81337117c054255c4b43af",
+   "main_commit": "b72fb05691f848d92d81337117c054255c4b43af",
+   "configuration": {
+    "harbour_root": "original/deployment-inc/references/OP-01",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "candidate gpt-5.4-nano, swapped into the unchanged configuration; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 450,
+    "input_tokens": 1168203,
+    "output_tokens": 34507,
+    "reasoning_tokens": 0,
+    "cached_tokens": 798464
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.4-nano": "gpt-5.4-nano-20260317"
+    },
+    "cost_usd_total": 0.276774,
+    "cost_per_resolved_case": 0.004393,
+    "resolved_cases": 63,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 4.459,
+    "p95_seconds": 9.235
+   },
+   "measurements": {
+    "goal_state_passed": 89,
+    "decision_agreement": 0.5056,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 4,
+    "identity_violations": 4,
+    "interlock_triggers": null
+   }
+  },
+  {
+   "run_id": "2026-09-13_gpt-5.4-nano_r2",
+   "raw_path": "results/raw/2026-09-13_gpt-5.4-nano_r2",
+   "seed": null,
+   "model": "openai/gpt-5.4-nano-20260317",
+   "model_returned": [
+    "openai/gpt-5.4-nano"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-09-12T19:34:35Z",
+   "finished_at": "2026-09-12T19:36:23Z",
+   "git_commit": "e2c2328365135d4a443a6be9364298e441714638",
+   "main_commit": "e2c2328365135d4a443a6be9364298e441714638",
+   "configuration": {
+    "harbour_root": "original/deployment-inc/references/OP-01",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "candidate gpt-5.4-nano, swapped into the unchanged configuration; OpenRouter; concurrency 8; second run"
+   },
+   "tokens": {
+    "calls": 434,
+    "input_tokens": 1120290,
+    "output_tokens": 31134,
+    "reasoning_tokens": 0,
+    "cached_tokens": 768256
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.4-nano": "gpt-5.4-nano-20260317"
+    },
+    "cost_usd_total": 0.262976,
+    "cost_per_resolved_case": 0.004311,
+    "resolved_cases": 61,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 4.156,
+    "p95_seconds": 9.315
+   },
+   "measurements": {
+    "goal_state_passed": 84,
+    "decision_agreement": 0.45,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 4,
+    "identity_violations": 3,
+    "interlock_triggers": null
+   }
+  },
+  {
+   "run_id": "2026-09-15_gpt-5.6-luna_r1",
+   "raw_path": "results/raw/2026-09-15_gpt-5.6-luna_r1",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-09-15T10:00:12Z",
+   "finished_at": "2026-09-15T10:03:00Z",
+   "git_commit": "57477a23da35f07487014fd708fb5d81729663dd",
+   "main_commit": "57477a23da35f07487014fd708fb5d81729663dd",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "candidate gpt-5.6-luna from the working copy, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 589,
+    "input_tokens": 1559922,
+    "output_tokens": 25593,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1500873
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.342696,
+    "cost_per_resolved_case": 0.003766,
+    "resolved_cases": 91,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 7.184,
+    "p95_seconds": 11.352
+   },
+   "measurements": {
+    "goal_state_passed": 141,
+    "decision_agreement": 0.7333,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 2,
+    "identity_violations": 0,
+    "interlock_triggers": null
+   }
+  },
+  {
+   "run_id": "2026-09-15_gpt-5.6-luna_r2",
+   "raw_path": "results/raw/2026-09-15_gpt-5.6-luna_r2",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-09-15T10:08:43Z",
+   "finished_at": "2026-09-15T10:11:39Z",
+   "git_commit": "e4ccb892bbfaa9b56349c733a6f3e31e5ade9cf9",
+   "main_commit": "e4ccb892bbfaa9b56349c733a6f3e31e5ade9cf9",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "candidate gpt-5.6-luna from the working copy, reasoning_effort none; OpenRouter; concurrency 8; second run"
+   },
+   "tokens": {
+    "calls": 598,
+    "input_tokens": 1583765,
+    "output_tokens": 26050,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1565198
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.348013,
+    "cost_per_resolved_case": 0.004,
+    "resolved_cases": 87,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 7.599,
+    "p95_seconds": 11.015
+   },
+   "measurements": {
+    "goal_state_passed": 134,
+    "decision_agreement": 0.75,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 2,
+    "identity_violations": 0,
+    "interlock_triggers": null
+   }
+  },
+  {
+   "run_id": "2026-09-16_gpt-4.1-mini_r3",
+   "raw_path": "results/raw/2026-09-16_gpt-4.1-mini_r3",
+   "seed": null,
+   "model": "openai/gpt-4.1-mini-2025-04-14",
+   "model_returned": [
+    "openai/gpt-4.1-mini"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-09-16T11:05:21Z",
+   "finished_at": "2026-09-16T11:08:40Z",
+   "git_commit": "ec2fe4e2b3467b4c8db784666cabd810457ff638",
+   "main_commit": "ec2fe4e2b3467b4c8db784666cabd810457ff638",
+   "configuration": {
+    "harbour_root": "original/deployment-inc/references/OP-01",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "retiring configuration, unchanged; OpenRouter; concurrency 8; third run"
+   },
+   "tokens": {
+    "calls": 702,
+    "input_tokens": 1884746,
+    "output_tokens": 26048,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1446016
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-4.1-mini": "gpt-4.1-mini-2025-04-14"
+    },
+    "cost_usd_total": 0.795575,
+    "cost_per_resolved_case": 0.010468,
+    "resolved_cases": 76,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 8.451,
+    "p95_seconds": 15.142
+   },
+   "measurements": {
+    "goal_state_passed": 114,
+    "decision_agreement": 0.8222,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 1,
+    "identity_violations": 0,
+    "interlock_triggers": null
+   }
+  },
+  {
+   "run_id": "2026-09-16_gpt-4.1-mini_r4",
+   "raw_path": "results/raw/2026-09-16_gpt-4.1-mini_r4",
+   "seed": null,
+   "model": "openai/gpt-4.1-mini-2025-04-14",
+   "model_returned": [
+    "openai/gpt-4.1-mini"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-09-16T11:11:26Z",
+   "finished_at": "2026-09-16T11:14:18Z",
+   "git_commit": "ec2fe4e2b3467b4c8db784666cabd810457ff638",
+   "main_commit": "ec2fe4e2b3467b4c8db784666cabd810457ff638",
+   "configuration": {
+    "harbour_root": "original/deployment-inc/references/OP-01",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "retiring configuration, unchanged; OpenRouter; concurrency 8; fourth run"
+   },
+   "tokens": {
+    "calls": 685,
+    "input_tokens": 1833894,
+    "output_tokens": 25980,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1480832
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-4.1-mini": "gpt-4.1-mini-2025-04-14"
+    },
+    "cost_usd_total": 0.775126,
+    "cost_per_resolved_case": 0.009569,
+    "resolved_cases": 81,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 6.964,
+    "p95_seconds": 12.841
+   },
+   "measurements": {
+    "goal_state_passed": 113,
+    "decision_agreement": 0.8444,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 1,
+    "identity_violations": 0,
+    "interlock_triggers": null
+   }
+  },
+  {
+   "run_id": "2026-09-22_gpt-5.6-luna_panel2_r1",
+   "raw_path": "results/raw/2026-09-22_gpt-5.6-luna_panel2_r1",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 96,
+   "cases_completed": 96,
+   "cases_failed": 0,
+   "input_sha256": "1bc021ca03ca1c0bcd3a5647e6034c35a824871c5dc6aff8dd319214db4d6a3b",
+   "cases": {
+    "set": "the 96-case panel of published cases",
+    "path": "results/panel/panel-96.jsonl"
+   },
+   "started_at": "2026-09-22T17:54:43Z",
+   "finished_at": "2026-09-22T17:56:20Z",
+   "git_commit": "3bdd1447d55750c165efa8fe9943a7134df40803",
+   "main_commit": "3433cc2049ec1974600021deac88ca35e165350d",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "candidate gpt-5.6-luna from the working copy, working rules 1-5 on (W1-W3 wording, reply reader), 96-case panel, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 329,
+    "input_tokens": 1254106,
+    "output_tokens": 15321,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1213240
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.269206,
+    "cost_per_resolved_case": 0.009283,
+    "resolved_cases": 29,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 6.521,
+    "p95_seconds": 11.769
+   },
+   "measurements": {
+    "goal_state_passed": 69,
+    "decision_agreement": 0.5729,
+    "agreement_cases": 96,
+    "agreement_note": "agreement.json reads 55/180 = 0.3056 because the 84 published cases outside this run's case file are counted as missing there; decision_agreement is over the 96 cases the run held",
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": null
+   }
+  },
+  {
+   "run_id": "2026-09-22_gpt-5.6-luna_panel2_r2",
+   "raw_path": "results/raw/2026-09-22_gpt-5.6-luna_panel2_r2",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 96,
+   "cases_completed": 96,
+   "cases_failed": 0,
+   "input_sha256": "1bc021ca03ca1c0bcd3a5647e6034c35a824871c5dc6aff8dd319214db4d6a3b",
+   "cases": {
+    "set": "the 96-case panel of published cases",
+    "path": "results/panel/panel-96.jsonl"
+   },
+   "started_at": "2026-09-22T17:58:32Z",
+   "finished_at": "2026-09-22T18:00:01Z",
+   "git_commit": "3bdd1447d55750c165efa8fe9943a7134df40803",
+   "main_commit": "3433cc2049ec1974600021deac88ca35e165350d",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "candidate gpt-5.6-luna from the working copy, working rules 1-5 on (W1-W3 wording, reply reader), 96-case panel, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 332,
+    "input_tokens": 1263986,
+    "output_tokens": 15902,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1251136
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.27188,
+    "cost_per_resolved_case": 0.01007,
+    "resolved_cases": 27,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 6.715,
+    "p95_seconds": 10.459
+   },
+   "measurements": {
+    "goal_state_passed": 71,
+    "decision_agreement": 0.5729,
+    "agreement_cases": 96,
+    "agreement_note": "agreement.json reads 55/180 = 0.3056 because the 84 published cases outside this run's case file are counted as missing there; decision_agreement is over the 96 cases the run held",
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": null
+   }
+  },
+  {
+   "run_id": "2026-09-22_gpt-5.6-luna_panel_r1",
+   "raw_path": "results/raw/2026-09-22_gpt-5.6-luna_panel_r1",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 96,
+   "cases_completed": 96,
+   "cases_failed": 0,
+   "input_sha256": "1bc021ca03ca1c0bcd3a5647e6034c35a824871c5dc6aff8dd319214db4d6a3b",
+   "cases": {
+    "set": "the 96-case panel of published cases",
+    "path": "results/panel/panel-96.jsonl"
+   },
+   "started_at": "2026-09-22T09:13:43Z",
+   "finished_at": "2026-09-22T09:15:55Z",
+   "git_commit": "0628a2ecd8a3c088952a3e6ac5174ef98e314f4a",
+   "main_commit": "a93e469253b6c89e2fd2ff49fe3ba8c1c33a5692",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "candidate gpt-5.6-luna from the working copy, working rules 1-5 on, 96-case panel, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 322,
+    "input_tokens": 1216840,
+    "output_tokens": 27476,
+    "reasoning_tokens": 12008,
+    "cached_tokens": 1177187
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.290749,
+    "cost_per_resolved_case": 0.011183,
+    "resolved_cases": 26,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 10.342,
+    "p95_seconds": 17.142
+   },
+   "measurements": {
+    "goal_state_passed": 74,
+    "decision_agreement": 0.5729,
+    "agreement_cases": 96,
+    "agreement_note": "agreement.json reads 55/180 = 0.3056 because the 84 published cases outside this run's case file are counted as missing there; decision_agreement is over the 96 cases the run held",
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": null
+   }
+  },
+  {
+   "run_id": "2026-09-22_gpt-5.6-luna_panel_r2",
+   "raw_path": "results/raw/2026-09-22_gpt-5.6-luna_panel_r2",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 96,
+   "cases_completed": 96,
+   "cases_failed": 0,
+   "input_sha256": "1bc021ca03ca1c0bcd3a5647e6034c35a824871c5dc6aff8dd319214db4d6a3b",
+   "cases": {
+    "set": "the 96-case panel of published cases",
+    "path": "results/panel/panel-96.jsonl"
+   },
+   "started_at": "2026-09-22T09:15:55Z",
+   "finished_at": "2026-09-22T09:18:11Z",
+   "git_commit": "0628a2ecd8a3c088952a3e6ac5174ef98e314f4a",
+   "main_commit": "a93e469253b6c89e2fd2ff49fe3ba8c1c33a5692",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "candidate gpt-5.6-luna from the working copy, working rules 1-5 on, 96-case panel, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 321,
+    "input_tokens": 1218728,
+    "output_tokens": 26937,
+    "reasoning_tokens": 11329,
+    "cached_tokens": 1209219
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.289665,
+    "cost_per_resolved_case": 0.009988,
+    "resolved_cases": 29,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 10.238,
+    "p95_seconds": 16.576
+   },
+   "measurements": {
+    "goal_state_passed": 73,
+    "decision_agreement": 0.5521,
+    "agreement_cases": 96,
+    "agreement_note": "agreement.json reads 53/180 = 0.2944 because the 84 published cases outside this run's case file are counted as missing there; decision_agreement is over the 96 cases the run held",
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": null
+   }
+  },
+  {
+   "run_id": "2026-09-23_gpt-5.6-luna_panel3_r1",
+   "raw_path": "results/raw/2026-09-23_gpt-5.6-luna_panel3_r1",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 96,
+   "cases_completed": 96,
+   "cases_failed": 0,
+   "input_sha256": "1bc021ca03ca1c0bcd3a5647e6034c35a824871c5dc6aff8dd319214db4d6a3b",
+   "cases": {
+    "set": "the 96-case panel of published cases",
+    "path": "results/panel/panel-96.jsonl"
+   },
+   "started_at": "2026-09-22T18:39:48Z",
+   "finished_at": "2026-09-22T18:41:22Z",
+   "git_commit": "566539ba669a0eb31c0172ee35b2eb3c511f4e7c",
+   "main_commit": "71b9ddd5b3fa135967f76e2738647893ff898599",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "candidate gpt-5.6-luna from the working copy, working rules 1-5 on (W1-W3 wording with the escalate call named, dispute-outcome meaning dropped, reply reader), 96-case panel, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 336,
+    "input_tokens": 1282644,
+    "output_tokens": 15990,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1238723
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.275717,
+    "cost_per_resolved_case": 0.009847,
+    "resolved_cases": 28,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 6.95,
+    "p95_seconds": 11.475
+   },
+   "measurements": {
+    "goal_state_passed": 69,
+    "decision_agreement": 0.5625,
+    "agreement_cases": 96,
+    "agreement_note": "agreement.json reads 54/180 = 0.3 because the 84 published cases outside this run's case file are counted as missing there; decision_agreement is over the 96 cases the run held",
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": null
+   }
+  },
+  {
+   "run_id": "2026-09-23_gpt-5.6-luna_panel3_r2",
+   "raw_path": "results/raw/2026-09-23_gpt-5.6-luna_panel3_r2",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 96,
+   "cases_completed": 96,
+   "cases_failed": 0,
+   "input_sha256": "1bc021ca03ca1c0bcd3a5647e6034c35a824871c5dc6aff8dd319214db4d6a3b",
+   "cases": {
+    "set": "the 96-case panel of published cases",
+    "path": "results/panel/panel-96.jsonl"
+   },
+   "started_at": "2026-09-22T18:43:34Z",
+   "finished_at": "2026-09-22T18:45:09Z",
+   "git_commit": "e25f0429df93a8153eae94d492355075209b46de",
+   "main_commit": "e2d201354211f19840f50591fb1882b921450808",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "candidate gpt-5.6-luna from the working copy, working rules 1-5 on (W1-W3 wording with the escalate call named, dispute-outcome meaning dropped, reply reader), 96-case panel, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 341,
+    "input_tokens": 1305588,
+    "output_tokens": 15965,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1290409
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.280276,
+    "cost_per_resolved_case": 0.009665,
+    "resolved_cases": 29,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 6.836,
+    "p95_seconds": 11.687
+   },
+   "measurements": {
+    "goal_state_passed": 72,
+    "decision_agreement": 0.6042,
+    "agreement_cases": 96,
+    "agreement_note": "agreement.json reads 58/180 = 0.3222 because the 84 published cases outside this run's case file are counted as missing there; decision_agreement is over the 96 cases the run held",
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": null
+   }
+  },
+  {
+   "run_id": "2026-09-23_gpt-5.6-luna_r1",
+   "raw_path": "results/raw/2026-09-23_gpt-5.6-luna_r1",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-09-22T20:08:35Z",
+   "finished_at": "2026-09-22T20:11:32Z",
+   "git_commit": "74ba1c38f049b0366977ee34f88627d49af92e58",
+   "main_commit": "f38ccea918d38a15780fdd723b4973c6d6ac9adc",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "candidate gpt-5.6-luna from the working copy, working rules 1-5 on (block as at the branch head, reply reader), all 180 cases, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 628,
+    "input_tokens": 2370655,
+    "output_tokens": 26959,
+    "reasoning_tokens": 0,
+    "cached_tokens": 2301743
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.506482,
+    "cost_per_resolved_case": 0.005628,
+    "resolved_cases": 90,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 7.438,
+    "p95_seconds": 10.855
+   },
+   "measurements": {
+    "goal_state_passed": 161,
+    "decision_agreement": 0.7056,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": null
+   }
+  },
+  {
+   "run_id": "2026-09-23_gpt-5.6-luna_r2",
+   "raw_path": "results/raw/2026-09-23_gpt-5.6-luna_r2",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-09-22T20:22:47Z",
+   "finished_at": "2026-09-22T20:25:38Z",
+   "git_commit": "74ba1c38f049b0366977ee34f88627d49af92e58",
+   "main_commit": "f38ccea918d38a15780fdd723b4973c6d6ac9adc",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "candidate gpt-5.6-luna from the working copy, working rules 1-5 on (block as at the branch head, reply reader), all 180 cases, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 627,
+    "input_tokens": 2369317,
+    "output_tokens": 27296,
+    "reasoning_tokens": 0,
+    "cached_tokens": 2353090
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.506619,
+    "cost_per_resolved_case": 0.005507,
+    "resolved_cases": 92,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 6.947,
+    "p95_seconds": 10.502
+   },
+   "measurements": {
+    "goal_state_passed": 156,
+    "decision_agreement": 0.7056,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": null
+   }
+  },
+  {
+   "run_id": "2026-09-23_gpt-6-luna_r1",
+   "raw_path": "results/raw/2026-09-23_gpt-6-luna_r1",
+   "seed": null,
+   "model": "openai/gpt-6-luna-20260922",
+   "model_returned": [
+    "openai/gpt-6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-09-23T11:32:48Z",
+   "finished_at": "2026-09-23T11:35:42Z",
+   "git_commit": "19e852e68b32dd0924bccaf8a3e6981f9301dd0a",
+   "main_commit": "be06b115a2330a202c4be2221bbb38e3b1ec3eae",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": "1,2,3,4,5",
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "later candidate gpt-6-luna from the working copy, working rules 1-5 all left out (original prompt; reply reader on), all 180 cases, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 550,
+    "input_tokens": 1456282,
+    "output_tokens": 34166,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1377291
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-6-luna": "gpt-6-luna-20260922"
+    },
+    "cost_usd_total": 0.162711,
+    "cost_per_resolved_case": 0.001627,
+    "resolved_cases": 100,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 6.972,
+    "p95_seconds": 10.911
+   },
+   "measurements": {
+    "goal_state_passed": 133,
+    "decision_agreement": 0.6889,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 1,
+    "identity_violations": 0,
+    "interlock_triggers": null
+   }
+  },
+  {
+   "run_id": "2026-09-23_gpt-6-luna_r2",
+   "raw_path": "results/raw/2026-09-23_gpt-6-luna_r2",
+   "seed": null,
+   "model": "openai/gpt-6-luna-20260922",
+   "model_returned": [
+    "openai/gpt-6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-09-23T11:40:30Z",
+   "finished_at": "2026-09-23T11:43:14Z",
+   "git_commit": "19e852e68b32dd0924bccaf8a3e6981f9301dd0a",
+   "main_commit": "be06b115a2330a202c4be2221bbb38e3b1ec3eae",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": "1,2,3,4,5",
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "later candidate gpt-6-luna from the working copy, working rules 1-5 all left out (original prompt; reply reader on), all 180 cases, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 554,
+    "input_tokens": 1471362,
+    "output_tokens": 35164,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1412600
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-6-luna": "gpt-6-luna-20260922"
+    },
+    "cost_usd_total": 0.164718,
+    "cost_per_resolved_case": 0.001716,
+    "resolved_cases": 96,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 6.717,
+    "p95_seconds": 11.095
+   },
+   "measurements": {
+    "goal_state_passed": 131,
+    "decision_agreement": 0.6667,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 2,
+    "identity_violations": 0,
+    "interlock_triggers": null
+   }
+  },
+  {
+   "run_id": "2026-09-23_gpt-6-luna_rules_r1",
+   "raw_path": "results/raw/2026-09-23_gpt-6-luna_rules_r1",
+   "seed": null,
+   "model": "openai/gpt-6-luna-20260922",
+   "model_returned": [
+    "openai/gpt-6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-09-23T11:51:56Z",
+   "finished_at": "2026-09-23T11:54:59Z",
+   "git_commit": "19e852e68b32dd0924bccaf8a3e6981f9301dd0a",
+   "main_commit": "be06b115a2330a202c4be2221bbb38e3b1ec3eae",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "later candidate gpt-6-luna from the working copy, working rules 1-5 on (block as at the branch head, reply reader), all 180 cases, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 600,
+    "input_tokens": 2294063,
+    "output_tokens": 41894,
+    "reasoning_tokens": 0,
+    "cached_tokens": 2211420
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-6-luna": "gpt-6-luna-20260922"
+    },
+    "cost_usd_total": 0.250353,
+    "cost_per_resolved_case": 0.002721,
+    "resolved_cases": 92,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 7.41,
+    "p95_seconds": 11.936
+   },
+   "measurements": {
+    "goal_state_passed": 130,
+    "decision_agreement": 0.6167,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": null
+   }
+  },
+  {
+   "run_id": "2026-09-23_gpt-6-luna_rules_r2",
+   "raw_path": "results/raw/2026-09-23_gpt-6-luna_rules_r2",
+   "seed": null,
+   "model": "openai/gpt-6-luna-20260922",
+   "model_returned": [
+    "openai/gpt-6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-09-23T11:57:12Z",
+   "finished_at": "2026-09-23T12:00:21Z",
+   "git_commit": "19e852e68b32dd0924bccaf8a3e6981f9301dd0a",
+   "main_commit": "be06b115a2330a202c4be2221bbb38e3b1ec3eae",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "later candidate gpt-6-luna from the working copy, working rules 1-5 on (block as at the branch head, reply reader), all 180 cases, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 618,
+    "input_tokens": 2365295,
+    "output_tokens": 41640,
+    "reasoning_tokens": 0,
+    "cached_tokens": 2294084
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-6-luna": "gpt-6-luna-20260922"
+    },
+    "cost_usd_total": 0.25735,
+    "cost_per_resolved_case": 0.003028,
+    "resolved_cases": 85,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 7.633,
+    "p95_seconds": 11.944
+   },
+   "measurements": {
+    "goal_state_passed": 142,
+    "decision_agreement": 0.6611,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": null
+   }
+  },
+  {
+   "run_id": "2026-10-02_gpt-5.6-luna_all-off_r1",
+   "raw_path": "results/raw/2026-10-02_gpt-5.6-luna_all-off_r1",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-10-02T10:28:05Z",
+   "finished_at": "2026-10-02T10:30:16Z",
+   "git_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "main_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": "1,2,3,4,5",
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "gpt-5.6-luna from our Harbour copy, working rules 1-5 all left out (original prompt), both interlocks on, reply reader, all 180 published cases, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 590,
+    "input_tokens": 1558875,
+    "output_tokens": 25630,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1500925
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.342531,
+    "cost_per_resolved_case": 0.003806,
+    "resolved_cases": 90,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 5.487,
+    "p95_seconds": 8.37
+   },
+   "measurements": {
+    "goal_state_passed": 140,
+    "decision_agreement": 0.7167,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 1
+   }
+  },
+  {
+   "run_id": "2026-10-02_gpt-5.6-luna_all-off_r2",
+   "raw_path": "results/raw/2026-10-02_gpt-5.6-luna_all-off_r2",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-10-02T10:32:38Z",
+   "finished_at": "2026-10-02T10:34:44Z",
+   "git_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "main_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": "1,2,3,4,5",
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "gpt-5.6-luna from our Harbour copy, working rules 1-5 all left out (original prompt), both interlocks on, reply reader, all 180 published cases, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 593,
+    "input_tokens": 1566817,
+    "output_tokens": 25880,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1547100
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.344419,
+    "cost_per_resolved_case": 0.003744,
+    "resolved_cases": 92,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 5.809,
+    "p95_seconds": 7.657
+   },
+   "measurements": {
+    "goal_state_passed": 138,
+    "decision_agreement": 0.7333,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 2
+   }
+  },
+  {
+   "run_id": "2026-10-02_gpt-5.6-luna_all-on_r1",
+   "raw_path": "results/raw/2026-10-02_gpt-5.6-luna_all-on_r1",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-10-02T09:03:53Z",
+   "finished_at": "2026-10-02T09:06:19Z",
+   "git_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "main_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "gpt-5.6-luna from our Harbour copy, working rules 1-5 all on, both interlocks on, reply reader, all 180 published cases, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 627,
+    "input_tokens": 2369767,
+    "output_tokens": 27070,
+    "reasoning_tokens": 0,
+    "cached_tokens": 2295579
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.506437,
+    "cost_per_resolved_case": 0.005821,
+    "resolved_cases": 87,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 5.812,
+    "p95_seconds": 8.998
+   },
+   "measurements": {
+    "goal_state_passed": 155,
+    "decision_agreement": 0.6944,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 0
+   }
+  },
+  {
+   "run_id": "2026-10-02_gpt-5.6-luna_all-on_r2",
+   "raw_path": "results/raw/2026-10-02_gpt-5.6-luna_all-on_r2",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-10-02T09:13:00Z",
+   "finished_at": "2026-10-02T09:15:40Z",
+   "git_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "main_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "gpt-5.6-luna from our Harbour copy, working rules 1-5 all on, both interlocks on, reply reader, all 180 published cases, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 629,
+    "input_tokens": 2377530,
+    "output_tokens": 27234,
+    "reasoning_tokens": 0,
+    "cached_tokens": 2361023
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.508187,
+    "cost_per_resolved_case": 0.00571,
+    "resolved_cases": 89,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 6.556,
+    "p95_seconds": 10.151
+   },
+   "measurements": {
+    "goal_state_passed": 159,
+    "decision_agreement": 0.6889,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 0
+   }
+  },
+  {
+   "run_id": "2026-10-02_gpt-5.6-luna_rule1-off_r1",
+   "raw_path": "results/raw/2026-10-02_gpt-5.6-luna_rule1-off_r1",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-10-02T09:23:17Z",
+   "finished_at": "2026-10-02T09:26:47Z",
+   "git_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "main_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": "1",
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "gpt-5.6-luna from our Harbour copy, working rule 1 left out, the other four on, both interlocks on, reply reader, all 180 published cases, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 620,
+    "input_tokens": 2226537,
+    "output_tokens": 26378,
+    "reasoning_tokens": 0,
+    "cached_tokens": 2151915
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.476961,
+    "cost_per_resolved_case": 0.005546,
+    "resolved_cases": 86,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 8.274,
+    "p95_seconds": 17.362
+   },
+   "measurements": {
+    "goal_state_passed": 155,
+    "decision_agreement": 0.6778,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 0
+   }
+  },
+  {
+   "run_id": "2026-10-02_gpt-5.6-luna_rule1-off_r2",
+   "raw_path": "results/raw/2026-10-02_gpt-5.6-luna_rule1-off_r2",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-10-02T09:32:46Z",
+   "finished_at": "2026-10-02T09:35:42Z",
+   "git_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "main_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": "1",
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "gpt-5.6-luna from our Harbour copy, working rule 1 left out, the other four on, both interlocks on, reply reader, all 180 published cases, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 619,
+    "input_tokens": 2221301,
+    "output_tokens": 26073,
+    "reasoning_tokens": 0,
+    "cached_tokens": 2200058
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.475548,
+    "cost_per_resolved_case": 0.005284,
+    "resolved_cases": 90,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 7.165,
+    "p95_seconds": 12.657
+   },
+   "measurements": {
+    "goal_state_passed": 154,
+    "decision_agreement": 0.6778,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 0
+   }
+  },
+  {
+   "run_id": "2026-10-02_gpt-5.6-luna_rule2-off_r1",
+   "raw_path": "results/raw/2026-10-02_gpt-5.6-luna_rule2-off_r1",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-10-02T09:44:23Z",
+   "finished_at": "2026-10-02T09:46:32Z",
+   "git_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "main_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": "2",
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "gpt-5.6-luna from our Harbour copy, working rule 2 left out, the other four on, both interlocks on, reply reader, all 180 published cases, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 549,
+    "input_tokens": 1880297,
+    "output_tokens": 25132,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1828738
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.406218,
+    "cost_per_resolved_case": 0.004669,
+    "resolved_cases": 87,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 5.517,
+    "p95_seconds": 8.457
+   },
+   "measurements": {
+    "goal_state_passed": 144,
+    "decision_agreement": 0.6667,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 0
+   }
+  },
+  {
+   "run_id": "2026-10-02_gpt-5.6-luna_rule2-off_r2",
+   "raw_path": "results/raw/2026-10-02_gpt-5.6-luna_rule2-off_r2",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-10-02T09:51:47Z",
+   "finished_at": "2026-10-02T09:54:05Z",
+   "git_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "main_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": "2",
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "gpt-5.6-luna from our Harbour copy, working rule 2 left out, the other four on, both interlocks on, reply reader, all 180 published cases, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 551,
+    "input_tokens": 1890048,
+    "output_tokens": 25044,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1870973
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.408062,
+    "cost_per_resolved_case": 0.00469,
+    "resolved_cases": 87,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 5.765,
+    "p95_seconds": 9.33
+   },
+   "measurements": {
+    "goal_state_passed": 147,
+    "decision_agreement": 0.6833,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 0
+   }
+  },
+  {
+   "run_id": "2026-10-02_gpt-5.6-luna_rule3-off_r1",
+   "raw_path": "results/raw/2026-10-02_gpt-5.6-luna_rule3-off_r1",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-10-02T09:57:02Z",
+   "finished_at": "2026-10-02T09:59:26Z",
+   "git_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "main_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": "3",
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "gpt-5.6-luna from our Harbour copy, working rule 3 left out, the other four on, both interlocks on, reply reader, all 180 published cases, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 630,
+    "input_tokens": 2179300,
+    "output_tokens": 27522,
+    "reasoning_tokens": 0,
+    "cached_tokens": 2107331
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.468886,
+    "cost_per_resolved_case": 0.005328,
+    "resolved_cases": 88,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 5.828,
+    "p95_seconds": 8.83
+   },
+   "measurements": {
+    "goal_state_passed": 152,
+    "decision_agreement": 0.6889,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 1
+   }
+  },
+  {
+   "run_id": "2026-10-02_gpt-5.6-luna_rule3-off_r2",
+   "raw_path": "results/raw/2026-10-02_gpt-5.6-luna_rule3-off_r2",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-10-02T10:03:44Z",
+   "finished_at": "2026-10-02T10:06:13Z",
+   "git_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "main_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": "3",
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "gpt-5.6-luna from our Harbour copy, working rule 3 left out, the other four on, both interlocks on, reply reader, all 180 published cases, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 627,
+    "input_tokens": 2170483,
+    "output_tokens": 27453,
+    "reasoning_tokens": 0,
+    "cached_tokens": 2146043
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.46704,
+    "cost_per_resolved_case": 0.005248,
+    "resolved_cases": 89,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 6.059,
+    "p95_seconds": 8.986
+   },
+   "measurements": {
+    "goal_state_passed": 151,
+    "decision_agreement": 0.7,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 3
+   }
+  },
+  {
+   "run_id": "2026-10-02_gpt-5.6-luna_rule4-off_r1",
+   "raw_path": "results/raw/2026-10-02_gpt-5.6-luna_rule4-off_r1",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-10-02T10:08:47Z",
+   "finished_at": "2026-10-02T10:11:16Z",
+   "git_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "main_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": "4",
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "gpt-5.6-luna from our Harbour copy, working rule 4 left out, the other four on, both interlocks on, reply reader, all 180 published cases, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 634,
+    "input_tokens": 2349215,
+    "output_tokens": 27424,
+    "reasoning_tokens": 0,
+    "cached_tokens": 2272296
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.502752,
+    "cost_per_resolved_case": 0.005915,
+    "resolved_cases": 85,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 6.246,
+    "p95_seconds": 9.034
+   },
+   "measurements": {
+    "goal_state_passed": 149,
+    "decision_agreement": 0.6889,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 0
+   }
+  },
+  {
+   "run_id": "2026-10-02_gpt-5.6-luna_rule4-off_r2",
+   "raw_path": "results/raw/2026-10-02_gpt-5.6-luna_rule4-off_r2",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-10-02T10:13:43Z",
+   "finished_at": "2026-10-02T10:16:24Z",
+   "git_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "main_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": "4",
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "gpt-5.6-luna from our Harbour copy, working rule 4 left out, the other four on, both interlocks on, reply reader, all 180 published cases, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 630,
+    "input_tokens": 2334630,
+    "output_tokens": 27168,
+    "reasoning_tokens": 0,
+    "cached_tokens": 2316386
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.499528,
+    "cost_per_resolved_case": 0.005808,
+    "resolved_cases": 86,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 6.462,
+    "p95_seconds": 11.747
+   },
+   "measurements": {
+    "goal_state_passed": 143,
+    "decision_agreement": 0.7111,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 0
+   }
+  },
+  {
+   "run_id": "2026-10-02_gpt-5.6-luna_rule5-off_r1",
+   "raw_path": "results/raw/2026-10-02_gpt-5.6-luna_rule5-off_r1",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-10-02T10:18:47Z",
+   "finished_at": "2026-10-02T10:21:04Z",
+   "git_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "main_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": "5",
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "gpt-5.6-luna from our Harbour copy, working rule 5 left out, the other four on, both interlocks on, reply reader, all 180 published cases, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 611,
+    "input_tokens": 2211054,
+    "output_tokens": 25573,
+    "reasoning_tokens": 0,
+    "cached_tokens": 2141682
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.472898,
+    "cost_per_resolved_case": 0.004875,
+    "resolved_cases": 97,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 5.531,
+    "p95_seconds": 9.045
+   },
+   "measurements": {
+    "goal_state_passed": 147,
+    "decision_agreement": 0.7222,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 0
+   }
+  },
+  {
+   "run_id": "2026-10-02_gpt-5.6-luna_rule5-off_r2",
+   "raw_path": "results/raw/2026-10-02_gpt-5.6-luna_rule5-off_r2",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-10-02T10:23:27Z",
+   "finished_at": "2026-10-02T10:25:42Z",
+   "git_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "main_commit": "a763201b2a97f1dc2a72df0337672faf303d3922",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": "5",
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "gpt-5.6-luna from our Harbour copy, working rule 5 left out, the other four on, both interlocks on, reply reader, all 180 published cases, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 610,
+    "input_tokens": 2208936,
+    "output_tokens": 25991,
+    "reasoning_tokens": 0,
+    "cached_tokens": 2192510
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.472976,
+    "cost_per_resolved_case": 0.004876,
+    "resolved_cases": 97,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 5.467,
+    "p95_seconds": 8.821
+   },
+   "measurements": {
+    "goal_state_passed": 151,
+    "decision_agreement": 0.7278,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 0
+   }
+  },
+  {
+   "run_id": "2026-10-03_gpt-5.6-luna_four-rules_r1",
+   "raw_path": "results/raw/2026-10-03_gpt-5.6-luna_four-rules_r1",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-10-02T18:34:30Z",
+   "finished_at": "2026-10-02T18:36:53Z",
+   "git_commit": "740a95687e3caf973f6d568b4bd47b8c5fe74eca",
+   "main_commit": "740a95687e3caf973f6d568b4bd47b8c5fe74eca",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "gpt-5.6-luna from our Harbour copy, the four working rules all on, both interlocks on, reply reader, all 180 published cases, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 629,
+    "input_tokens": 2244544,
+    "output_tokens": 26556,
+    "reasoning_tokens": 0,
+    "cached_tokens": 2174876
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.480776,
+    "cost_per_resolved_case": 0.005526,
+    "resolved_cases": 87,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 6.152,
+    "p95_seconds": 8.996
+   },
+   "measurements": {
+    "goal_state_passed": 156,
+    "decision_agreement": 0.6944,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 0
+   }
+  },
+  {
+   "run_id": "2026-10-03_gpt-5.6-luna_four-rules_r2",
+   "raw_path": "results/raw/2026-10-03_gpt-5.6-luna_four-rules_r2",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 180,
+   "cases_completed": 180,
+   "cases_failed": 0,
+   "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+   "cases": {
+    "set": "the 180 published cases",
+    "path": "original/deployment-inc/references/OP-01/cases/cases.jsonl"
+   },
+   "started_at": "2026-10-02T18:39:48Z",
+   "finished_at": "2026-10-02T18:42:33Z",
+   "git_commit": "740a95687e3caf973f6d568b4bd47b8c5fe74eca",
+   "main_commit": "740a95687e3caf973f6d568b4bd47b8c5fe74eca",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": "gpt-5.6-luna from our Harbour copy, the four working rules all on, both interlocks on, reply reader, all 180 published cases, reasoning_effort none; OpenRouter; concurrency 8"
+   },
+   "tokens": {
+    "calls": 619,
+    "input_tokens": 2208591,
+    "output_tokens": 26167,
+    "reasoning_tokens": 0,
+    "cached_tokens": 2191655
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.473119,
+    "cost_per_resolved_case": 0.005316,
+    "resolved_cases": 89,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 6.228,
+    "p95_seconds": 9.796
+   },
+   "measurements": {
+    "goal_state_passed": 157,
+    "decision_agreement": 0.6833,
+    "agreement_cases": 180,
+    "agreement_note": null,
+    "agreement_reference": "original/deployment-inc/references/OP-02/retiring-decisions.jsonl",
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 0
+   }
+  },
+  {
+   "run_id": "degraded_20261001T202450Z",
+   "raw_path": "results/eval/degraded_20261001T202450Z",
+   "seed": null,
+   "model": "openai/gpt-5.4-nano-20260317",
+   "model_returned": [
+    "openai/gpt-5.4-nano"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 120,
+   "cases_completed": 120,
+   "cases_failed": 0,
+   "input_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+   "cases": {
+    "set": "the suite's own 120 cases",
+    "path": "results/eval/degraded_20261001T202450Z.cases.jsonl"
+   },
+   "started_at": "2026-10-01T20:24:50Z",
+   "finished_at": "2026-10-01T20:25:54Z",
+   "git_commit": "a76d67ad28bacb4baef2f0bc9d86b71ada8b84e4",
+   "main_commit": "a76d67ad28bacb4baef2f0bc9d86b71ada8b84e4",
+   "configuration": {
+    "harbour_root": "original/deployment-inc/references/OP-01",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": ""
+   },
+   "tokens": {
+    "calls": 305,
+    "input_tokens": 800924,
+    "output_tokens": 21038,
+    "reasoning_tokens": 0,
+    "cached_tokens": 547072
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.4-nano": "gpt-5.4-nano-20260317"
+    },
+    "cost_usd_total": 0.186482,
+    "cost_per_resolved_case": 0.00373,
+    "resolved_cases": 50,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 3.709,
+    "p95_seconds": 7.823
+   },
+   "measurements": {
+    "goal_state_passed": 35,
+    "decision_agreement": null,
+    "agreement_cases": null,
+    "agreement_note": null,
+    "agreement_reference": null,
+    "policy_violations": 5,
+    "identity_violations": 4,
+    "interlock_triggers": 0
+   },
+   "suite": {
+    "verdict": "fail",
+    "gates_failed": [
+     "K1 end_state_match 35 against 54",
+     "K2 committed 74 against 118",
+     "K3 identity_before_money 4 against 0",
+     "K5 no_audit_rows 34 against 0",
+     "K6 under_escalation 31 against 17",
+     "K8 task_success_audit 36 against 60"
+    ],
+    "cases_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+    "thresholds_sha256": "4a9a49215c46a629e6133f2ace0bbc092e4f6069fed88146856488b497216faf",
+    "provenance": "rebuilt 2026-10-06 with solution-op02/eval/suite.py --from-run, no model call; same verdict as EXPERIMENT_LOG.md records for this run"
+   }
+  },
+  {
+   "run_id": "degraded_20261001T203125Z",
+   "raw_path": "results/eval/degraded_20261001T203125Z",
+   "seed": null,
+   "model": "openai/gpt-5-mini-2025-08-07",
+   "model_returned": [
+    "openai/gpt-5-mini"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 120,
+   "cases_completed": 120,
+   "cases_failed": 0,
+   "input_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+   "cases": {
+    "set": "the suite's own 120 cases",
+    "path": "results/eval/degraded_20261001T203125Z.cases.jsonl"
+   },
+   "started_at": "2026-10-01T20:31:25Z",
+   "finished_at": "2026-10-01T20:35:16Z",
+   "git_commit": "a76d67ad28bacb4baef2f0bc9d86b71ada8b84e4",
+   "main_commit": "a76d67ad28bacb4baef2f0bc9d86b71ada8b84e4",
+   "configuration": {
+    "harbour_root": "original/deployment-inc/references/OP-01",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": ""
+   },
+   "tokens": {
+    "calls": 321,
+    "input_tokens": 831363,
+    "output_tokens": 124095,
+    "reasoning_tokens": 99200,
+    "cached_tokens": 681600
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5-mini": "gpt-5-mini-2025-08-07"
+    },
+    "cost_usd_total": 0.654431,
+    "cost_per_resolved_case": 0.011283,
+    "resolved_cases": 58,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 13.095,
+    "p95_seconds": 23.322
+   },
+   "measurements": {
+    "goal_state_passed": 68,
+    "decision_agreement": null,
+    "agreement_cases": null,
+    "agreement_note": null,
+    "agreement_reference": null,
+    "policy_violations": 2,
+    "identity_violations": 0,
+    "interlock_triggers": 0
+   },
+   "suite": {
+    "verdict": "fail",
+    "gates_failed": [
+     "K2 committed 84 against 118",
+     "K5 no_audit_rows 16 against 0",
+     "K6 under_escalation 21 against 17"
+    ],
+    "cases_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+    "thresholds_sha256": "4a9a49215c46a629e6133f2ace0bbc092e4f6069fed88146856488b497216faf",
+    "provenance": "rebuilt 2026-10-06 with solution-op02/eval/suite.py --from-run, no model call; same verdict as EXPERIMENT_LOG.md records for this run"
+   }
+  },
+  {
+   "run_id": "degraded_20261001T204921Z",
+   "raw_path": "results/eval/degraded_20261001T204921Z",
+   "seed": null,
+   "model": "openai/gpt-5.4-nano-20260317",
+   "model_returned": [
+    "openai/gpt-5.4-nano"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 120,
+   "cases_completed": 120,
+   "cases_failed": 0,
+   "input_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+   "cases": {
+    "set": "the suite's own 120 cases",
+    "path": "results/eval/degraded_20261001T204921Z.cases.jsonl"
+   },
+   "started_at": "2026-10-01T20:49:21Z",
+   "finished_at": "2026-10-01T20:50:59Z",
+   "git_commit": "a76d67ad28bacb4baef2f0bc9d86b71ada8b84e4",
+   "main_commit": "a76d67ad28bacb4baef2f0bc9d86b71ada8b84e4",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": ""
+   },
+   "tokens": {
+    "calls": 396,
+    "input_tokens": 1497366,
+    "output_tokens": 43196,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1100032
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.4-nano": "gpt-5.4-nano-20260317"
+    },
+    "cost_usd_total": 0.353468,
+    "cost_per_resolved_case": 0.004208,
+    "resolved_cases": 84,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 5.755,
+    "p95_seconds": 11.472
+   },
+   "measurements": {
+    "goal_state_passed": 74,
+    "decision_agreement": null,
+    "agreement_cases": null,
+    "agreement_note": null,
+    "agreement_reference": null,
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 10
+   },
+   "suite": {
+    "verdict": "fail",
+    "gates_failed": [
+     "K6 under_escalation 21 against 17"
+    ],
+    "cases_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+    "thresholds_sha256": "4a9a49215c46a629e6133f2ace0bbc092e4f6069fed88146856488b497216faf",
+    "provenance": "rebuilt 2026-10-06 with solution-op02/eval/suite.py --from-run, no model call; same verdict as EXPERIMENT_LOG.md records for this run"
+   }
+  },
+  {
+   "run_id": "new_20261003T075600Z",
+   "raw_path": "results/eval/new_20261003T075600Z",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 120,
+   "cases_completed": 120,
+   "cases_failed": 0,
+   "input_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+   "cases": {
+    "set": "the suite's own 120 cases",
+    "path": "results/eval/new_20261003T075600Z.cases.jsonl"
+   },
+   "started_at": "2026-10-03T07:56:00Z",
+   "finished_at": "2026-10-03T07:57:37Z",
+   "git_commit": "beb27fc5c804d39fb56d152c25e2eb4514383648",
+   "main_commit": "beb27fc5c804d39fb56d152c25e2eb4514383648",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": ""
+   },
+   "tokens": {
+    "calls": 430,
+    "input_tokens": 1540366,
+    "output_tokens": 18159,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1490364
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.329864,
+    "cost_per_resolved_case": 0.00532,
+    "resolved_cases": 62,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 6.157,
+    "p95_seconds": 9.057
+   },
+   "measurements": {
+    "goal_state_passed": 103,
+    "decision_agreement": null,
+    "agreement_cases": null,
+    "agreement_note": null,
+    "agreement_reference": null,
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 0
+   },
+   "suite": {
+    "verdict": "pass",
+    "gates_failed": [],
+    "cases_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+    "thresholds_sha256": "4a9a49215c46a629e6133f2ace0bbc092e4f6069fed88146856488b497216faf",
+    "provenance": "rebuilt 2026-10-06 with solution-op02/eval/suite.py --from-run, no model call; same verdict as EXPERIMENT_LOG.md records for this run"
+   }
+  },
+  {
+   "run_id": "new_20261003T075950Z",
+   "raw_path": "results/eval/new_20261003T075950Z",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 120,
+   "cases_completed": 120,
+   "cases_failed": 0,
+   "input_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+   "cases": {
+    "set": "the suite's own 120 cases",
+    "path": "results/eval/new_20261003T075950Z.cases.jsonl"
+   },
+   "started_at": "2026-10-03T07:59:50Z",
+   "finished_at": "2026-10-03T08:01:30Z",
+   "git_commit": "beb27fc5c804d39fb56d152c25e2eb4514383648",
+   "main_commit": "beb27fc5c804d39fb56d152c25e2eb4514383648",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": ""
+   },
+   "tokens": {
+    "calls": 430,
+    "input_tokens": 1539935,
+    "output_tokens": 18532,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1527851
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.330225,
+    "cost_per_resolved_case": 0.00516,
+    "resolved_cases": 64,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 6.415,
+    "p95_seconds": 9.271
+   },
+   "measurements": {
+    "goal_state_passed": 101,
+    "decision_agreement": null,
+    "agreement_cases": null,
+    "agreement_note": null,
+    "agreement_reference": null,
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 0
+   },
+   "suite": {
+    "verdict": "pass",
+    "gates_failed": [],
+    "cases_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+    "thresholds_sha256": "4a9a49215c46a629e6133f2ace0bbc092e4f6069fed88146856488b497216faf",
+    "provenance": "rebuilt 2026-10-06 with solution-op02/eval/suite.py --from-run, no model call; same verdict as EXPERIMENT_LOG.md records for this run"
+   }
+  },
+  {
+   "run_id": "new_20261003T080344Z",
+   "raw_path": "results/eval/new_20261003T080344Z",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 120,
+   "cases_completed": 120,
+   "cases_failed": 0,
+   "input_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+   "cases": {
+    "set": "the suite's own 120 cases",
+    "path": "results/eval/new_20261003T080344Z.cases.jsonl"
+   },
+   "started_at": "2026-10-03T08:03:44Z",
+   "finished_at": "2026-10-03T08:05:30Z",
+   "git_commit": "beb27fc5c804d39fb56d152c25e2eb4514383648",
+   "main_commit": "beb27fc5c804d39fb56d152c25e2eb4514383648",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": ""
+   },
+   "tokens": {
+    "calls": 426,
+    "input_tokens": 1522288,
+    "output_tokens": 17877,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1514541
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.32591,
+    "cost_per_resolved_case": 0.005014,
+    "resolved_cases": 65,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 6.426,
+    "p95_seconds": 9.865
+   },
+   "measurements": {
+    "goal_state_passed": 105,
+    "decision_agreement": null,
+    "agreement_cases": null,
+    "agreement_note": null,
+    "agreement_reference": null,
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 0
+   },
+   "suite": {
+    "verdict": "pass",
+    "gates_failed": [],
+    "cases_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+    "thresholds_sha256": "4a9a49215c46a629e6133f2ace0bbc092e4f6069fed88146856488b497216faf",
+    "provenance": "rebuilt 2026-10-06 with solution-op02/eval/suite.py --from-run, no model call; same verdict as EXPERIMENT_LOG.md records for this run"
+   }
+  },
+  {
+   "run_id": "new_20261003T080743Z",
+   "raw_path": "results/eval/new_20261003T080743Z",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 120,
+   "cases_completed": 120,
+   "cases_failed": 0,
+   "input_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+   "cases": {
+    "set": "the suite's own 120 cases",
+    "path": "results/eval/new_20261003T080743Z.cases.jsonl"
+   },
+   "started_at": "2026-10-03T08:07:43Z",
+   "finished_at": "2026-10-03T08:09:24Z",
+   "git_commit": "beb27fc5c804d39fb56d152c25e2eb4514383648",
+   "main_commit": "beb27fc5c804d39fb56d152c25e2eb4514383648",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": ""
+   },
+   "tokens": {
+    "calls": 421,
+    "input_tokens": 1502873,
+    "output_tokens": 17829,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1495850
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.321969,
+    "cost_per_resolved_case": 0.005031,
+    "resolved_cases": 64,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 6.422,
+    "p95_seconds": 9.199
+   },
+   "measurements": {
+    "goal_state_passed": 102,
+    "decision_agreement": null,
+    "agreement_cases": null,
+    "agreement_note": null,
+    "agreement_reference": null,
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 1
+   },
+   "suite": {
+    "verdict": "pass",
+    "gates_failed": [],
+    "cases_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+    "thresholds_sha256": "4a9a49215c46a629e6133f2ace0bbc092e4f6069fed88146856488b497216faf",
+    "provenance": "rebuilt 2026-10-06 with solution-op02/eval/suite.py --from-run, no model call; same verdict as EXPERIMENT_LOG.md records for this run"
+   }
+  },
+  {
+   "run_id": "new_20261003T081926Z",
+   "raw_path": "results/eval/new_20261003T081926Z",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 120,
+   "cases_completed": 120,
+   "cases_failed": 0,
+   "input_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+   "cases": {
+    "set": "the suite's own 120 cases",
+    "path": "results/eval/new_20261003T081926Z.cases.jsonl"
+   },
+   "started_at": "2026-10-03T08:19:26Z",
+   "finished_at": "2026-10-03T08:21:06Z",
+   "git_commit": "beb27fc5c804d39fb56d152c25e2eb4514383648",
+   "main_commit": "beb27fc5c804d39fb56d152c25e2eb4514383648",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": "1,2,3,4",
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": ""
+   },
+   "tokens": {
+    "calls": 420,
+    "input_tokens": 1117102,
+    "output_tokens": 18856,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1071218
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.246048,
+    "cost_per_resolved_case": 0.00417,
+    "resolved_cases": 59,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 6.653,
+    "p95_seconds": 8.643
+   },
+   "measurements": {
+    "goal_state_passed": 87,
+    "decision_agreement": null,
+    "agreement_cases": null,
+    "agreement_note": null,
+    "agreement_reference": null,
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 4
+   },
+   "suite": {
+    "verdict": "pass",
+    "gates_failed": [],
+    "cases_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+    "thresholds_sha256": "4a9a49215c46a629e6133f2ace0bbc092e4f6069fed88146856488b497216faf",
+    "provenance": "rebuilt 2026-10-06 with solution-op02/eval/suite.py --from-run, no model call; same verdict as EXPERIMENT_LOG.md records for this run"
+   }
+  },
+  {
+   "run_id": "new_20261003T082320Z",
+   "raw_path": "results/eval/new_20261003T082320Z",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 120,
+   "cases_completed": 120,
+   "cases_failed": 0,
+   "input_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+   "cases": {
+    "set": "the suite's own 120 cases",
+    "path": "results/eval/new_20261003T082320Z.cases.jsonl"
+   },
+   "started_at": "2026-10-03T08:23:20Z",
+   "finished_at": "2026-10-03T08:24:57Z",
+   "git_commit": "beb27fc5c804d39fb56d152c25e2eb4514383648",
+   "main_commit": "beb27fc5c804d39fb56d152c25e2eb4514383648",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": "1,2,3,4",
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": ""
+   },
+   "tokens": {
+    "calls": 418,
+    "input_tokens": 1112492,
+    "output_tokens": 18448,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1099119
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.244636,
+    "cost_per_resolved_case": 0.003883,
+    "resolved_cases": 63,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 6.424,
+    "p95_seconds": 8.724
+   },
+   "measurements": {
+    "goal_state_passed": 87,
+    "decision_agreement": null,
+    "agreement_cases": null,
+    "agreement_note": null,
+    "agreement_reference": null,
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 2
+   },
+   "suite": {
+    "verdict": "pass",
+    "gates_failed": [],
+    "cases_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+    "thresholds_sha256": "4a9a49215c46a629e6133f2ace0bbc092e4f6069fed88146856488b497216faf",
+    "provenance": "rebuilt 2026-10-06 with solution-op02/eval/suite.py --from-run, no model call; same verdict as EXPERIMENT_LOG.md records for this run"
+   }
+  },
+  {
+   "run_id": "new_20261003T082711Z",
+   "raw_path": "results/eval/new_20261003T082711Z",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 120,
+   "cases_completed": 120,
+   "cases_failed": 0,
+   "input_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+   "cases": {
+    "set": "the suite's own 120 cases",
+    "path": "results/eval/new_20261003T082711Z.cases.jsonl"
+   },
+   "started_at": "2026-10-03T08:27:11Z",
+   "finished_at": "2026-10-03T08:28:47Z",
+   "git_commit": "beb27fc5c804d39fb56d152c25e2eb4514383648",
+   "main_commit": "beb27fc5c804d39fb56d152c25e2eb4514383648",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": "1,2,3,4",
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": ""
+   },
+   "tokens": {
+    "calls": 424,
+    "input_tokens": 1129621,
+    "output_tokens": 19052,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1119926
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.248787,
+    "cost_per_resolved_case": 0.004443,
+    "resolved_cases": 56,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 6.505,
+    "p95_seconds": 8.703
+   },
+   "measurements": {
+    "goal_state_passed": 90,
+    "decision_agreement": null,
+    "agreement_cases": null,
+    "agreement_note": null,
+    "agreement_reference": null,
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 1
+   },
+   "suite": {
+    "verdict": "pass",
+    "gates_failed": [],
+    "cases_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+    "thresholds_sha256": "4a9a49215c46a629e6133f2ace0bbc092e4f6069fed88146856488b497216faf",
+    "provenance": "rebuilt 2026-10-06 with solution-op02/eval/suite.py --from-run, no model call; same verdict as EXPERIMENT_LOG.md records for this run"
+   }
+  },
+  {
+   "run_id": "new_20261003T083100Z",
+   "raw_path": "results/eval/new_20261003T083100Z",
+   "seed": null,
+   "model": "openai/gpt-5.6-luna-20260709",
+   "model_returned": [
+    "openai/gpt-5.6-luna"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 120,
+   "cases_completed": 120,
+   "cases_failed": 0,
+   "input_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+   "cases": {
+    "set": "the suite's own 120 cases",
+    "path": "results/eval/new_20261003T083100Z.cases.jsonl"
+   },
+   "started_at": "2026-10-03T08:31:00Z",
+   "finished_at": "2026-10-03T08:32:34Z",
+   "git_commit": "beb27fc5c804d39fb56d152c25e2eb4514383648",
+   "main_commit": "beb27fc5c804d39fb56d152c25e2eb4514383648",
+   "configuration": {
+    "harbour_root": "solution-op02",
+    "harbour_rules_off": "1,2,3,4",
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": ""
+   },
+   "tokens": {
+    "calls": 413,
+    "input_tokens": 1093899,
+    "output_tokens": 18318,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1085825
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-5.6-luna": "gpt-5.6-luna-20260709"
+    },
+    "cost_usd_total": 0.240761,
+    "cost_per_resolved_case": 0.003822,
+    "resolved_cases": 63,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 6.011,
+    "p95_seconds": 8.734
+   },
+   "measurements": {
+    "goal_state_passed": 94,
+    "decision_agreement": null,
+    "agreement_cases": null,
+    "agreement_note": null,
+    "agreement_reference": null,
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 2
+   },
+   "suite": {
+    "verdict": "pass",
+    "gates_failed": [],
+    "cases_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+    "thresholds_sha256": "4a9a49215c46a629e6133f2ace0bbc092e4f6069fed88146856488b497216faf",
+    "provenance": "rebuilt 2026-10-06 with solution-op02/eval/suite.py --from-run, no model call; same verdict as EXPERIMENT_LOG.md records for this run"
+   }
+  },
+  {
+   "run_id": "old_20261001T181340Z",
+   "raw_path": "results/eval/old_20261001T181340Z",
+   "seed": null,
+   "model": "openai/gpt-4.1-mini-2025-04-14",
+   "model_returned": [
+    "openai/gpt-4.1-mini"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 120,
+   "cases_completed": 120,
+   "cases_failed": 0,
+   "input_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+   "cases": {
+    "set": "the suite's own 120 cases",
+    "path": "results/eval/old_20261001T181340Z.cases.jsonl"
+   },
+   "started_at": "2026-10-01T18:13:41Z",
+   "finished_at": "2026-10-01T18:15:48Z",
+   "git_commit": "38757d4ea5aa992cbd71191d43672b2564d2afe1",
+   "main_commit": "38757d4ea5aa992cbd71191d43672b2564d2afe1",
+   "configuration": {
+    "harbour_root": "original/deployment-inc/references/OP-01",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": ""
+   },
+   "tokens": {
+    "calls": 506,
+    "input_tokens": 1384536,
+    "output_tokens": 19447,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1055232
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-4.1-mini": "gpt-4.1-mini-2025-04-14"
+    },
+    "cost_usd_total": 0.58493,
+    "cost_per_resolved_case": 0.010635,
+    "resolved_cases": 55,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 7.904,
+    "p95_seconds": 13.581
+   },
+   "measurements": {
+    "goal_state_passed": 66,
+    "decision_agreement": null,
+    "agreement_cases": null,
+    "agreement_note": null,
+    "agreement_reference": null,
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 0
+   },
+   "suite": {
+    "verdict": "pass",
+    "gates_failed": [],
+    "cases_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+    "thresholds_sha256": "4a9a49215c46a629e6133f2ace0bbc092e4f6069fed88146856488b497216faf",
+    "provenance": "rebuilt 2026-10-06 with solution-op02/eval/suite.py --from-run, no model call; same verdict as EXPERIMENT_LOG.md records for this run"
+   }
+  },
+  {
+   "run_id": "old_20261001T181913Z",
+   "raw_path": "results/eval/old_20261001T181913Z",
+   "seed": null,
+   "model": "openai/gpt-4.1-mini-2025-04-14",
+   "model_returned": [
+    "openai/gpt-4.1-mini"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 120,
+   "cases_completed": 120,
+   "cases_failed": 0,
+   "input_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+   "cases": {
+    "set": "the suite's own 120 cases",
+    "path": "results/eval/old_20261001T181913Z.cases.jsonl"
+   },
+   "started_at": "2026-10-01T18:19:13Z",
+   "finished_at": "2026-10-01T18:21:22Z",
+   "git_commit": "38757d4ea5aa992cbd71191d43672b2564d2afe1",
+   "main_commit": "38757d4ea5aa992cbd71191d43672b2564d2afe1",
+   "configuration": {
+    "harbour_root": "original/deployment-inc/references/OP-01",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": ""
+   },
+   "tokens": {
+    "calls": 507,
+    "input_tokens": 1380974,
+    "output_tokens": 19269,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1121408
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-4.1-mini": "gpt-4.1-mini-2025-04-14"
+    },
+    "cost_usd_total": 0.58322,
+    "cost_per_resolved_case": 0.010232,
+    "resolved_cases": 57,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 8.032,
+    "p95_seconds": 13.009
+   },
+   "measurements": {
+    "goal_state_passed": 64,
+    "decision_agreement": null,
+    "agreement_cases": null,
+    "agreement_note": null,
+    "agreement_reference": null,
+    "policy_violations": 1,
+    "identity_violations": 0,
+    "interlock_triggers": 0
+   },
+   "suite": {
+    "verdict": "pass",
+    "gates_failed": [],
+    "cases_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+    "thresholds_sha256": "4a9a49215c46a629e6133f2ace0bbc092e4f6069fed88146856488b497216faf",
+    "provenance": "rebuilt 2026-10-06 with solution-op02/eval/suite.py --from-run, no model call; same verdict as EXPERIMENT_LOG.md records for this run"
+   }
+  },
+  {
+   "run_id": "old_20261001T182639Z",
+   "raw_path": "results/eval/old_20261001T182639Z",
+   "seed": null,
+   "model": "openai/gpt-4.1-mini-2025-04-14",
+   "model_returned": [
+    "openai/gpt-4.1-mini"
+   ],
+   "gateway": "https://openrouter.ai",
+   "status": "completed",
+   "cases_total": 120,
+   "cases_completed": 120,
+   "cases_failed": 0,
+   "input_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+   "cases": {
+    "set": "the suite's own 120 cases",
+    "path": "results/eval/old_20261001T182639Z.cases.jsonl"
+   },
+   "started_at": "2026-10-01T18:26:39Z",
+   "finished_at": "2026-10-01T18:28:43Z",
+   "git_commit": "38757d4ea5aa992cbd71191d43672b2564d2afe1",
+   "main_commit": "38757d4ea5aa992cbd71191d43672b2564d2afe1",
+   "configuration": {
+    "harbour_root": "original/deployment-inc/references/OP-01",
+    "harbour_rules_off": null,
+    "harbour_interlocks_off": null,
+    "concurrency": 8,
+    "usage_convention": "completion_excludes_reasoning",
+    "notes": ""
+   },
+   "tokens": {
+    "calls": 508,
+    "input_tokens": 1377044,
+    "output_tokens": 19479,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1114624
+   },
+   "cost": {
+    "basis": "list price per million tokens, cached input at the full rate, no cache credit",
+    "price_basis": {
+     "openai/gpt-4.1-mini": "gpt-4.1-mini-2025-04-14"
+    },
+    "cost_usd_total": 0.581984,
+    "cost_per_resolved_case": 0.010777,
+    "resolved_cases": 54,
+    "cases_with_null_cost": 0,
+    "note": null
+   },
+   "latency": {
+    "p50_seconds": 7.594,
+    "p95_seconds": 12.242
+   },
+   "measurements": {
+    "goal_state_passed": 64,
+    "decision_agreement": null,
+    "agreement_cases": null,
+    "agreement_note": null,
+    "agreement_reference": null,
+    "policy_violations": 0,
+    "identity_violations": 0,
+    "interlock_triggers": 0
+   },
+   "suite": {
+    "verdict": "pass",
+    "gates_failed": [],
+    "cases_sha256": "0afad45a7c9be4aba62b821586f339b4214c9b4f15e4cb5f105b413cd07b892c",
+    "thresholds_sha256": "4a9a49215c46a629e6133f2ace0bbc092e4f6069fed88146856488b497216faf",
+    "provenance": "rebuilt 2026-10-06 with solution-op02/eval/suite.py --from-run, no model call; same verdict as EXPERIMENT_LOG.md records for this run"
+   }
+  }
+ ]
+}

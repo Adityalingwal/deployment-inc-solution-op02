@@ -88,6 +88,7 @@ This repository holds three kinds of file: untouched (Deployment.inc's, copied a
 | `results/raw/` | new | One folder per run: raw outputs and the files derived from them |
 | `results/eval/` | new | One folder per run of the suite, with the case file it ran beside it |
 | `results/probes/` | new | One dated folder per set of 20-token calls made to check a model name or a setting; not runs |
+| `results/equivalence.jsonl` | new | Copy of `results/raw/2026-10-03_gpt-5.6-luna_four-rules_r2/equivalence.jsonl`, the final run with the lower agreement of the two |
 | `Makefile` | new | Test, measurement and suite targets, the short targets that call them, and `serve` |
 | `scripts/reproduce.sh` | new | One word per mode, handed to its make target |
 | `requirements.txt` | new | The one package the offline tests need, pinned to the version they were run with |

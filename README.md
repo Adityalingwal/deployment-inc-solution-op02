@@ -18,7 +18,7 @@ Deployment.inc's own files are copied unchanged into `original/deployment-inc/`;
 
 The key is `LLM_API_KEY`, for the gateway at `LLM_BASE_URL`. `scripts/reproduce.sh <mode>` does the same with one word: `test` (both offline suites), `serve`, `run` (`make run-new`) and `eval` (`make eval-new`).
 
-- Needs Python 3.12 and make; pytest only for `make test`.
+- Needs Python 3.12 and make. `make test`, `make test-original` and `make test-all` also need pytest: `pip install -r requirements.txt`; `make serve`, `make run-*` and `make eval-*` need nothing installed.
 - A model has a different name on each gateway, so whoever points `LLM_BASE_URL` at another gateway also sets `LLM_MODEL` to that gateway's name for the same snapshot.
 - Reasoning is off by default: our copy sends `reasoning_effort: "none"` unless `LLM_REASONING_EFFORT` says otherwise.
 

@@ -90,6 +90,7 @@ This repository holds three kinds of file: untouched (Deployment.inc's, copied a
 | `results/probes/` | new | One dated folder per set of 20-token calls made to check a model name or a setting; not runs |
 | `Makefile` | new | Test, measurement and suite targets, the short targets that call them, and `serve` |
 | `scripts/reproduce.sh` | new | One word per mode, handed to its make target |
+| `requirements.txt` | new | The one package the offline tests need, pinned to the version they were run with |
 | `.gitignore` | new | Repository hygiene, and the database and trace file `make serve` writes by default |
 | `LICENSE` | new | Private licence, all rights reserved |
 | `AGENTS.md` | new | Single rulebook for coding agents |

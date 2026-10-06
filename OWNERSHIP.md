@@ -98,4 +98,5 @@ This repository holds three kinds of file: untouched (Deployment.inc's, copied a
 | `README.md` | new | Repository overview |
 | `ANALYSIS.md` | new | Where the two configurations decided differently and which was right, the prompt changes, which of them mattered, and what the suite cannot detect |
 | `LANDSCAPE.md` | new | What existed for each part of the migration, and what was tried, kept and dropped |
+| `MEMO.md` | new | One page to the VP of engineering: whether to ship and on what evidence, what changed and for whom, what can still go wrong and when to pause, what it costs, what to fund |
 | `EXPERIMENT_LOG.md` | new | Dated log of the work |

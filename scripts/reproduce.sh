@@ -19,7 +19,7 @@ USAGE
 case "$1" in
 	test)
 		if ! "${PYTHON:-python3}" -c "import pytest" >/dev/null 2>&1; then
-			echo "pytest not found: pip install pytest" >&2
+			echo "pytest not found: pip install -r requirements.txt" >&2
 			exit 1
 		fi
 		exec make test-all ${PYTHON:+PYTHON="$PYTHON"}

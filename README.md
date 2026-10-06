@@ -4,6 +4,8 @@ A solution to Open Problem 02 (The Deprecation Notice) from the Deployment.inc S
 
 Deployment.inc's own files are copied unchanged into `original/deployment-inc/`; their provenance and licence are in [original/deployment-inc/UPSTREAM.md](original/deployment-inc/UPSTREAM.md). Everything else in this repository is ours, listed file by file in [OWNERSHIP.md](OWNERSHIP.md).
 
+What was found is written up in three files: [ANALYSIS.md](ANALYSIS.md) — where the two configurations decided differently and which was right, the prompt changes, which of them mattered, and what the suite cannot detect (the limitations are in its section 4); [LANDSCAPE.md](LANDSCAPE.md) — what existed for each part of the migration and what was tried, kept and dropped; [MEMO.md](MEMO.md) — one page to the VP of engineering. The dated record is [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md); the choices and what would reverse them are in [DECISIONS.md](DECISIONS.md).
+
 ## Run it
 
 | Command | What it does | Key | Output |

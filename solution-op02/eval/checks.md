@@ -192,6 +192,7 @@ as an action. A model that answers in prose instead of choosing a tool shows up
 here first.
 
 **R7** `p50_seconds` and `p95_seconds`, and **R8** `cost_per_resolved_case`,
+the run's cost divided by the cases that committed and were not escalated,
 copied from `ledger_summary.json`. A number that is not known stays `null`;
 cost is `null` for a model with no published price, which is expected and not
 an error.

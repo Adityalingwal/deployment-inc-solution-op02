@@ -305,3 +305,12 @@ Decision: the Makefile includes `.env` when it exists and exports the variables 
 Reversed by: a second gateway that is to be documented, at which the short commands need a way to name it; a successor other than `gpt-5.6-luna` (D-019), at which the values move with it.
 Where: Makefile, tests/test_commands.py, AGENTS.md, README.md
 
+## D-030 — A resolved case is one that committed and was not escalated (2026-09-11)
+Written on 2026-10-07 from the ledger as built on 2026-09-11; the choice was made then and recorded nowhere until now.
+Hypothesis (reconstructed): every case the agent completed would count as resolved for the cost bar.
+Options: every completed case; every committed case; every case that committed and was not escalated.
+Constraint: the task's fifth bar is "cost per resolved case" and its problem statement does not define resolved; the company's calibration notes exclude every handoff from the resolved-case cost denominator and keep `success_rate` and `resolved_rate` as separate measures, and its OP-03 statement counts deferred and failed cases as unresolved in that denominator.
+Observation (reconstructed): the ledger was written to that reading on 2026-09-11 (`solution-op02/measure/ledger.py`, `"resolved": committed and not escalated`). The two counts differ widely: in `results/eval/new_20261003T080743Z/` the goal is met in 102 of the 120 cases and 64 of the 120 are resolved.
+Decision: a case is resolved when it committed and did not escalate; cost per resolved case is the run's cost divided by that count, and no other count stands in for it. A case handed to a person contributes its spend and is not resolved. The definition is stated beside the number in `solution-op02/eval/checks.md` (R8) and in the ledger's docstring.
+Reversed by: a definition of "resolved" for this task from Deployment.inc that counts handoffs, at which the ledger follows it and every cost figure in the written files is recomputed.
+Where: solution-op02/measure/ledger.py, solution-op02/eval/checks.md

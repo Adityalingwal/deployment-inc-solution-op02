@@ -20,6 +20,8 @@ The agreement we claim is 0.6833, the lower run.
 
 Our suite of 120 cases passes `gpt-4.1-mini` on the original Harbour in three runs and `gpt-5.6-luna` on our copy in four, and fails `gpt-5.4-nano` and `gpt-5-mini`, the worse models we ran.
 
+The 52 runs in `results/` cost $21.50 in total at list price, with no cache credit.
+
 ## What changed in Harbour
 
 Our copy is `solution-op02/harbour/`. Two of its files differ from the original, `agent.py` and `llm.py`:
@@ -31,7 +33,7 @@ Our copy is `solution-op02/harbour/`. Two of its files differ from the original,
 
 ## Where to read
 
-- [MEMO.md](MEMO.md) — one page to the VP of engineering: ship or not, the risks, when to stop.
+- [MEMO.md](MEMO.md) — to the VP of engineering: ship or not, the risks, when to stop.
 - [ANALYSIS.md](ANALYSIS.md) — where the two models decided differently and which was right, what each rule changed, and what our suite cannot detect.
 - [LANDSCAPE.md](LANDSCAPE.md) — what already existed, what we tried, kept and dropped.
 - [solution-op02/eval/checks.md](solution-op02/eval/checks.md) — what each gate of our suite counts.
@@ -66,7 +68,7 @@ That is the whole file. Every command reads it. The commands in the table name t
 
 `scripts/reproduce.sh test|run|eval|serve` runs `make test-all`, `make run-new`, `make eval-new` and `make serve`.
 
-Published-case runs land in `results/raw/<run id>/`, suite runs in `results/eval/`, and each suite verdict in `results/eval_report_<new|old|degraded>.json`.
+Published-case runs land in `results/raw/<run id>/`, suite runs in `results/eval/`, and each suite verdict in `results/eval_report_<new|old|degraded>.json`, one file per label, overwritten by the next run. The verdict of every kept run is in `results/manifest.json`; `python3 solution-op02/eval/suite.py --from-run results/eval/<folder> --report <path>` rebuilds it without a model call.
 
 ## Switches
 

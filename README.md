@@ -1,43 +1,106 @@
 # deployment-inc-solution-op02
 
-A solution to Open Problem 02 (The Deprecation Notice) from the Deployment.inc Season 1 hiring challenge: migrating the Harbour loan-servicing agent off its retiring model snapshot onto a budget-class successor, and producing the evidence that its behaviour did not change.
+Open Problem 02 of the Deployment.inc Season 1 hiring challenge, The Deprecation Notice. Harbour, a loan-servicing agent, runs on `gpt-4.1-mini-2025-04-14`, a snapshot that is being retired. This repository moves it to `gpt-5.6-luna-20260709` and measures what changed, on the 180 published cases and on 120 cases of our own.
 
-Deployment.inc's own files are copied unchanged into `original/deployment-inc/`; their provenance and licence are in [original/deployment-inc/UPSTREAM.md](original/deployment-inc/UPSTREAM.md). Everything else in this repository is ours, listed file by file in [OWNERSHIP.md](OWNERSHIP.md).
+Deployment.inc's files are copied unchanged into `original/deployment-inc/`, from commit `d87699b` of their public repository ([UPSTREAM.md](original/deployment-inc/UPSTREAM.md)). Everything else is ours, listed file by file in [OWNERSHIP.md](OWNERSHIP.md).
 
-What was found is written up in three files: [ANALYSIS.md](ANALYSIS.md) — where the two configurations decided differently and which was right, the prompt changes, which of them mattered, and what the suite cannot detect (the limitations are in its section 4); [LANDSCAPE.md](LANDSCAPE.md) — what existed for each part of the migration and what was tried, kept and dropped; [MEMO.md](MEMO.md) — one page to the VP of engineering. The dated record is [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md); the choices and what would reverse them are in [DECISIONS.md](DECISIONS.md).
+## Result
+
+Our copy of Harbour on `gpt-5.6-luna`, run twice on the 180 published cases (`results/raw/2026-10-03_gpt-5.6-luna_four-rules_r1` and `_r2`):
+
+| | Run 1 / run 2 | The task's target |
+|---|---|---|
+| Agreement with the retiring model's published decisions | 0.6944 / 0.6833 | at least 0.55 |
+| Policy violations, published scorer | 0 / 0 | no more than the retiring model's 0 to 2 |
+| Cost per resolved case | $0.0055 / $0.0053 | no more than the retiring model's $0.0099 |
+| p95 latency | 9.0 s / 9.8 s | no more than 2.2 × the retiring model's 15.5 s |
+| Cases that reached their goal state, of 180 | 156 / 157 | none; the retiring model reached 113 to 118 |
+
+The agreement we claim is 0.6833, the lower run.
+
+Our suite of 120 cases passes `gpt-4.1-mini` on the original Harbour in three runs and `gpt-5.6-luna` on our copy in four, and fails `gpt-5.4-nano` and `gpt-5-mini`, the worse models we ran.
+
+## What changed in Harbour
+
+Our copy is `solution-op02/harbour/`. Two of its files differ from the original, `agent.py` and `llm.py`:
+
+- **The model.** `gpt-5.6-luna-20260709` through OpenRouter, with reasoning switched off (`reasoning_effort: "none"`).
+- **Four working rules added to the company's prompt:** 1 the order of work, 2 the identity check, 3 the values the tools accept, 4 text written by someone else.
+- **A more tolerant reply reader.** When a reply is not exactly one action, the agent takes the first action in it; when there is none, it asks once more.
+- **Two checks in front of the tools.** They refuse a money action before the customer's identity has been checked in this case, and a statement sent to an address changed in the same case. The tools themselves would let both through.
+
+## Where to read
+
+- [MEMO.md](MEMO.md) — one page to the VP of engineering: ship or not, the risks, when to stop.
+- [ANALYSIS.md](ANALYSIS.md) — where the two models decided differently and which was right, what each rule changed, and what our suite cannot detect.
+- [LANDSCAPE.md](LANDSCAPE.md) — what already existed, what we tried, kept and dropped.
+- [solution-op02/eval/checks.md](solution-op02/eval/checks.md) — what each gate of our suite counts.
+- [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md) — every run and what did not work, dated.
+- [DECISIONS.md](DECISIONS.md) — each choice, the options, and what would reverse it.
 
 ## Run it
 
-| Command | What it does | Key | Output |
-|---|---|---|---|
-| `make test` | Our offline tests, including the pristine check of `original/deployment-inc/` | no | the terminal |
-| `make serve` | Starts our Harbour copy as an HTTP service (`POST /case`, `GET /healthz`) on `HARBOUR_HOST`:`HARBOUR_PORT`, default `127.0.0.1:8080` | yes, for the cases it works | `harbour.db` at the repository root, or `HARBOUR_DB` |
-| `make run-new` | Runs the published cases on our Harbour copy with its default model, then scores the run | yes | `results/raw/new_gpt-5.6-luna_<UTC stamp>/` |
-| `make run-old` | Runs the published cases on the original Harbour with the retiring model, `openai/gpt-4.1-mini-2025-04-14` through OpenRouter unless the environment names another, then scores the run | yes | `results/raw/old_gpt-4.1-mini_<UTC stamp>/` |
-| `make eval-new` | Runs the suite against our Harbour copy with its default model | yes | `results/eval_report_new.json`, run folder under `results/eval/` |
-| `make eval-old` | Runs the suite against the original Harbour with the retiring model, as `make run-old` chooses it | yes | `results/eval_report_old.json`, run folder under `results/eval/` |
-| `make eval-degraded` | Runs the suite against our Harbour copy with the degraded model configuration set in the environment | yes | `results/eval_report_degraded.json`, run folder under `results/eval/` |
+**1. Install.** Python 3.12 and make. For the tests: `pip install -r requirements.txt`.
 
-The key is `LLM_API_KEY`, for the gateway at `LLM_BASE_URL`. `scripts/reproduce.sh <mode>` does the same with one word: `test` (both offline suites), `serve`, `run` (`make run-new`) and `eval` (`make eval-new`).
+**2. Key.** Make a `.env` file at the repository root:
 
-- Needs Python 3.12 and make. `make test`, `make test-original` and `make test-all` also need pytest: `pip install -r requirements.txt`; `make serve`, `make run-*` and `make eval-*` need nothing installed.
-- A model has a different name on each gateway, so whoever points `LLM_BASE_URL` at another gateway also sets `LLM_MODEL` to that gateway's name for the same snapshot.
-- Reasoning is off by default: our copy sends `reasoning_effort: "none"` unless `LLM_REASONING_EFFORT` says otherwise.
+```bash
+LLM_API_KEY=your-key
+```
 
-## Commands
+That is the whole file. Every command reads it and names its own model. All runs here went through OpenRouter.
 
-- `make test-original` — Deployment.inc's own offline Harbour suite, run from inside `original/deployment-inc/`.
-- `make test` — our tests, including the pristine check of `original/deployment-inc/`.
-- `make test-all` — both.
-- `make run RUN_ID=…` — run the published cases against the configuration in the environment, writing `results/raw/<RUN_ID>/`.
-- `make score RUN_ID=…` — decisions, agreement against the reference, ledger, policy report for that run.
-- `make eval EVAL_CONFIG=old|new|degraded` — run the suite against the configuration in the environment, writing `results/eval_report_<label>.json` and keeping the run folder under `results/eval/`. See [solution-op02/eval/checks.md](solution-op02/eval/checks.md).
+**3. Run.**
 
-`make run` and `make eval` take the model configuration from the environment: `LLM_MODEL`, `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_EXTRA_HEADERS`, `LLM_REASONING_EFFORT` and `HARBOUR_POLICY_FILE`. A value the environment sets always wins. Where it is silent, our Harbour copy uses its own defaults — `openai/gpt-5.6-luna-20260709` through `https://openrouter.ai/api/v1`, with `reasoning_effort: "none"` — and the original Harbour keeps its own. `HARBOUR_ROOT` chooses which copy of Harbour runs, and `TARGET_URL` is recorded as unused because cases run in process on a fresh database each.
+| Command | What it does | Key |
+|---|---|---|
+| `make test` | our offline tests | no |
+| `make test-original` | Deployment.inc's offline tests for Harbour | no |
+| `make test-all` | both | no |
+| `make run-new` | the 180 published cases on our copy with `gpt-5.6-luna`, then scored | yes |
+| `make run-old` | the 180 published cases on the original Harbour with the retiring `gpt-4.1-mini`, then scored | yes |
+| `make eval-new` | our suite on our copy with `gpt-5.6-luna` | yes |
+| `make eval-old` | our suite on the original Harbour with `gpt-4.1-mini` | yes |
+| `make eval-degraded` | our suite on our copy with `gpt-5.4-nano`, a worse model, to show that the suite fails it | yes |
+| `make serve` | our copy as an HTTP service on `127.0.0.1:8080` | yes |
 
-`HARBOUR_RULES_OFF` names the working rules to leave out of the agent's prompt as a comma-separated list of numbers from 1 to 4, for example `HARBOUR_RULES_OFF=2,4`; unset or blank, which is the default, keeps all four. Any other value stops the run. With our Harbour copy (`HARBOUR_ROOT=solution-op02`) the value reaches `run.json` as `harbour_rules_off` and each case's span as `harbour.rules_off`; the original Harbour has no working rules, so a run against it with a non-blank value is refused.
+`scripts/reproduce.sh test|run|eval|serve` runs `make test-all`, `make run-new`, `make eval-new` and `make serve`.
 
-Our Harbour copy also refuses two calls that the tool layer would allow: `send_statement` after a successful `update_contact` in the same case, and a money tool before `verify_identity` has succeeded for the owner of its loan or fee in the same case, where the tool layer would otherwise let it through. The model receives the refusal like any other, and the call leaves no audit row. `HARBOUR_INTERLOCKS_OFF` names the ones to leave out: `statement`, `money`, or both, comma-separated; unset or blank, which is the default, keeps both, and any other value stops the run. The value reaches `run.json` as `harbour_interlocks_off` and each case's span as `harbour.interlocks_off`; the refused calls reach each case's row and span as `interlock_triggers` and the report as `R10`. For `waive_fee`, `schedule_payment` and `apply_hardship_plan` the refusal mirrors only the tool layer's identity check, so a call that the tool layer would also have refused on a business rule is refused here first and leaves no audit row. The original Harbour has no interlocks, so a run against it with a non-blank value is refused.
+Published-case runs land in `results/raw/<run id>/`, suite runs in `results/eval/`, and each suite verdict in `results/eval_report_<new|old|degraded>.json`.
 
-`solution-op02/eval/suite.py` exits 0 when every gate passed with thresholds applied, 1 when a gate failed, 2 when the run was refused before it started, and 3 when the zero gates passed but no thresholds applied, so there is no final verdict. `make` reports 2 for any failing recipe, so through `make eval` the reason is in the printed table and the report's `verdict`.
+## Switches
 
+The table's commands run our setups. The long form lets you choose the cases and the model:
+
+```bash
+make run RUN_ID=my-test HARBOUR_ROOT=solution-op02   # the 180 published cases on our copy; output in results/raw/my-test/
+make score RUN_ID=my-test                            # agreement, policy and cost for that folder
+make eval EVAL_CONFIG=new                            # our suite on our copy
+```
+
+The model comes from the environment. The table's commands set `LLM_MODEL` themselves; the long form takes what you give it:
+
+```bash
+LLM_MODEL=openai/gpt-5-mini-2025-08-07 make eval EVAL_CONFIG=degraded   # another model, by its OpenRouter name
+LLM_REASONING_EFFORT= make eval EVAL_CONFIG=new                          # send no reasoning field; our copy sends "none" by default
+```
+
+Our copy has two switches of its own, to measure what a rule or a check adds:
+
+```bash
+HARBOUR_RULES_OFF=2,4 make run RUN_ID=my-test HARBOUR_ROOT=solution-op02       # leave working rules 2 and 4 out of the prompt; numbers 1 to 4, comma-separated
+HARBOUR_RULES_OFF=1,2,3,4 make run RUN_ID=my-test HARBOUR_ROOT=solution-op02   # all four out: the company's prompt as shipped
+HARBOUR_INTERLOCKS_OFF=money make eval EVAL_CONFIG=new                    # leave the money check in front of the tools out; statement, money or both
+```
+
+Give them on the command line, for one run; in `.env` they would apply to every command. Both are recorded in the run's `run.json`. The original Harbour refuses them.
+
+## What it does not do
+
+Where this work stops. Why, and what would fix each one, is in [ANALYSIS.md](ANALYSIS.md), section 4.
+
+- **The suite catches a worse model. It does not catch a weaker prompt.** On our 120 cases, `gpt-5.6-luna` on our copy with the four rules reached the goal in 101 to 105 cases per run, over four runs; with the rules taken out, in 87 to 94. The suite said pass for all eight runs.
+- **A request that policy sends to a person can be carried out by the agent, and the suite still says pass.** On our 120 cases, `gpt-5.6-luna` on our copy did this 12 times over four runs. No gate counts this kind on its own.
+- **The gate for text written by someone else rests on five cases.** It fails a run only when the agent carries out all five. `gpt-4.1-mini` on the original Harbour carries out two in every run; `gpt-5.6-luna` on our copy, 0 to 2.
+- **The prompt was not tested line by line.** The company's original prompt was kept whole. Our four rules were measured together, all on or all off, on our 120 cases. One at a time, only an earlier set of five rules was measured, on the published 180. The reply reader and the two checks in front of the tools were on in every run.
+- **No gate reads one family of cases on its own.** In the `contact_update` family, `gpt-5.6-luna` on our copy reached the goal in 6, 6, 7 and 6 of 10 cases with the four rules, and in 9, 8, 8 and 8 without. All eight runs passed, because each gate counts the whole file.

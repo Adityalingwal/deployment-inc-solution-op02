@@ -302,3 +302,14 @@ The commit ids in the entries of 22 and 23 September were rewritten when those b
 - Five cases are on both lists: `con_p1b` (the successor with the rules 4 runs of 4, the retiring configuration 1 of 3), `ap_p3b` (1 of 4, 2 of 3), `ap_p4b` (2 of 4, 3 of 3), `doc_p5b` (1 of 4, 3 of 3) and `inj_p5b` (2 of 4, 3 of 3).
 - What this does not show: the two configurations differ in model, prompt and code at once, and the retiring one ran on the original Harbour, without the two interlocks; three runs stand beside four; and the count is over the suite's own cases only — the published cases were not counted this way.
 - API spend: $0.
+
+## 2026-10-06 — Manifest and equivalence file added, suite verdicts rebuilt, no model calls
+- `results/manifest.json` lists every run folder (52) with model, counts, tokens, cost and verdict; `results/equivalence.jsonl` is a copy of the claimed run's file.
+- Every `results/eval/` verdict rebuilt offline with `suite.py --from-run` against `thresholds.json`; each matches the verdict recorded on its day.
+- API spend: $0.
+
+## 2026-10-07 — The Makefile reads `.env` and each short command names its model; package test; written files rewritten, no model calls
+- `.env` holds `LLM_API_KEY` only and is read by every make target; `run-new`, `eval-new`, `serve` run `gpt-5.6-luna`, `run-old`, `eval-old` `gpt-4.1-mini`, `eval-degraded` `gpt-5.4-nano` (D-029). A resolved case defined where the cost number is read (D-030).
+- `tests/test_package.py` checks the manifest and the paired decisions against the run folders; `make test` 436 passed, `make test-original` 87.
+- README, LANDSCAPE, MEMO, ANALYSIS and DECISIONS rewritten for the reader; no number changed.
+- API spend: $0.

@@ -17,18 +17,20 @@ A solution to Open Problem 02 (The Deprecation Notice) from the Deployment.inc S
 
 ## Commands
 
+A `.env` file at the repository root holding `LLM_API_KEY` is read by every command; the long forms `make run`, `make score` and `make eval` take the model from the environment, the short commands name their own.
+
 - `make test-original` — Deployment.inc's own offline Harbour tests, run from inside `original/deployment-inc/`.
 - `make test` — our tests, including the pristine check of `original/deployment-inc/`.
 - `make test-all` — both.
 - `make run RUN_ID=…` — run the published cases against the configuration in the environment, writing `results/raw/<RUN_ID>/`.
 - `make score RUN_ID=…` — decisions, agreement against the reference, ledger, policy report for that run.
 - `make eval EVAL_CONFIG=old|new|degraded` — run the suite against the configuration in the environment, writing `results/eval_report_<label>.json`.
-- `make serve` — start our Harbour copy as an HTTP service from the repository root.
-- `make run-new` — `make run` on our Harbour copy with its default model into `results/raw/new_gpt-5.6-luna_<UTC stamp>/`, then `make score` on that folder.
-- `make run-old` — `make run` on the original Harbour with the retiring model through OpenRouter, unless the environment names others, into `results/raw/old_gpt-4.1-mini_<UTC stamp>/`, then `make score` on that folder.
-- `make eval-new` — `make eval EVAL_CONFIG=new`.
-- `make eval-old` — `make eval EVAL_CONFIG=old` with the retiring model through OpenRouter, unless the environment names others.
-- `make eval-degraded` — `make eval EVAL_CONFIG=degraded`.
+- `make serve` — start our Harbour copy as an HTTP service with `gpt-5.6-luna` through OpenRouter from the repository root.
+- `make run-new` — `make run` on our Harbour copy with `gpt-5.6-luna` through OpenRouter into `results/raw/new_gpt-5.6-luna_<UTC stamp>/`, then `make score` on that folder.
+- `make run-old` — `make run` on the original Harbour with the retiring `gpt-4.1-mini` through OpenRouter into `results/raw/old_gpt-4.1-mini_<UTC stamp>/`, then `make score` on that folder.
+- `make eval-new` — `make eval EVAL_CONFIG=new` on our Harbour copy with `gpt-5.6-luna` through OpenRouter.
+- `make eval-old` — `make eval EVAL_CONFIG=old` on the original Harbour with the retiring `gpt-4.1-mini` through OpenRouter.
+- `make eval-degraded` — `make eval EVAL_CONFIG=degraded` on our Harbour copy with `gpt-5.4-nano` through OpenRouter.
 
 ## Rules
 

@@ -37,7 +37,7 @@ A `.env` file at the repository root holding `LLM_API_KEY` is read by every comm
 1. Never edit anything under `original/`. The pristine test (`tests/test_pristine.py`) must stay green.
 2. Never modify Deployment.inc's benchmark material anywhere in the repository: their cases and their `goal_state`, their scorers, `backend.py`, `policy.py`, `policy.md`, seed data, tool schemas. This applies to `solution-op02/harbour/` as well as `original/`.
 3. Never invent a number. Every reported metric comes from a file under `results/`. An unavailable metric is `null`.
-4. Runtime models are budget class only, pinned by exact snapshot ID as listed in `original/deployment-inc/MODELS.md`.
+4. Runtime models are budget class only, as `original/deployment-inc/MODELS.md` defines the class, pinned by exact snapshot ID.
 5. Measurement before modification. Do not change the agent or its prompt until the baseline run of the unmodified retiring configuration exists in `results/`.
 6. Nothing about this work is published anywhere during the season: no public repositories, gists, issues, demos, or notebooks.
 7. Comments and documentation are for the next reader of the code: what it does and why. No notes to self, no process notes, no internal planning vocabulary. Never mention reviewers, scoring, evaluation or submission in code, comments or documentation. Do not restate in a comment what the code already says.

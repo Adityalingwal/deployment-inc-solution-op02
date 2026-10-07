@@ -15,6 +15,8 @@ What already existed for each part of this migration, what we tried, what we kep
 | Ministral 3 14B | 0 | Dropped without a run; we stopped at the first model that met the bars |
 | `gpt-6-luna` | 4 | Dropped. Fewer goals and lower agreement than `gpt-5.6-luna` |
 
+`gpt-5.6-luna` carries no mini or nano in its name; we count it as budget class on the vendor's own description, a fast, cost-efficient model for high-volume tasks, and on its list price, half the retiring model's on input and three quarters on output.
+
 **When this stops holding.** The day `gpt-5.6-luna` gets a shutdown date. `gpt-6-luna` is the first model to measure then.
 
 *Evidence: DECISIONS.md, D-007, D-008, D-019, D-020; EXPERIMENT_LOG.md, 12 to 23 September.*

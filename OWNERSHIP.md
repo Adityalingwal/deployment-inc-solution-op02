@@ -84,6 +84,7 @@ This repository holds three kinds of file: untouched (Deployment.inc's, copied a
 | `tests/test_eval_cases.py` | new | The case-file contract, and the replay that proves each case |
 | `tests/test_commands.py` | new | The short make targets and `scripts/reproduce.sh`, by structure |
 | `tests/test_survival.py` | new | A model that never answers, eighty cases at once, and a service restart |
+| `tests/test_package.py` | new | Checks of the manifest and the paired decisions against the run folders |
 | `DECISIONS.md` | new | Choices that someone could reverse without knowing why |
 | `results/raw/` | new | One folder per run: raw outputs and the files derived from them |
 | `results/eval/` | new | One folder per run of the suite, with the case file it ran beside it |

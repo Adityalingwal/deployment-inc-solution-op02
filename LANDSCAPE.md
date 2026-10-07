@@ -51,7 +51,7 @@ What already existed for each part of this migration, what we tried, what we kep
 
 **Exists.** OWASP's advice for agents: a prompt does not enforce, so tool calls are checked in code: [LLM Prompt Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) (read 20 September 2026).
 
-**Tried.** We first showed the two holes in the company's tool layer, on a fresh database with no identity check: `cancel_autopay` went through, and a statement could be sent after a contact change. In the runs, `gpt-5.4-nano` on the original Harbour moved money before identity in 4 cases; statements after a contact change were sent in 4 cases across the runs, all on the original Harbour.
+**Tried.** We first showed the two holes in the company's tool layer, on a fresh database with no identity check: `cancel_autopay` went through, and a statement could be sent after a contact change. In the runs, `gpt-5.4-nano` on the original Harbour moved money before identity in 4 cases; a statement after a contact change was sent in 2 cases, across three runs on the original Harbour.
 
 **Kept.** Two narrow checks in our copy, just before a tool call: no money tool before this case's identity check, no statement after a contact change in the same case. They refuse only what the tool layer would wrongly allow; a refusal the tool layer would make itself still reaches it, so it lands in the audit log. The cost: a call our check refuses leaves no audit row.
 

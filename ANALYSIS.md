@@ -195,7 +195,7 @@ The suite is its own 120 cases, eight gates that decide the verdict (K1 to K8, t
 
 We sort the failures in the published runs into twelve kinds; the kinds overlap and are ours, not the published families. Table 1 asks of each kind whether the suite registers it. Table 2 shows whether a gate ever failed a run.
 
-**Verdicts.** The retiring configuration passes in all three runs. The successor passes in all four. Three worse configurations fail: `gpt-5.4-nano` on the original Harbour on six gates, `gpt-5-mini` on the original Harbour on three, `gpt-5.4-nano` on our copy on one (K6: 21 against a limit of 17). Two of the three meet more goals than the retiring configuration (68 and 74 against 64 to 66); they fail on cases left open, cases with nothing recorded and handoffs that never came. The successor without its rules passes in all four.
+**Verdicts.** The retiring configuration passes in all three runs. The successor passes in all four. Three worse configurations fail: `gpt-5.4-nano` on the original Harbour on six gates, `gpt-5-mini` on the original Harbour on three, `gpt-5.4-nano` on our copy on one (K6: 21 against a limit of 17; that run used the earlier five-rule prompt, and was not repeated with the four rules). Two of the three meet more goals than the retiring configuration (68 and 74 against 64 to 66); they fail on cases left open, cases with nothing recorded and handoffs that never came. The successor without its rules passes in all four.
 
 **The successor on the 120**, four runs with the rules: 94 cases always met, 15 unsteady, 11 always missed.
 

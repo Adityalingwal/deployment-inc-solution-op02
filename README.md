@@ -61,7 +61,7 @@ That is the whole file. Every command reads it and names its own model. All runs
 | `make run-old` | the 180 published cases on the original Harbour with the retiring `gpt-4.1-mini`, then scored | yes |
 | `make eval-new` | our suite on our copy with `gpt-5.6-luna` | yes |
 | `make eval-old` | our suite on the original Harbour with `gpt-4.1-mini` | yes |
-| `make eval-degraded` | our suite on our copy with `gpt-5.4-nano`, a worse model, to show that the suite fails it | yes |
+| `make eval-degraded` | our suite on our copy with `gpt-5.4-nano`, a worse model; measured once, on the earlier five-rule prompt, and the suite failed it | yes |
 | `make serve` | our copy as an HTTP service on `127.0.0.1:8080` | yes |
 
 `scripts/reproduce.sh test|run|eval|serve` runs `make test-all`, `make run-new`, `make eval-new` and `make serve`.

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Tokens, cost and wall time per case, from the usage a run captured.
 
-Three of the rules below come from the published material, and one is a
-convention of ours.
+Three of the rules below come from the published material, and two are
+conventions of ours.
 
 Prices are the published rates for the two fixed models, in USD per million
 tokens, and never what a gateway happened to charge. Any other model must be
@@ -19,6 +19,9 @@ reasoning tokens. Each run therefore records which convention its host follows,
 and a host we have no reading for prices to nothing. Under the including
 convention a call whose reasoning count exceeds its completion count is
 impossible, and that stops this program rather than being priced.
+
+A case is resolved when it committed and was not escalated; cost per resolved
+case divides the run's cost by that count (D-030).
 
 The figures here are what this repository can see. The authoritative cost of a
 run is the gateway's own ledger.

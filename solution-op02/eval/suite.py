@@ -79,7 +79,7 @@ CHECKS_FILES = (
     "solution-op02/eval/published_injection_map.json",
 )
 
-#: What `--freeze` records. The two case folders are listed if they exist.
+#: What `--freeze` records. The case folder is listed if it exists.
 FREEZE_FILES = (
     "solution-op02/eval/checks.py",
     "solution-op02/eval/thresholds.py",
@@ -88,7 +88,6 @@ FREEZE_FILES = (
 )
 FREEZE_TREES = (
     "solution-op02/eval/cases",
-    "solution-op02/eval/degraded",
 )
 
 #: How many times a taken `<label>_<timestamp>` stem is retried before the run

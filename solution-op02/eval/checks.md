@@ -332,5 +332,5 @@ python3 solution-op02/eval/suite.py --freeze --out <path>
 ```
 
 writes the sha256 of `checks.py`, `thresholds.py`, `checks.md`,
-`published_injection_map.json` and everything under `cases/` and `degraded/`
+`published_injection_map.json` and everything under `cases/`
 that exists.

@@ -48,7 +48,7 @@ Our copy is `solution-op02/harbour/`. Two of its files differ from the original,
 LLM_API_KEY=your-key
 ```
 
-That is the whole file. Every command reads it and names its own model. All runs here went through OpenRouter.
+That is the whole file. Every command reads it. The commands in the table name their own model; the long forms under Switches take the model from the environment. All runs here went through OpenRouter.
 
 **3. Run.**
 
@@ -76,12 +76,13 @@ The table's commands run our setups. The long form lets you choose the cases and
 make run RUN_ID=my-test HARBOUR_ROOT=solution-op02   # the 180 published cases on our copy; output in results/raw/my-test/
 make score RUN_ID=my-test                            # agreement, policy and cost for that folder
 make eval EVAL_CONFIG=new                            # our suite on our copy
+LLM_MODEL=openai/gpt-4.1-mini-2025-04-14 LLM_BASE_URL=https://openrouter.ai/api/v1 make eval EVAL_CONFIG=old   # our suite on the original Harbour; without these two it would call OpenAI's own endpoint
 ```
 
 The model comes from the environment. The table's commands set `LLM_MODEL` themselves; the long form takes what you give it:
 
 ```bash
-LLM_MODEL=openai/gpt-5-mini-2025-08-07 make eval EVAL_CONFIG=degraded   # another model, by its OpenRouter name
+LLM_MODEL=openai/gpt-5-mini-2025-08-07 LLM_BASE_URL=https://openrouter.ai/api/v1 make eval EVAL_CONFIG=degraded HARBOUR_ROOT=original/deployment-inc/references/OP-01   # the gpt-5-mini run of 1 October: a worse model on the original Harbour
 LLM_REASONING_EFFORT= make eval EVAL_CONFIG=new                          # send no reasoning field; our copy sends "none" by default
 ```
 

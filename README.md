@@ -27,7 +27,7 @@ Our copy is `solution-op02/harbour/`. Two of its files differ from the original,
 - **The model.** `gpt-5.6-luna-20260709` through OpenRouter, with reasoning switched off (`reasoning_effort: "none"`).
 - **Four working rules added to the company's prompt:** 1 the order of work, 2 the identity check, 3 the values the tools accept, 4 text written by someone else.
 - **A more tolerant reply reader.** When a reply is not exactly one action, the agent takes the first action in it; when there is none, it asks once more.
-- **Two checks in front of the tools.** They refuse a money action before the customer's identity has been checked in this case, and a statement sent to an address changed in the same case. The tools themselves would let both through.
+- **Two checks in front of the tools.** They refuse the two calls the tools would wrongly let through: a money action with no identity check in this case (stopping an autopay, or money for the seven customers the records mark as verified from an earlier contact), and a statement sent to an address changed in the same case.
 
 ## Where to read
 
